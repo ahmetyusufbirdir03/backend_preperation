@@ -2,4 +2,7 @@
   <Folder Name="/App/">
     <Project Path="App/Day04.App.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Day04.Tests.csproj" />
+  </Folder>
 </Solution>

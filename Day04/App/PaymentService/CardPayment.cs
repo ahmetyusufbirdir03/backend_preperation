@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Day03.G03
+namespace Day04.PaymentService
 {
-    internal class CardPayment : IPaymentMethod
+    public class CardPayment : IPaymentMethod
     {
         public bool Pay(decimal amount) // =>amount  > 0 && amount <= 1000;
         {

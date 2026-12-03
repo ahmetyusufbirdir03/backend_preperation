@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Day03.G01
+﻿namespace Day04.CustomerService
 {
     public class Customer
     {

@@ -1,6 +1,6 @@
-﻿using Day03.G01;
+﻿using Day04.CustomerService;
 
-namespace Day03.G02
+namespace Day04.OrderService
 {
     public class OrderItem
     {

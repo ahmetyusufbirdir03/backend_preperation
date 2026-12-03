@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Day03.G03 
+namespace Day04.PaymentService
 {
-    internal class BankTransferPayment : IPaymentMethod
+    public class BankTransferPayment : IPaymentMethod
     {
         public bool Pay(decimal amount)
         {

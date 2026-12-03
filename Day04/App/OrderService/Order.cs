@@ -1,10 +1,7 @@
-﻿using Day03.G01;
-using Day03.G03;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Day04.CustomerService;
+using Day04.PaymentService;
 
-namespace Day03.G02
+namespace Day04.OrderService
 {
     public class Order
     {
