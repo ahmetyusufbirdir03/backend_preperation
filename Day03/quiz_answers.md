@@ -1,0 +1,5 @@
+1- Class bir tanım, object o tanımdan üretilen varlıktır. Constructor nesne oluşturulacağı zaman başlatıcı fonksiyon olarak kullanılır.
+2- Price vb. gibi önemli veriler istenmeyen dış etkenler tarafından değiştirilememli. Bu sebeple soyutlanmalı yani özelde kalmalı. Bu soruyu sorma amacını anlamadım ama fiyat kontrolü nesne oluşturulurken yapılır.
+3- Burada amaç sipariş edilen eşya iel siparişin bağlantılı olamsını sağlamktır anacak sipariş ile eşya bir biriyle ortak özelliklere sahip değillerdir. inheritence ortak özellikleri olması gereken ya da bir özelliğin başka bir class'a aktarılması istemnilen zamanda kullanılır.
+4- Abstract classlar, bir classtan başka bir yerde nesne üretilmemesi için kullanılır. Interfaceler ise bir classın mutlaka sahip olması gereken yapıların implemente edilmesini gerektiren yapılardır. Override kalıtım sağlanan method içeriklerinin değiştirilebilmesini veya farklılaştırılabilmesini sağlar.
+5- Ödeme sadece tek yöntemle değil kullanıcının istediği türde yapılır. Bu anlamda çeşitlilik sunarken tek bir yönteme değil amaca bağlı kalmak için genel bir ifade olan arayüz kullanılır. false.
