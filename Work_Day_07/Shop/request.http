@@ -1,0 +1,5 @@
+@baseUrl = http://localhost:5077
+
+GET {{baseUrl}}/api/ping/Ahmet
+
+###

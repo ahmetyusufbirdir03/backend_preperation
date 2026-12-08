@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Api/">
+    <File Path="request.http" />
+    <Project Path="Api/Shop.Api.csproj" />
+  </Folder>
+</Solution>
