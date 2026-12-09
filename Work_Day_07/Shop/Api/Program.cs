@@ -1,8 +1,12 @@
 using Scalar.AspNetCore;
+using Shop.Api.Services.ProductServices;
+using Shop.Api.Stores;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddSingleton<InMemoryProductStore>(new InMemoryProductStore());
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

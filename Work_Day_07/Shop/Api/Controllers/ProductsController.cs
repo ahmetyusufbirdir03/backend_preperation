@@ -1,30 +1,23 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Shop.Api.Dtos.Product;
-using Shop.Api.Models;
+using Shop.Api.Services.ProductServices;
 namespace Shop.Api.Controllers
 {
 	[Route("api/[controller]")]
 	[ApiController]
 	public class ProductsController : ControllerBase
 	{
-		private static int _nextId = 104;
-		static private List<Product> products { get; } = new()
+		private readonly IProductService _productService;
+		public ProductsController(IProductService productService)
 		{
-			new Product{Id = 101, Name = "Mouse", Price = 250m, Category = "Electronics"},
-			new Product{Id = 102, Name = "Keyboard", Price = 500m, Category = "Electronics"},
-			new Product{Id = 103, Name = "Notebook", Price = 80m, Category = "Office"}
-		};
+			_productService = productService;
+		}
 
 		[HttpGet]
-		public ActionResult<List<ProductResponseDto>> GetBooks()
+		public ActionResult<IReadOnlyList<ProductResponseDto>> GetAll()
 		{
-			var response = products.Select(product => new ProductResponseDto
-			{
-				Id = product.Id,
-				Name = product.Name,
-				Price = product.Price,
-				Category = product.Category
-			}).ToList();
+			var response = _productService.GetAll();
+
 			return Ok(response);
 		}
 
@@ -32,64 +25,52 @@ namespace Shop.Api.Controllers
 		[Route("{id}")]
 		public ActionResult<ProductResponseDto> GetProductById(int id)
 		{
-			var product = products.FirstOrDefault(p => p.Id == id);
-			if (product == null)
-				return NotFound();
-			ProductResponseDto respone = new ProductResponseDto
-			{
-				Id = product.Id,
-				Name = product.Name,
-				Price = product.Price,
-				Category = product.Category
-			};
+			var response = _productService.GetById(id);
 
-			return Ok(respone);
+			return response is not null ? Ok(response) : NotFound();
 		}
 
 		[HttpPost(Name = "AddProduct")]
 		public ActionResult<ProductResponseDto> AddProduct(CreateProductRequestDto requestDto)
 		{
-			var product = new Product
+			try
 			{
-				Id = _nextId++,
-				Name = requestDto.Name!,
-				Price = requestDto.Price!.Value,
-				Category = requestDto.Category!
-			};
-			products.Add(product);
+				var response = _productService.CreateProduct(requestDto);
 
-			var responseDto = new ProductResponseDto
+				return CreatedAtAction(nameof(GetProductById), new { id = response.Id }, response);
+			}
+			catch (ArgumentException ex)
 			{
-				Id = product.Id,
-				Name = product.Name,
-				Price = product.Price,
-				Category = product.Category
-			};
-
-			return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, responseDto);
+				return Problem(
+					statusCode: StatusCodes.Status400BadRequest,
+					detail: ex.Message
+				);
+			}
 		}
 
 		[HttpPut("{id}")]
-		public IActionResult UpdateProduct(int id, UpdateProductRequestDto updatedProduct)
+		public IActionResult UpdateProduct(int id, UpdateProductRequestDto updateDto)
 		{
-			var product = products.FirstOrDefault(p => p.Id == id);
-			if (product is null) return NotFound();
+			try
+			{
+				var response = _productService.UpdateProduct(id, updateDto);
 
-			product.Name = updatedProduct.Name!;
-			product.Price = updatedProduct.Price!.Value;
-			product.Category = updatedProduct.Category!;
-
-			return NoContent();
+				return response ? NoContent() : NotFound();
+			}
+			catch (ArgumentException ex)
+			{
+				return Problem(
+					statusCode: StatusCodes.Status400BadRequest,
+					detail: ex.Message
+				);
+			}
 		}
 
 		[HttpDelete("{id}")]
 		public IActionResult DeleteProduct(int id)
 		{
-			var product = products.FirstOrDefault(p => p.Id == id);
-			if (product is null) return NotFound();
-
-			products.Remove(product);
-			return NoContent();
+			var response = _productService.DeleteProduct(id);
+			return response ? NoContent() : NotFound();
 
 		}
 	}
