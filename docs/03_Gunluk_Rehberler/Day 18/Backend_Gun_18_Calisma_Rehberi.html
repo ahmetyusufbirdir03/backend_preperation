@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>18. Gün (4. Hafta, 3. Gün) — LINQ to SQL, tracking ve sorgu performansı</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 18 / 4. HAFTA · 3. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav aria-label="Konu menüsü" class="sidebar" id="sidebar"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program</span></a><a class="navitem" href="#query"><span class="navindex">01</span><span>IQueryable, sorgu yürütme ve tracking<small>09.00–10.00</small></span></a><a class="navitem" href="#loading"><span class="navindex">02</span><span>İlişkili veri yükleme ve projection<small>10.20–11.10</small></span></a><a class="navitem" href="#compare"><span class="navindex">03</span><span>Sorgu karşılaştırması ve N+1 deneyi<small>11.10–12.00</small></span></a><a class="navitem" href="#filter"><span class="navindex">04</span><span>Ürün filtreleme ve query validation<small>13.00–14.00</small></span></a><a class="navitem" href="#pagination"><span class="navindex">05</span><span>Sıralama, pagination ve kabul testi<small>14.00–15.00</small></span></a><a class="navitem" href="#git"><span class="navindex">06</span><span>Git ve teslim<small>15.20–15.30</small></span></a><a class="navitem" href="#exam"><span class="navindex">07</span><span>Gün sonu sınavı<small>15.30–16.00</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#glossary"><span class="navindex">08</span><span>Kavram sözlüğü<small>Başvuru</small></span></a><a class="navitem" href="#pitfalls"><span class="navindex">09</span><span>Sık yapılan hatalar<small>Başvuru</small></span></a><a class="navitem" href="#algorithm"><span class="navindex">10</span><span>LeetCode 88 — Merge Sorted Array<small>İsteğe bağlı</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">18. GÜN / 4. HAFTA, 3. GÜN · 23 Aralık 2026, Çarşamba</div><h1>LINQ to SQL, tracking ve sorgu performansı</h1><p>API&#x27;de yalnız ihtiyaç duyulan veriyi PostgreSQL&#x27;den çek; LINQ sorgusunun SQL&#x27;e dönüşümünü, tracking ve ilişkili veri yükleme davranışını gözlemle; filtreleme ve sayfalama ekle.</p><div class="metrics"><div><small>ÇALIŞMA</small><strong>09.00–16.00</strong></div><div><small>NET SÜRE</small><strong>5 sa 20 dk</strong></div><div><small>VİDEO</small><strong>23 dk 2 sn</strong></div></div></div><h2>Günlük program</h2><div class="schedulelist"><div class="schedule break"><span class="time">08.00–09.00</span><span>Uyanış, kahvaltı ve hazırlık</span><span></span></div><a class="schedule" href="#query"><span class="time">09.00–10.00</span><span><strong>IQueryable, sorgu yürütme ve tracking</strong><small>Öğrenme ve deneme · G01</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span></span></div><a class="schedule" href="#loading"><span class="time">10.20–11.10</span><span><strong>İlişkili veri yükleme ve projection</strong><small>Öğrenme ve uygulama · G02</small></span><span class="arrow">→</span></a><a class="schedule" href="#compare"><span class="time">11.10–12.00</span><span><strong>Sorgu karşılaştırması ve N+1 deneyi</strong><small>Uygulama · G03</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">12.00–13.00</span><span>Öğle arası</span><span></span></div><a class="schedule" href="#filter"><span class="time">13.00–14.00</span><span><strong>Ürün filtreleme ve query validation</strong><small>Uygulama · G04</small></span><span class="arrow">→</span></a><a class="schedule" href="#pagination"><span class="time">14.00–15.00</span><span><strong>Sıralama, pagination ve kabul testi</strong><small>Öğrenme ve uygulama · G05</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span></span></div><a class="schedule" href="#git"><span class="time">15.20–15.30</span><span><strong>Git ve teslim</strong><small>Teslim</small></span><span class="arrow">→</span></a><a class="schedule" href="#exam"><span class="time">15.30–16.00</span><span><strong>Gün sonu sınavı</strong><small>Bağımsız değerlendirme</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">16.00 sonrası</span><span>Paydos</span><span></span></div></div><div class="reference-links"><a href="#glossary">Kavram sözlüğü →</a><a href="#pitfalls">Sık yapılan hatalar →</a><a href="#algorithm">İsteğe bağlı algoritma →</a></div><div class="muted"><p>Video aralıkları yayımlanmış bölüm listelerinden hesaplanmıştır. NDC
+bölüm listesi: <a href="https://confpad.io/conferences/ndc-london-2024/common-mistakes-in-ef-core" target="_blank" rel="noopener noreferrer">Confpad
+— Common mistakes in EF Core</a>. Yazılı kaynaklar isteğe bağlı olup net
+süreye dahil değildir. Bro Code'da uygun EF Core dersi doğrulanamadı;
+alternatif kaynaklar kullanıldı. Video oynatımı ve C# derleme testi
+doğrulanmadı.</p>
+</div></section><section class="screen" hidden="" id="query"><div class="eyebrow">09.00–10.00 · Öğrenme ve deneme · G01</div><h1>IQueryable, sorgu yürütme ve tracking</h1><aside class="note danger">
+<div class="tag"><strong>Kritik — Önceki günün girdisi</strong></div>
+<ol start="17" type="1">
+<li>günün scoped ProductService, ShopDbContext, Product/Category
+ilişkisi, gerçek PostgreSQL bağlantısı ve ProductResponse DTO'su
+üzerinde çalış. Beş CRUD endpoint'ini bozma ve test verilerini
+shop_ef_test içinde kullan.</li>
+</ol>
+</aside>
+<div class="resource">
+<div class="eyebrow"><strong>Video · Jernej Kavka / NDC London · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=oE8lEP4mKjk&amp;t=1025s" target="_blank" rel="noopener noreferrer">Common
+mistakes in EF Core</a> — 17:05–28:59 · <strong>11:54</strong>.
+IEnumerable/IQueryable ve AsNoTracking; 2024 benchmark sonuçlarını
+birebir bekleme, kendi PostgreSQL ortamında davranışı ölç.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/querying/" target="_blank" rel="noopener noreferrer">Microsoft —
+Querying data</a> — query execution; 5 dk.</p>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/querying/tracking" target="_blank" rel="noopener noreferrer">Microsoft
+— Tracking vs. No-Tracking Queries</a> — Read operations, identity
+resolution; 7 dk.</p>
+</div>
+<h3>Konu anlatımı</h3>
+<p>IQueryable, sorguyu ifade ağacı olarak tutar. Where, OrderBy ve
+Select çağrıları sorguyu kurar; terminal işlem (ToListAsync,
+FirstOrDefaultAsync, CountAsync, AnyAsync) yürütmeye neden olur.
+IEnumerable ile belleğe alınmış nesneler üzerinde çalışırsın; veriyi
+erkenden materialize etmek DB'ye bütün satırları ve kolonları
+getirtebilir.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Metot</th>
+<th>Tipik kullanım sonucu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ToListAsync</td>
+<td>İstenen kayıtların listesi</td>
+</tr>
+<tr class="even">
+<td>FirstOrDefaultAsync</td>
+<td>İlk eşleşme veya varsayılan değer</td>
+</tr>
+<tr class="odd">
+<td>AnyAsync</td>
+<td>Eşleşme var mı?</td>
+</tr>
+<tr class="even">
+<td>CountAsync</td>
+<td>Eşleşme sayısı</td>
+</tr>
+<tr class="odd">
+<td>ToQueryString</td>
+<td>Çevrilen sorgunun teşhis amaçlı SQL gösterimi, sorguyu yürütmez</td>
+</tr>
+</tbody>
+</table>
+</div><p>Tracking, okunan entity'nin değişikliklerini aynı context'te takip
+eder. AsNoTracking salt okunur sonuçlarda bu takibi kaldırabilir. State
+türleri: Added, Unchanged, Modified, Deleted, Detached. DTO projection
+yalnız scalar alan döndürüyorsa entity takip edilmez.</p>
+<h3>Öğretici örnek — kütüphane</h3>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">var query = library.Books
+    .AsNoTracking()
+    .Where(b =&gt; b.Price &gt;= 50m);
+
+Console.WriteLine(query.ToQueryString());
+var books = await query.ToListAsync(ct);
+var count = await query.CountAsync(ct);</code></pre>
+</div><p>ToListAsync ile CountAsync ayrı sorgulardır. ToQueryString her
+komutun çalışma anındaki kesin SQL'i temsil etmek zorunda değildir;
+terminal sorgu davranışını yerel loglarla da gözlemle.</p>
+<h3>G01 — Sorguyu ve tracker'ı
+gözlemle</h3>
+<p>11:54 video, 18:06 konu denemeleri, 30 dk G01.</p>
+<ul>
+<li>Test DB'de Product query'si kur; henüz ToListAsync çağırma.
+ToQueryString ile fiyat filtresinin SQL WHERE bölümüne dönüştüğünü
+göster.</li>
+<li>Ayrı ayrı AnyAsync ve CountAsync çalıştır; sonuç ve SQL komut
+adetlerini kaydet.</li>
+<li>Bir ürünü normal tracking ile oku, adını değiştir ama henüz
+kaydetme. ChangeTracker.DetectChanges sonrası state'i gözlemle. Test
+context'ini dispose et; değişikliği saklama.</li>
+<li>Aynı ürünü yeni context'te AsNoTracking ile oku; tracker davranışını
+karşılaştır. Hassas parametreleri ve bağlantı bilgilerini loglama.</li>
+</ul>
+</section><section class="screen" hidden="" id="loading"><div class="eyebrow">10.20–11.10 · Öğrenme ve uygulama · G02</div><h1>İlişkili veri yükleme ve projection</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Milan Jovanović · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=uUWhU8H5uzg&amp;t=118s" target="_blank" rel="noopener noreferrer">5 EF
+Performance Tips You NEED to Know + BENCHMARKS</a> — 01:58–08:26 ·
+<strong>6:28</strong>. Gerekli kolonları seçme ve navigation üzerinden
+veri okuma; eski EF örneklerinde .NET 10/Npgsql kullan, benchmark
+rakamlarını kendi ölçümünden ayır.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/querying/related-data/" target="_blank" rel="noopener noreferrer">Microsoft
+— Loading Related Data</a> — eager, explicit, lazy; 7 dk.</p>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" target="_blank" rel="noopener noreferrer">Microsoft
+— Efficient querying</a> — Project only properties you need; 5 dk.</p>
+</div>
+<h3>Konu anlatımı</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Yöntem</th>
+<th>Ne zaman?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Eager loading</td>
+<td>Sorguyla beraber ilişkili entity gerektiğinde
+Include/ThenInclude</td>
+</tr>
+<tr class="even">
+<td>Explicit loading</td>
+<td>Entity yüklendikten sonra ilişki gerektiğinde ayrıca yükleme</td>
+</tr>
+<tr class="odd">
+<td>Lazy loading</td>
+<td>Navigation'a erişince otomatik sorgu; N+1 riski; bu hafta açma</td>
+</tr>
+<tr class="even">
+<td>Projection</td>
+<td>İstemciye gereken alanları Select ile doğrudan şekillendir</td>
+</tr>
+</tbody>
+</table>
+</div><h3>Öğretici örnek — kütüphane</h3>
+<p>Book ile Shelf ilişkisi varsa:</p>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">var loaded = await library.Books
+    .Include(b =&gt; b.Shelf)
+    .ToListAsync(ct);
+
+var summary = await library.Books
+    .Select(b =&gt; new { b.Title, ShelfName = b.Shelf.Name })
+    .ToListAsync(ct);</code></pre>
+</div><p>İlk sorgu entity grafiğini yükler; ikincisi yalnız gerekli alanları
+döndürür (Shelf modelinde Name alanı olduğu varsayılır). Bir siparişin
+satırları ve ürünleri gerektiğinde Include(o =&gt;
+o.Items).ThenInclude(i =&gt; i.Product) gibi zincir kullanılabilir. DTO
+için Select tercih edilirse aynı amaç için Include çoğu kez
+gereksizdir.</p>
+<h3>G02 — İlişkili katalog</h3>
+<p>6:28 video, 13:32 üç yükleme türünü karşılaştırma, 30 dk
+uygulama.</p>
+<ul>
+<li>Product'ları Category ile eager loading kullanarak oku. SQL'i
+gözlemle.</li>
+<li>Aynı raporu yalnız ürün adı, fiyat ve kategori adı içeren projection
+ile döndür. SQL SELECT kolonlarını karşılaştır.</li>
+<li>Bir kayıt için explicit loading dene. Lazy loading kurma; bir liste
+için her kaydın category bilgisini ayrı sorgulamanın kaç sorgu
+ürettiğini tahmin et.</li>
+<li>İki yaklaşımın sonuç değerlerinin aynı, taşınan veri şeklinin farklı
+olduğunu docs/day18-results.md'de göster.</li>
+</ul>
+</section><section class="screen" hidden="" id="compare"><div class="eyebrow">11.10–12.00 · Uygulama · G03</div><h1>Sorgu karşılaştırması ve N+1 deneyi</h1><h3>Görev tanımı</h3>
+<p>Test DB'de en az üç farklı ürün ve iki kategori olsun. Aynı raporu
+iki yöntemle çıkar: 100 TL veya daha pahalı ürünlerin yalnız adı ve
+kategori adı.</p>
+<ul>
+<li>Yöntem A: Ürünleri gereğinden erken listeye al, filtreyi bellekte
+uygula. Kategori bilgisini her kayıtta ayrı DB sorgusuyla getirerek N+1
+davranışını bilinçli üret.</li>
+<li>Yöntem B: IQueryable üzerinde filtre ve DTO projection ile işi DB'de
+bırak. Lazy loading açma.</li>
+<li>Her yöntemi yeni scope/context ile ve aynı sabit veri üzerinde
+çalıştır; loglardan DB komut sayısını, SELECT kolonlarını ve döndürülen
+satırları kaydet. Süre ölçersen tek çalıştırmanın gürültülü
+olabileceğini belirt.</li>
+<li>Beklenen sonuç seti aynı olmalı. Gözlenen komut adedi ve veri taşıma
+farkını kendi sonuçlarınla açıkla; hız oranını tahmin diye yazma.</li>
+</ul>
+<h3>Bug Fix — Erken
+materialization</h3>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">var allBooks = await library.Books.ToListAsync(ct);
+var result = allBooks.Where(b =&gt; b.Price &gt;= 100m)
+    .Select(b =&gt; b.Title).ToList();</code></pre>
+</div><p>10 dk kusuru yeniden üret, 10 dk nedenini incele, 15 dk düzeltip
+SQL'i karşılaştır, son 15 dk G03 raporunu kaydet. Beklenen: filtre ve
+projection veritabanında, aynı sonuç. Hazır çözüm yok.</p>
+</section><section class="screen" hidden="" id="filter"><div class="eyebrow">13.00–14.00 · Uygulama · G04</div><h1>Ürün filtreleme ve query validation</h1><h3>Görev tanımı</h3>
+<p>Mağaza istemcisi, var olan GET /api/products üzerinden kategori ve
+fiyat aralığına göre ürün arayabilmeli. 10 dk sözleşme, 35 dk
+gerçekleştirme, 15 dk HTTP testi.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Parametre</th>
+<th>Kurallar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>category</td>
+<td>İsteğe bağlı; boş olmayan geçerli kategori adı, 17. gün yazım
+politikası</td>
+</tr>
+<tr class="even">
+<td>minPrice</td>
+<td>İsteğe bağlı decimal, 0 veya daha büyük</td>
+</tr>
+<tr class="odd">
+<td>maxPrice</td>
+<td>İsteğe bağlı decimal, 0 veya daha büyük</td>
+</tr>
+<tr class="even">
+<td>page</td>
+<td>İsteğe bağlı pozitif int, pageSize ile birlikte</td>
+</tr>
+<tr class="odd">
+<td>pageSize</td>
+<td>İsteğe bağlı pozitif int, en fazla 100, page ile birlikte</td>
+</tr>
+</tbody>
+</table>
+</div><ul>
+<li>Parametre yoksa eski liste davranışını koru. Dönen tip mevcut
+ProductResponse JSON dizisi olmalı; yeni bir sarmalayıcı oluşturma.</li>
+<li>Min &gt; max, negatif fiyat, page/pageSize eksik veya geçersizse 400
+üret; sorgu hatalarını güvenli biçimde ProblemDetails ile dön. Parse
+edilemeyen değerleri [ApiController] doğrulaması ile kontrol et.</li>
+<li>ProductService IQueryable sorgusuna yalnız gönderilmiş filtreleri
+eklesin; Category.Name üzerinden ilişkili filtre uygula. Filtrenin sınır
+değerleri dahil olmalı.</li>
+<li>Gereksiz erken ToList veya AsEnumerable kullanma; projection ve
+async yürütme tek akışta tamamlanmalı. Salt okunur sorguda tracking
+gereksizse devre dışı bırak.</li>
+</ul>
+<h3>Örnek çağrılar</h3>
+<div class="code"><div class="codebar"><span>HTTP</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-http">GET http://localhost:5077/api/products?category=Electronics&amp;minPrice=200&amp;maxPrice=500
+
+###
+GET http://localhost:5077/api/products?minPrice=501&amp;maxPrice=100</code></pre>
+</div><p>İlk istek seed'deki Mouse ve Keyboard'u içermeli; ikinci istek 400
+dönmeli. Gerçek portu kendi uygulamana göre değiştir.</p>
+</section><section class="screen" hidden="" id="pagination"><div class="eyebrow">14.00–15.00 · Öğrenme ve uygulama · G05</div><h1>Sıralama, pagination ve kabul testi</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Jernej Kavka / NDC London · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=oE8lEP4mKjk&amp;t=1932s" target="_blank" rel="noopener noreferrer">Common
+mistakes in EF Core — Ignoring pagination</a> — 32:12–36:52 ·
+<strong>4:40</strong>. DB seviyesinde sayfalama ve Count. 2024 örneğini
+.NET 10/Npgsql ile uygula.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/querying/pagination" target="_blank" rel="noopener noreferrer">Microsoft
+— Pagination</a> — offset pagination ve sıralama; 5 dk.</p>
+</div>
+<h3>Konu anlatımı</h3>
+<p>Bir sayfa için offset (page - 1) × pageSize, limit pageSize'dır.
+Sıralama yapılmadan sayfalama kararlı değildir. Aynı fiyata sahip
+ürünler için ID ikinci sıralama anahtarı olmalıdır. Offset hesabında
+taşma oluşabilecek çok büyük sayfa değerlerine karşı güvenli
+hesap/kontrol yap.</p>
+<h3>G05 — Ürün arama özelliğini
+bitir</h3>
+<p>4:40 video, 25:20 uygulama, 30 dk kabul testi.</p>
+<ul>
+<li>Önce filtre, sonra fiyat ve ID ile artan sıralama, sonra Skip/Take;
+en sonda DTO projection ve async yürütme. Page/pageSize olmadığında
+sayfalama uygulama.</li>
+<li>Tek sorgunun WHERE, ORDER BY, LIMIT/OFFSET (veya eşdeğer PostgreSQL
+SQL'i) ürettiğini doğrula. ToQueryString ve yerel command logu
+kullan.</li>
+<li>Aynı veriyle iki sayfa isteğinde kayıtların çakışmadığını doğrula.
+Boş liste 200 ve [] olarak kalmalı. Test için Notebook, Mouse, Keyboard
+seed'ini kullan ve aynı fiyatlı bir ürün ekleyerek tie-breaker'ı
+sına.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>İstek (seed)</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GET /api/products</td>
+<td>200, mevcut ürün dizisi</td>
+</tr>
+<tr class="even">
+<td>?category=Electronics</td>
+<td>Mouse, Keyboard</td>
+</tr>
+<tr class="odd">
+<td>?minPrice=80&amp;maxPrice=250</td>
+<td>Notebook, Mouse</td>
+</tr>
+<tr class="even">
+<td>?minPrice=9999</td>
+<td>200, []</td>
+</tr>
+<tr class="odd">
+<td>?page=1&amp;pageSize=2</td>
+<td>Notebook (80), Mouse (250)</td>
+</tr>
+<tr class="even">
+<td>?page=2&amp;pageSize=2</td>
+<td>Keyboard (500)</td>
+</tr>
+<tr class="odd">
+<td>?page=1 veya ?pageSize=2</td>
+<td>400</td>
+</tr>
+<tr class="even">
+<td>?page=0&amp;pageSize=101</td>
+<td>400</td>
+</tr>
+<tr class="odd">
+<td>?minPrice=-1 veya ?minPrice=500&amp;maxPrice=100</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+</div><p>Her test için sabit seed kullan; eş fiyatlı ek denemeyi diğer
+sonuçlardan ayır. 17. günün POST/PUT/DELETE senaryolarını en az birer
+kez regresyon olarak kontrol et.</p>
+</section><section class="screen" hidden="" id="git"><div class="eyebrow">15.20–15.30 · Teslim</div><h1>Git ve teslim</h1><ul>
+<li>Api/requests.http içinde filtre, geçersiz parametre ve iki sayfa
+istekleri bulunsun.</li>
+<li>docs/day18-results.md: G01 tracking ve SQL, G02 projection, G03
+sorgu sayısı, G05 HTTP status ve gerçek ID/SQL kanıtı.</li>
+<li>Build al. Ürün response sözleşmesi değişmediyse diff'i kontrol
+ederek commit et.</li>
+</ul>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet build
+git status
+git add -- Api docs
+git diff --cached
+git commit -m "Add server-side product filtering and pagination"</code></pre>
+</div></section><section class="screen" hidden="" id="exam"><div class="eyebrow">15.30–16.00 · Bağımsız değerlendirme</div><h1>Gün sonu sınavı</h1><p>10 dk teori, 15 dk kodlama, 5 dk kayıt. Kaynak kullanmadan çöz.</p>
+<h3>Teori — 50 puan</h3>
+<ol type="1">
+<li>IQueryable ve IEnumerable farkını SQL açısından açıkla.</li>
+<li>ToListAsync ve ToQueryString hangi işi yapar? Hangisi sorguyu
+yürütür?</li>
+<li>AsNoTracking neden salt okunur sorguda yararlı olabilir?</li>
+<li>N+1 problemini bir örnekle tanımla.</li>
+<li>Sayfalama neden fiyat eşit olduğunda ikinci sıralama anahtarına
+ihtiyaç duyar?</li>
+</ol>
+<h3>Uygulama — 50 puan</h3>
+<p>Ayrı bir taslakta Book ve Author ilişkisi bulunan context'i varsay.
+Bir yazar adı ve minimum sayfa sayısı ile filtrelenen, sayfa sayısı ve
+ID'ye göre sıralanan, 5 kayıtlık sayfalı kitap özet sorgusu tasarla.
+Özet yalnız title, authorName ve pageCount içersin. DB tarafında filtre
+(15), sıralama/sayfalama (15), projection (10), async ve no-tracking
+kararı (10). Çözümü kaydet.</p>
+</section><section class="screen" hidden="" id="glossary"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Kavram sözlüğü</h1><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Terim</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IQueryable</td>
+<td>Sağlayıcının çevirebileceği sorgu ifadesi</td>
+</tr>
+<tr class="even">
+<td>Materialization</td>
+<td>Sorgu sonucunun C# nesnelerine dönüştürülmesi</td>
+</tr>
+<tr class="odd">
+<td>Tracking</td>
+<td>Context'in entity state ve değişikliklerini izlemesi</td>
+</tr>
+<tr class="even">
+<td>Projection</td>
+<td>Sorgudan yalnız gerekli alanların seçilmesi</td>
+</tr>
+<tr class="odd">
+<td>N+1</td>
+<td>İlk sorgu ardından her satır için ayrı sorgu</td>
+</tr>
+<tr class="even">
+<td>Offset pagination</td>
+<td>Sıralı sonuçta atlama ve limit</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" hidden="" id="pitfalls"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Sık yapılan hatalar</h1><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ToList önce Where</td>
+<td>Filtreyi DB sorgusunda kur</td>
+</tr>
+<tr class="even">
+<td>Her navigation için loop sorgusu</td>
+<td>Projection veya uygun eager loading</td>
+</tr>
+<tr class="odd">
+<td>Include ile bütün grafiği çekmek</td>
+<td>Gereken alanları seç</td>
+</tr>
+<tr class="even">
+<td>OrderBy olmadan Skip/Take</td>
+<td>Kararlı fiyat/ID sıralaması</td>
+</tr>
+<tr class="odd">
+<td>Boş listeye 404</td>
+<td>200 ve boş dizi</td>
+</tr>
+<tr class="even">
+<td>Güncellemeyi no-tracking entity ile otomatik beklemek</td>
+<td>Tracking ve state yönetimini bilinçli kullan</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" hidden="" id="algorithm"><div class="eyebrow">İsteğe bağlı · Algoritma · Easy · C#</div><h1>LeetCode 88 — Merge Sorted Array</h1><aside class="note optional">
+<div class="tag"><strong>İsteğe bağlı</strong></div>
+<p><a href="https://leetcode.com/problems/merge-sorted-array/" target="_blank" rel="noopener noreferrer">LeetCode
+— Merge Sorted Array</a> · Günlük süreye dahil değil.</p>
+</aside>
+<p>Sıralı iki tamsayı dizisini platformun verdiği koşullarda tek sıralı
+diziye birleştir. Örnek: [1,2,3,0,0,0], m=3 ve [2,5,6], n=3 →
+[1,2,2,3,5,6]. Sıralama ve veri işleme mantığını pekiştir; hazır çözüm
+kullanma.</p>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#query" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 18 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day18-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day18-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script></body></html>

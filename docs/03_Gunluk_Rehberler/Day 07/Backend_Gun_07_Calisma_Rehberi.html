@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>7. Gün (2. Hafta, 2. Gün) — ASP.NET Core Web API, DTO ve Validation</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 07 / 2. HAFTA · 2. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav aria-label="Konu menüsü" class="sidebar" id="sidebar"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program</span></a><a class="navitem" href="#setup"><span class="navindex">01</span><span>ASP.NET Core ve proje kurulumu<small>09.00–09.35</small></span></a><a class="navitem" href="#routing"><span class="navindex">02</span><span>Routing, OpenAPI ve ilk HTTP isteği<small>09.35–10.00</small></span></a><a class="navitem" href="#read"><span class="navindex">03</span><span>Ürün modeli ve GET uçları<small>10.20–11.00</small></span></a><a class="navitem" href="#write"><span class="navindex">04</span><span>POST, PUT ve DELETE<small>11.00–12.00</small></span></a><a class="navitem" href="#dto"><span class="navindex">05</span><span>DTO, model binding ve doğrulama<small>13.00–14.00</small></span></a><a class="navitem" href="#test"><span class="navindex">06</span><span>API istekleri ve kabul testi<small>14.00–15.00</small></span></a><a class="navitem" href="#git"><span class="navindex">07</span><span>Git ve teslim<small>15.20–15.30</small></span></a><a class="navitem" href="#exam"><span class="navindex">08</span><span>Gün sonu sınavı<small>15.30–16.00</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#glossary"><span class="navindex">09</span><span>Kavram sözlüğü<small>Başvuru</small></span></a><a class="navitem" href="#pitfalls"><span class="navindex">10</span><span>Sık yapılan hatalar<small>Başvuru</small></span></a><a class="navitem" href="#algorithm"><span class="navindex">11</span><span>LeetCode 27 — Remove Element<small>İsteğe bağlı</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">7. GÜN / 2. HAFTA, 2. GÜN · 8 Aralık 2026, Salı</div><h1>ASP.NET Core Web API, DTO ve Validation</h1><p>İlk controller tabanlı ürün API’sini oluştur; DTO ve doğrulama ile HTTP sözleşmesini uygula.</p><div class="metrics"><div><small>ÇALIŞMA</small><strong>09.00–16.00</strong></div><div><small>NET SÜRE</small><strong>5 sa 20 dk</strong></div><div><small>VİDEO</small><strong>52 dk 24 sn</strong></div></div></div><h2>Günlük program</h2><div class="schedulelist"><div class="schedule break"><span class="time">08.00–09.00</span><span>Uyanış, kahvaltı ve hazırlık</span><span></span></div><a class="schedule" href="#setup"><span class="time">09.00–09.35</span><span><strong>ASP.NET Core ve proje kurulumu</strong><small>Öğrenme · G01</small></span><span class="arrow">→</span></a><a class="schedule" href="#routing"><span class="time">09.35–10.00</span><span><strong>Routing, OpenAPI ve ilk HTTP isteği</strong><small>Öğrenme · G02</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span></span></div><a class="schedule" href="#read"><span class="time">10.20–11.00</span><span><strong>Ürün modeli ve GET uçları</strong><small>Uygulama · G03</small></span><span class="arrow">→</span></a><a class="schedule" href="#write"><span class="time">11.00–12.00</span><span><strong>POST, PUT ve DELETE</strong><small>Uygulama · G04</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">12.00–13.00</span><span>Öğle arası</span><span></span></div><a class="schedule" href="#dto"><span class="time">13.00–14.00</span><span><strong>DTO, model binding ve doğrulama</strong><small>Öğrenme ve uygulama · G05</small></span><span class="arrow">→</span></a><a class="schedule" href="#test"><span class="time">14.00–15.00</span><span><strong>API istekleri ve kabul testi</strong><small>Uygulama · G06</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span></span></div><a class="schedule" href="#git"><span class="time">15.20–15.30</span><span><strong>Git ve teslim</strong><small>Teslim</small></span><span class="arrow">→</span></a><a class="schedule" href="#exam"><span class="time">15.30–16.00</span><span><strong>Gün sonu sınavı</strong><small>Bağımsız değerlendirme</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">16.00 sonrası</span><span>Paydos</span><span></span></div></div><div class="reference-links"><a href="#glossary">Kavram sözlüğü →</a><a href="#pitfalls">Sık yapılan hatalar →</a><a href="#algorithm">İsteğe bağlı algoritma →</a></div><div class="muted"><p>Video aralıkları yayımlanmış bölüm listelerinden hesaplanmıştır (1× hız; reklam ve duraklatma hariç). Yazılı kaynak süreleri çalışma bütçesidir. Bro Code’da bu konuları doğrudan kapsayan uygun ders doğrulanamadı; alternatif İngilizce kaynaklar kullanıldı. Video oynatımı ve C# örneklerinin derlenmesi doğrulanmadı. Bölüm listeleri: <a href="https://www.classcentral.com/course/freecodecamp-build-rest-apis-in-net-9-full-course-for-beginners-455823" rel="noopener noreferrer" target="_blank">freeCodeCamp zaman listesi</a>, <a href="https://www.clipzui.cc/?q=%23ASPNETCOREWEBAPI" rel="noopener noreferrer" target="_blank">Frank Liu zaman listesi</a>.</p>
+</div></section><section class="screen" hidden="" id="setup"><div class="eyebrow">09.00–09.35 · Öğrenme · G01</div><h1>ASP.NET Core ve proje kurulumu</h1><p>Bugün Day06'da tasarladığın ürün sözleşmesini gerçek HTTP isteklerine cevap veren bir uygulamaya dönüştüreceksin. Visual Studio ve .NET 10 kullanacağız. Veritabanı kurulmayacak.</p>
+<aside class="note danger">
+<div class="tag"><strong>Kritik — Önceki günün girdisi</strong></div>
+<p>Day06/docs/api-contract.md dosyasını aç. Ürünlerin beş operasyonunu ve doğrulama kurallarını bu projede koruyacaksın. 8. ve 9. gün aynı API üzerinde ilerleyecek.</p>
+</aside>
+<h3>Çalışma sırası</h3>
+<ul>
+<li>09.00–09.05: GET, POST, PUT, DELETE ve 201/204/404 kodlarını hatırla.</li>
+<li>09.05–09.13: Video bölümü (5:15), ardından kısa not.</li>
+<li>09.13–09.23: Yazılı kaynağı oku.</li>
+<li>09.23–09.35: Projeyi oluştur ve çalıştır.</li>
+</ul>
+<div class="resource">
+<div class="eyebrow"><strong>Video · freeCodeCamp / Code A Future · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=38GNKtclDdE&amp;t=122s" rel="noopener noreferrer" target="_blank">Build REST APIs in .NET 9 — Getting started</a> — 02:02–07:17 · <strong>5:15</strong>. Proje şablonu ve dosyalar. Videoda .NET 9 var; sen .NET 10 kullan, SQL bölümüne geçme.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Create a controller-based web API</a> — proje oluşturma ve controller bölümleri. EF Core adımlarını bugün yapma.</p>
+</div>
+<h3>Kurulum</h3>
+<p>Ana çalışma klasöründe PowerShell aç. Projeyi tek kök altında tut; ileride test projesi de eklenecek.</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet new sln -n Shop -o Shop
+cd Shop
+dotnet new webapi --use-controllers -n Shop.Api -o Api -f net10.0
+dotnet sln add Api/Shop.Api.csproj
+dotnet run --project Api/Shop.Api.csproj --no-launch-profile --urls http://localhost:5077
+</code></pre></div>
+<p>Shop.slnx dosyasını Visual Studio'da aç. Terminalde Now listening on satırını bul. Örnekleri yerel HTTP portu 5077 ile çalıştıracağız; yalnız localhost üzerinde. Şablonda UseHttpsRedirection varsa bu HTTP eğitim ortamı için geçici olarak kaldır veya HTTPS profilini kullanıp bütün adresleri ona göre değiştir. Gerçek üretimde HTTPS gereklidir.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Sorumluluk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program.cs</td>
+<td>Servisleri kaydeder ve HTTP pipeline'ını kurar.</td>
+</tr>
+<tr>
+<td>Controllers/</td>
+<td>HTTP isteklerine karşılık gelen action metotlarını içerir.</td>
+</tr>
+<tr>
+<td>appsettings.json</td>
+<td>Uygulama ayarlarını tutar.</td>
+</tr>
+<tr>
+<td>Properties/launchSettings.json</td>
+<td>Yerel çalıştırma profillerini içerir.</td>
+</tr>
+<tr>
+<td>Shop.Api.csproj</td>
+<td>SDK, hedef framework ve paket referansları.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>AddControllers()</code> controller altyapısını kaydeder; <code>MapControllers()</code> attribute routing ile tanımlanan uçları bağlar. Minimal API ise MapGet gibi metotlarla doğrudan endpoint tanımlar.</p>
+</section><section class="screen" hidden="" id="routing"><div class="eyebrow">09.35–10.00 · Öğrenme · G02</div><h1>Routing, OpenAPI ve ilk HTTP isteği</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Microsoft / Safia Abdalla · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/shows/back-end-web-development-with-dotnet-for-beginners/testing-dotnet-web-apis-with-http-files-backend-web-development-with-dotnet-for-beginners" rel="noopener noreferrer" target="_blank">Testing .NET Web APIs with .http files</a> — 00:29–05:23 · <strong>4:54</strong>. Sayfada 00:29 bölümünü seç. Video VS Code kullanıyor; Visual Studio'da .http dosyasındaki Send Request bağlantısını kullanabilirsin.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Create web APIs</a> — ControllerBase, ApiController ve attribute routing. 5 dk.</p>
+</div>
+<h3>Öğretici örnek — farklı bir kaynak</h3>
+<p>Aşağıdaki örnek ürün görevinin çözümü değildir. Controller içindeki route ile HTTP metodunun nasıl birleştiğini görmek için kullan.</p>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/ping")]
+public class PingController : ControllerBase
+{
+    [HttpGet("{name}")]
+    public IActionResult Get(string name)
+    {
+        return Ok(new { message = $"Hello {name}" });
+    }
+}
+</code></pre></div>
+<p>Controllers/PingController.cs dosyasına ekle. Sunucuyu yeniden başlat ve ikinci terminalden çalıştır:</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">curl.exe -i http://localhost:5077/api/ping/Ayse
+</code></pre></div>
+<p>Beklenen: 200 ve <code>{"message":"Hello Ayse"}</code>. <code>Route</code> ortak adresi, <code>HttpGet</code> metodun adres ekini belirler. <code>[ApiController]</code> API'ye özgü davranışları etkinleştirir.</p>
+<h3>G02 — İstek dosyasını hazırla</h3>
+<ul>
+<li>Api klasöründe <code>requests.http</code> oluştur. İlk satırda <code>@baseUrl = http://localhost:5077</code> yaz. Altında <code>GET {{baseUrl}}/api/ping/Ayse</code> isteği ve <code>###</code> ayıracı olsun.</li>
+<li>Development ortamında şablondaki AddOpenApi / MapOpenApi mevcutsa <code>/openapi/v1.json</code> adresine istek gönder. <code>paths</code> altında ping adresini ara. Ortam Production ise OpenAPI'nin görünmemesi normaldir; sadece yerel deneme için Development profiliyle başlat.</li>
+<li>Ping örneğini doğruladıktan sonra ürün görevine geç. İstersen PingController'ı kaldır.</li>
+</ul>
+<aside class="note">
+<div class="tag"><strong>Uyarı — Atlanabilir deneme</strong></div>
+<p>OpenAPI belgesi veya Visual Studio .http gönderimi sorun çıkarırsa curl.exe ile ilerle. Swagger UI kurulumu bugün gerekli değildir.</p>
+</aside>
+</section><section class="screen" hidden="" id="read"><div class="eyebrow">10.20–11.00 · Uygulama · G03</div><h1>Ürün modeli ve GET uçları</h1><div class="resource">
+<div class="eyebrow"><strong>Video · freeCodeCamp / Code A Future · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=38GNKtclDdE&amp;t=437s" rel="noopener noreferrer" target="_blank">Models, controller, in-memory list</a> — 07:17–12:40 · <strong>5:23</strong>. Model ve liste oluşturma. 5 dk yazılı kaynak, kalan 29:37 uygulama.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/training/modules/build-web-api-aspnet-core/" rel="noopener noreferrer" target="_blank">Microsoft Learn — Controller-based API training</a> — Add a controller, read operations.</p>
+</div>
+<h3>Görev tanımı</h3>
+<p>Bir mağaza, ürün kataloğunu mobil uygulamaya açmak istiyor. İlk olarak istemci bütün ürünleri veya belirli ID'ye sahip bir ürünü okuyabilmelidir.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Name</th>
+<th>Price (TL)</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Mouse</td>
+<td>250</td>
+<td>Electronics</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Keyboard</td>
+<td>500</td>
+<td>Electronics</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Notebook</td>
+<td>80</td>
+<td>Office</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Dosyalar</h3>
+<ul>
+<li><code>Models/Product.cs</code>: Id (int), Name (string), Price (decimal), Category (string) özellikleri. Bu aşamada basit public get/set kullanabilirsin.</li>
+<li><code>Controllers/ProductsController.cs</code>: <code>[ApiController]</code>, <code>[Route("api/products")]</code>, ControllerBase. Geçici olarak <code>private static</code> bir liste ve sonraki ID için sayaç kullan. Controller örneği her istekte yeniden oluşturulabildiği için listeyi instance alanı yapma.</li>
+</ul>
+<h3>Gereksinimler ve kabul kriterleri</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>İşlem</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET /api/products</td>
+<td>200; başlangıçtaki üç ürün JSON dizisi</td>
+</tr>
+<tr>
+<td>GET /api/products/101</td>
+<td>200; Mouse nesnesi</td>
+</tr>
+<tr>
+<td>GET /api/products/999</td>
+<td>404</td>
+</tr>
+<tr>
+<td>Liste boşsa</td>
+<td>200 ve []</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GetById(int id)</code> için <code>HttpGet("{id:int}")</code> kullan. ID eşleşmesini LINQ ile yapabilirsin. Tüm okuma metotları senkron kalmalı; bellekteki liste işlemi I/O değildir.</p>
+<aside class="note danger">
+<div class="tag"><strong>Kritik — Günün ana projesi</strong></div>
+<p>G03'teki model ve controller'ı sakla. G04 ve G05 bunları genişletecek; 8. gün listeyi store sınıfına taşıyacağız. Bugünkü statik liste yalnızca yerel, sıralı istek denemeleri içindir; thread-safe veya kalıcı değildir.</p>
+</aside>
+</section><section class="screen" hidden="" id="write"><div class="eyebrow">11.00–12.00 · Uygulama · G04</div><h1>POST, PUT ve DELETE</h1><div class="resource">
+<div class="eyebrow"><strong>Video · freeCodeCamp / Code A Future · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=38GNKtclDdE&amp;t=760s" rel="noopener noreferrer" target="_blank">HTTP Methods — controller CRUD</a> — 12:40–32:42 · <strong>20:02</strong>. Yalnız bu aralık; SQL Server kurulumu bölümüne geçme.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/web-api/action-return-types?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Controller action return types</a> — IActionResult, ActionResult&lt;T&gt;, CreatedAtAction. 5 dk; kalan 34:58 kodlama.</p>
+</div>
+<h3>Görev tanımı</h3>
+<p>G03'te oluşturduğun ProductsController'a ürün ekleme, tam güncelleme ve silme özelliklerini kazandır. İstemci ürün ID'sini belirleyemez. DTO ayrımını öğleden sonra yapacağız; geçici olarak Product gövdesi kabul edilebilir ancak POST sırasında gelen Id'yi yok say.</p>
+<h3>İş kuralları</h3>
+<ul>
+<li>POST: Name ve Category boş/boşluk olamaz; Price negatif olamaz. Geçersiz istekte liste değişmesin. Sunucu ID üretir (ilk yeni ID 104); silinen ID yeniden kullanılmaz. Geçerli ürünü ekle ve GetById action'ına yönlendiren 201 CreatedAtAction sonucu üret.</li>
+<li>PUT: URL'deki id ile ürünü bul. Bulunamazsa 404; bulunursa yalnız Name, Price ve Category değerlerini değiştir. ID değişmemeli. Geçersiz alanlarda 400 dön ve eski değerleri koru. Başarılı güncellemede 204 dön.</li>
+<li>DELETE: ID mevcutsa sil ve 204 dön; değilse 404. Silme cevabında JSON gövdesi olmamalı.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>İstek</th>
+<th>Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST Cable / 150 / Electronics</td>
+<td>201, Location yeni ürün adresi</td>
+</tr>
+<tr>
+<td>PUT 101 / Mouse Pro / 300 / Electronics</td>
+<td>204; GET 101 yeni değerleri verir</td>
+</tr>
+<tr>
+<td>PUT 999 / geçerli body</td>
+<td>404; yeni ürün oluşmaz</td>
+</tr>
+<tr>
+<td>DELETE 103</td>
+<td>204; sonra GET 103 → 404</td>
+</tr>
+<tr>
+<td>POST negatif fiyat</td>
+<td>400; liste sayısı değişmez</td>
+</tr>
+</tbody>
+</table></div>
+<p>İstekleri birer birer çalıştır. Yeni ürünün ID'sini response'dan al, elle varsayma. Sunucuyu yeniden başlatırsan bellek içi veri başlangıca döner.</p>
+</section><section class="screen" hidden="" id="dto"><div class="eyebrow">13.00–14.00 · Öğrenme ve uygulama · G05</div><h1>DTO, model binding ve doğrulama</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Frank Liu · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=SsnpkRNhpmk&amp;t=3077s" rel="noopener noreferrer" target="_blank">Web API Development — Model Binding and Data Annotations</a> — 00:51:17–01:08:07 · <strong>16:50</strong>. Video .NET 8; controller model binding ve doğrulama kavramlarını izle, şablonu değiştirme.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Controller API tutorial</a> — Prevent over-posting (DTO) bölümü; <a href="https://learn.microsoft.com/en-us/aspnet/core/mvc/models/validation?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Model validation</a> — Validation attributes ve API controller davranışı. 15 dk.</p>
+</div>
+<h3>Kavramlar</h3>
+<ul>
+<li>DTO (Data Transfer Object), istemciye sunulan veri sözleşmesidir. Domain modeli ile aynı olmak zorunda değildir.</li>
+<li>Model binding, route/query/body verilerini C# parametrelerine ve nesnelerine dönüştürür. JSON serialization ise C# nesnesinin JSON biçimine çevrilmesidir.</li>
+<li><code>[ApiController]</code>, geçersiz model state durumunda action çalışmadan 400 ValidationProblemDetails üretebilir. <code>[Required]</code> ve <code>[Range]</code> gibi öznitelikler doğrulama kurallarını tanımlar.</li>
+</ul>
+<h3>Öğretici örnek — müşteri kaydı</h3>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">using System.ComponentModel.DataAnnotations;
+
+public class RegisterCustomerRequest
+{
+    [Required]
+    public string? Name { get; set; }
+
+    [Required]
+    [Range(1, 120)]
+    public int? Age { get; set; }
+}
+</code></pre></div>
+<p>Nullable <code>int?</code> ile alanın gönderilmemesi, sıfır gönderilmesinden ayrılır. <code>[Required]</code> eksik değeri reddeder. Bu sınıf ürün projesine eklenmek zorunda değildir.</p>
+<h3>G05 — Ürün sözleşmesini ayır</h3>
+<p>İstemcinin gönderdiği JSON ile sunucunun sakladığı Product modelini ayır. 8. gün aynı DTO'lar kullanılacak.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dtos/CreateProductRequest.cs</td>
+<td>Name, Price, Category; Id yok</td>
+</tr>
+<tr>
+<td>Dtos/UpdateProductRequest.cs</td>
+<td>Aynı üç düzenlenebilir alan; Id yok</td>
+</tr>
+<tr>
+<td>Dtos/ProductResponse.cs</td>
+<td>Id, Name, Price, Category</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Request alanları zorunlu olmalı; Name ve Category boşluk dahil boş değerleri reddetsin. Price için <code>decimal?</code>, Required ve decimal Range veya açık model doğrulaması kullan. Fiyatın 0 olması geçerlidir, alanın hiç gönderilmemesi geçersizdir.</li>
+<li>POST ve PUT action'larının parametrelerini ilgili request DTO'suna değiştir. Geçerli DTO'yu Product nesnesine eşle. GET ve başarılı POST yanıtlarında ProductResponse kullan.</li>
+<li>Alan doğrulaması başarısızken listeye yazma. Yanıt JSON'unda camelCase alan adlarını kontrol et. Bilinmeyen JSON alanları varsayılan olarak yok sayılabilir; istemci id gönderse dahi yeni kimliği sunucu üretmelidir.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>JSON örneği</th>
+<th>Beklenen POST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{"name":"Cable","price":150,"category":"Electronics"}</td>
+<td>201</td>
+</tr>
+<tr>
+<td>{"name":"Cable","price":0,"category":"Electronics"}</td>
+<td>201</td>
+</tr>
+<tr>
+<td>{"name":"Cable","category":"Electronics"}</td>
+<td>400</td>
+</tr>
+<tr>
+<td>{"name":" ","price":10,"category":"Office"}</td>
+<td>400</td>
+</tr>
+<tr>
+<td>{"name":"Pen","price":-1,"category":"Office"}</td>
+<td>400</td>
+</tr>
+</tbody>
+</table></div>
+<p>Video 16:50 ve okuma 15:00 sonrasında kalan 28:10 içinde DTO'ları oluştur, metotları düzenle ve geçerli/hatalı POST ile kontrol et.</p>
+</section><section class="screen" hidden="" id="test"><div class="eyebrow">14.00–15.00 · Uygulama · G06</div><h1>API istekleri ve kabul testi</h1><div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/test/http-files?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Use .http files in Visual Studio</a> — Request syntax ve variables; 5 dk.</p>
+</div>
+<h3>İstek örneği</h3>
+<div class="code"><div class="codebar"><span>HTTP</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-http">@baseUrl = http://localhost:5077
+
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+###
+</code></pre></div>
+<h3>Görev tanımı</h3>
+<p>API'yi dışarıdan kullanan bir istemci gibi test et. Tüm isteklerini <code>Api/requests.http</code> içinde ayrı <code>###</code> bölümlerinde sakla. Sonuçları <code>Shop/docs/day07-http-results.md</code> dosyasına status, body ve gerektiğinde Location bilgisiyle yaz.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Sıra</th>
+<th>Senaryo</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GET tüm ürünler</td>
+<td>200, 3 başlangıç kaydı</td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST Cable, 150, Electronics</td>
+<td>201, ID ve Location</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET Location adresi</td>
+<td>200, aynı ürün</td>
+</tr>
+<tr>
+<td>4</td>
+<td>POST fiyat -1</td>
+<td>400; errors alanı</td>
+</tr>
+<tr>
+<td>5</td>
+<td>POST price yok</td>
+<td>400</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PUT yeni ürünün fiyatını 175 yap (tüm alanlarla)</td>
+<td>204; sonraki GET 175</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DELETE yeni ürün</td>
+<td>204, gövde yok</td>
+</tr>
+<tr>
+<td>8</td>
+<td>GET silinen ID</td>
+<td>404</td>
+</tr>
+<tr>
+<td>9</td>
+<td>PUT bulunmayan ID</td>
+<td>404; yeni kayıt yok</td>
+</tr>
+</tbody>
+</table></div>
+<p>Başlangıç verilerini sıfırlamak için sunucuyu bir kere yeniden başlat. Sonra sıralı istekler boyunca açık tut. En az beş kayıtlı deneme zorunlu; hedef dokuz senaryonun tamamıdır. 5 dk hazırlık, 40 dk deneme ve hata düzeltme, 10 dk kayıt (okuma dahil toplam 60 dk).</p>
+<aside class="note">
+<div class="tag"><strong>Uyarı — Ek deneme</strong></div>
+<p>Zaman kalırsa bütün ürünleri silip boş listeyi test et. Swagger UI ve PATCH sonraya bırakılabilir; bugünkü beş temel endpoint'i tamamlamaya öncelik ver.</p>
+</aside>
+</section><section class="screen" hidden="" id="git"><div class="eyebrow">15.20–15.30 · Teslim</div><h1>Git ve teslim</h1><ul>
+<li>Shop kökünde <code>dotnet build</code> çalıştır. README'ye çalıştırma komutunu, portu, bellek içi verinin sıfırlanacağını ve tek istemcili eğitim sınırlamasını yaz.</li>
+<li>Git kökünden Shop kaynaklarını stage et; bin/obj ve IDE geçici dosyaları için .gitignore kullan. Başka günlerin staged değişikliklerini karıştırma.</li>
+</ul>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">git status
+git add -- Shop
+git diff --cached
+git commit -m "Implement product CRUD API with DTO validation"
+</code></pre></div>
+<aside class="note danger">
+<div class="tag"><strong>Kritik — Sonraki günün girdisi</strong></div>
+<p>Shop.Api, DTO'lar, requests.http ve deneme sonuçlarını sakla. 8. gün controller'daki iş mantığını servise taşıyacağız; yeni API yazmayacağız.</p>
+</aside>
+</section><section class="screen" hidden="" id="exam"><div class="eyebrow">15.30–16.00 · Bağımsız değerlendirme</div><h1>Gün sonu sınavı</h1><p>10 dk teori, 15 dk kodlama, 5 dk cevaplarını saklama. Kaynak veya yapay zekâ kullanmadan çöz. Cevap anahtarı yok.</p>
+<h3>Teori — 50 puan</h3>
+<ol>
+<li>AddControllers ile MapControllers arasındaki fark nedir?</li>
+<li>ControllerBase ve <code>[ApiController]</code> hangi amaçla kullanılır?</li>
+<li>Neden POST request DTO'sunda Id bulunmaz?</li>
+<li>Model binding ve serialization farkını açıkla.</li>
+<li>CreatedAtAction ve NoContent hangi HTTP davranışlarını sağlar?</li>
+</ol>
+<h3>Uygulama — 50 puan</h3>
+<p>Ayrı bir <code>BooksExamController</code> ile iki kitap okuma ucu oluştur. Sabit veriler: 1/DDD/300 sayfa, 2/SQL/180 sayfa. GET <code>/api/exam-books</code> bütün kitapları, GET <code>/api/exam-books/{id}</code> tek kitabı dönsün. Bilinmeyen ID için 404 ver. Controller ve routing (15), JSON liste (10), tek kayıt (15), 404 (10). Sınav kodunu sakla, ana Products API davranışını değiştirme.</p>
+</section><section class="screen" hidden="" id="glossary"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Kavram sözlüğü</h1><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Terim</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hosting / Kestrel</td>
+<td>Uygulamanın çalışması ve HTTP isteklerini dinleyen sunucu</td>
+</tr>
+<tr>
+<td>Controller / Action</td>
+<td>HTTP davranışlarını gruplayan sınıf / istek işleyen metot</td>
+</tr>
+<tr>
+<td>Attribute routing</td>
+<td>Özniteliklerle HTTP adresi tanımlama</td>
+</tr>
+<tr>
+<td>DTO</td>
+<td>Katmanlar arası veri taşıyan sözleşme nesnesi</td>
+</tr>
+<tr>
+<td>Model binding</td>
+<td>İstek verilerini C# parametrelerine dönüştürme</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Girdinin kuralları karşılayıp karşılamadığını kontrol etme</td>
+</tr>
+<tr>
+<td>OpenAPI</td>
+<td>API uçlarını makine tarafından okunabilir biçimde açıklayan standart</td>
+</tr>
+<tr>
+<td>Over-posting</td>
+<td>İstemcinin değiştirmemesi gereken alanları da göndermesi</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="screen" hidden="" id="pitfalls"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Sık yapılan hatalar</h1><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List instance alanında</td>
+<td>Geçici statik liste veya sonraki gün singleton store</td>
+</tr>
+<tr>
+<td>POST'ta istemci Id'sini kullanmak</td>
+<td>Sunucu üretmeli</td>
+</tr>
+<tr>
+<td>CreatedAtAction yanlış route parametresi</td>
+<td>GetById imzası ve route value adı eşleşmeli</td>
+</tr>
+<tr>
+<td>Price eksik olunca 0 kabul etmek</td>
+<td>Nullable değer ve Required kullan</td>
+</tr>
+<tr>
+<td>204 ile gövde dönmek</td>
+<td>NoContent kullan</td>
+</tr>
+<tr>
+<td>Port yanlış veya HTTPS redirect</td>
+<td>Terminalde listening adresini ve profili kontrol et</td>
+</tr>
+<tr>
+<td>Her action'a async eklemek</td>
+<td>Gerçek I/O yoksa senkron bırak</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="screen" hidden="" id="algorithm"><div class="eyebrow">İsteğe bağlı · Algoritma · Easy · C#</div><h1>LeetCode 27 — Remove Element</h1><aside class="note optional">
+<div class="tag"><strong>İsteğe bağlı</strong></div>
+<p><a href="https://leetcode.com/problems/remove-element/" rel="noopener noreferrer" target="_blank">LeetCode — Remove Element</a> · Günlük çalışma ve sınav süresine dahil değil.</p>
+</aside>
+<p>Bir tamsayı dizisinden belirtilen değere eşit bütün elemanları kaldıracak bir algoritma geliştir. Platform dizinin ilk k elemanını kontrol eder; k kalan eleman sayısıdır. Örneğin <code>[3,2,2,3]</code>, val=3 için k=2 ve ilk iki eleman 2,2 olmalı. Bu problem ürün silme davranışından farklı olarak bir diziyi yerinde değiştirme becerisini geliştirir. C# dilini seç, hazır çözüm kullanma.</p>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#setup" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 07 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day07-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day07-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script></body></html>

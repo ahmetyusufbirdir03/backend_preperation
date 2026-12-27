@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>16. Gün (4. Hafta, 1. Gün) — EF Core, Npgsql ve Migration</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 16 / 4. HAFTA · 1. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav aria-label="Konu menüsü" class="sidebar" id="sidebar"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program</span></a><a class="navitem" href="#orm"><span class="navindex">01</span><span>ORM, DbContext ve DbSet<small>09.00–09.30</small></span></a><a class="navitem" href="#connection"><span class="navindex">02</span><span>Npgsql, paketler ve bağlantı<small>09.30–10.00</small></span></a><a class="navitem" href="#model"><span class="navindex">03</span><span>Entity modeli ve Fluent API<small>10.20–11.10</small></span></a><a class="navitem" href="#migration"><span class="navindex">04</span><span>İlk migration ve şema kontrolü<small>11.10–12.00</small></span></a><a class="navitem" href="#seed"><span class="navindex">05</span><span>Başlangıç verileri ve model değişikliği<small>13.00–14.00</small></span></a><a class="navitem" href="#persistence"><span class="navindex">06</span><span>EF ile kalıcılık deneyi<small>14.00–15.00</small></span></a><a class="navitem" href="#git"><span class="navindex">07</span><span>Git ve teslim<small>15.20–15.30</small></span></a><a class="navitem" href="#exam"><span class="navindex">08</span><span>Gün sonu sınavı<small>15.30–16.00</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#glossary"><span class="navindex">09</span><span>Kavram sözlüğü<small>Başvuru</small></span></a><a class="navitem" href="#pitfalls"><span class="navindex">10</span><span>Sık yapılan hatalar<small>Başvuru</small></span></a><a class="navitem" href="#algorithm"><span class="navindex">11</span><span>LeetCode 169 — Majority Element<small>İsteğe bağlı</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">16. GÜN / 4. HAFTA, 1. GÜN · 21 Aralık 2026, Pazartesi</div><h1>EF Core, Npgsql ve Migration</h1><p>Mevcut Shop API ile PostgreSQL arasında kalıcı veri bağlantısı kur; model, migration ve gerçek veritabanında kalıcılık deneyini tamamla.</p><div class="metrics"><div><small>ÇALIŞMA</small><strong>09.00–16.00</strong></div><div><small>NET SÜRE</small><strong>5 sa 20 dk</strong></div><div><small>VİDEO</small><strong>1 sa 16 dk 41 sn</strong></div></div></div><h2>Günlük program</h2><div class="schedulelist"><div class="schedule break"><span class="time">08.00–09.00</span><span>Uyanış, kahvaltı ve hazırlık</span><span></span></div><a class="schedule" href="#orm"><span class="time">09.00–09.30</span><span><strong>ORM, DbContext ve DbSet</strong><small>Öğrenme · G01</small></span><span class="arrow">→</span></a><a class="schedule" href="#connection"><span class="time">09.30–10.00</span><span><strong>Npgsql, paketler ve bağlantı</strong><small>Öğrenme ve kurulum · G02</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span></span></div><a class="schedule" href="#model"><span class="time">10.20–11.10</span><span><strong>Entity modeli ve Fluent API</strong><small>Öğrenme ve uygulama · G03</small></span><span class="arrow">→</span></a><a class="schedule" href="#migration"><span class="time">11.10–12.00</span><span><strong>İlk migration ve şema kontrolü</strong><small>Öğrenme ve uygulama · G04</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">12.00–13.00</span><span>Öğle arası</span><span></span></div><a class="schedule" href="#seed"><span class="time">13.00–14.00</span><span><strong>Başlangıç verileri ve model değişikliği</strong><small>Öğrenme ve uygulama · G05</small></span><span class="arrow">→</span></a><a class="schedule" href="#persistence"><span class="time">14.00–15.00</span><span><strong>EF ile kalıcılık deneyi</strong><small>Uygulama · G06</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span></span></div><a class="schedule" href="#git"><span class="time">15.20–15.30</span><span><strong>Git ve teslim</strong><small>Teslim</small></span><span class="arrow">→</span></a><a class="schedule" href="#exam"><span class="time">15.30–16.00</span><span><strong>Gün sonu sınavı</strong><small>Bağımsız değerlendirme</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">16.00 sonrası</span><span>Paydos</span><span></span></div></div><div class="reference-links"><a href="#glossary">Kavram sözlüğü →</a><a href="#pitfalls">Sık yapılan hatalar →</a><a href="#algorithm">İsteğe bağlı algoritma →</a></div><div class="muted"><p>Videoların bölüm aralıkları yayımlanmış zaman listelerinden seçildi
+(1× hız). Yazılı kaynaklar isteğe bağlıdır ve net çalışma süresine
+eklenmemiştir. Bro Code'da doğrudan uygun EF Core dersleri
+doğrulanamadığı için alternatif kaynaklar seçildi. Video oynatımı ve C#
+örneklerinin derlenmesi doğrulanmadı.</p>
+</div></section><section class="screen" hidden="" id="orm"><div class="eyebrow">09.00–09.30 · Öğrenme · G01</div><h1>ORM, DbContext ve DbSet</h1><aside class="note danger">
+<div class="tag"><strong>Kritik — Mevcut proje</strong></div>
+<p>7–9. günlerde geliştirdiğin Shop API, DTO'lar, servis/store
+sözleşmeleri, logging ve ProblemDetails davranışını kullan. 15. günün
+SQL şeması model tasarımına rehber olacak; SQL projesinin veritabanı
+shop_sql_project ayrı kalacak. Yeni bir Shop API yazma. Bugün eski ürün
+CRUD davranışı çalışmaya devam edecek, asıl servis geçişi yarın
+yapılacak.</p>
+</aside>
+<div class="resource">
+<div class="eyebrow"><strong>Video · Microsoft / Let's Learn .NET · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-data" target="_blank" rel="noopener noreferrer">Let's
+Learn .NET: Data — Introduction to Entity Framework Core</a> —
+02:40–20:55 · <strong>18:15</strong>. Sayfadaki 02:40 bölümünü seç; ORM,
+model ve EF Core'un çalışma biçimini öğren. 2022 örneklerini .NET 10 ve
+PostgreSQL ile uyarlayacağız.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/" target="_blank" rel="noopener noreferrer">Microsoft — EF
+Core overview</a> — The model, querying ve saving data; 5 dk.</p>
+</div>
+<h3>Çalışma sırası</h3>
+<ul>
+<li>18 dk 15 sn: Video.</li>
+<li>6 dk 45 sn: ORM kavramlarını 3. hafta SQL bilgilerinle
+karşılaştır.</li>
+<li>5 dk: Mevcut Shop solution'ında model, service/store ve DTO
+dosyalarını bul.</li>
+</ul>
+<h3>Konu anlatımı</h3>
+<p>ORM (Object-Relational Mapper), C# nesneleri ile veritabanı tabloları
+arasındaki eşleştirmeyi yönetir. EF Core, LINQ sorgusunun çevrilebilir
+bölümünü sağlayıcı üzerinden SQL'e çevirir. SQL bilgisi hâlâ gereklidir;
+veri türü, constraint, indeks ve transaction kararları veritabanında
+etkili olur.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Kavram</th>
+<th>Sorumluluk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entity</td>
+<td>Kalıcı modeldeki bir kaydı temsil eder.</td>
+</tr>
+<tr class="even">
+<td>DbSet</td>
+<td>Belirli entity tipi için sorgulama ve değişiklik giriş
+noktasıdır.</td>
+</tr>
+<tr class="odd">
+<td>DbContext</td>
+<td>Model, bağlantı yapılandırması, değişiklik takibi ve iş birimini
+yönetir.</td>
+</tr>
+<tr class="even">
+<td>Npgsql provider</td>
+<td>EF Core'un PostgreSQL ile çalışmasını sağlar.</td>
+</tr>
+<tr class="odd">
+<td>Migration</td>
+<td>Modelin şema değişikliklerini sürümlendirir.</td>
+</tr>
+</tbody>
+</table>
+</div><h3>G01 — Proje keşfi</h3>
+<p>Mevcut API'de ürünün nereden okunduğunu ve POST/PUT/DELETE
+işlemlerinin nereye yazdığını takip et. <code>docs/day16-setup.md</code>
+içine mevcut service/store lifetime'larını, hedef veritabanını ve bugün
+korunacak endpoint'leri yaz. DbContext'in neden istek başına scoped
+olması gerektiğini kendi cümlelerinle açıkla.</p>
+</section><section class="screen" hidden="" id="connection"><div class="eyebrow">09.30–10.00 · Öğrenme ve kurulum · G02</div><h1>Npgsql, paketler ve bağlantı</h1><div class="resource">
+<div class="eyebrow"><strong>Video · freeCodeCamp / Alan Omary · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=38GNKtclDdE&amp;t=2069s" target="_blank" rel="noopener noreferrer">Build
+REST APIs in .NET 9 — Database connection</a> — 34:29–44:19 ·
+<strong>9:50</strong>. DbContext, DbSet ve DI bağlantısını izle.
+Videodaki SQL Server, UseSqlServer ve .NET 9 adımlarını kopyalama;
+PostgreSQL, UseNpgsql, .NET 10 ve User Secrets kullan.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://www.npgsql.org/efcore/" target="_blank" rel="noopener noreferrer">Npgsql — EF Core
+provider</a> ve <a href="https://www.npgsql.org/efcore/release-notes/10.0.html" target="_blank" rel="noopener noreferrer">10.0
+release notes</a> — Kurulum; 5 dk.</p>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/cli/dotnet" target="_blank" rel="noopener noreferrer">Microsoft —
+EF CLI</a> — installation, update; 5 dk.</p>
+</div>
+<h3>Kurulum</h3>
+<p>Videodan sonra 20 dk 10 sn içinde Visual Studio ve NuGet üzerinden
+uyumlu sürümleri kontrol et, paketleri ekle ve veritabanını hazırla. Ön
+sürüm kullanma. Proje kökündeki PowerShell'de:</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet --list-sdks
+dotnet tool list -g
+dotnet ef --version
+dotnet list Api/Shop.Api.csproj package</code></pre>
+</div><p>.NET 10 SDK, EF Core 10.x, Microsoft.EntityFrameworkCore.Design 10.x,
+Npgsql.EntityFrameworkCore.PostgreSQL 10.x ve dotnet-ef 10.x uyumlu
+olmalı. Visual Studio NuGet Package Manager'da kararlı paket sürümlerini
+ve Npgsql'ın EF Core bağımlılık aralığını kontrol et. Aynı EF Core
+paketlerinin uyumlu patch sürümlerini seç. Aşağıdaki yer tutucuları
+gerçek kararlı sürüm numaralarıyla değiştir; proje yolun farklıysa
+uyumla.</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">cd Api
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version &lt;Npgsql-10.x&gt;
+dotnet add package Microsoft.EntityFrameworkCore.Design --version &lt;EF-10.x&gt;
+# Araç yoksa:
+dotnet tool install --global dotnet-ef --version &lt;EF-10.x&gt;
+# Zaten varsa install yerine tool update kullan.
+dotnet user-secrets init</code></pre>
+</div><p>DBeaver'da PostgreSQL sunucuna bağlan. Yetkili eğitim kullanıcısıyla
+yalnız shop_ef_lab adlı yeni veritabanını oluştur; SQL projesini
+değiştirme. Aşağıdaki SQL'i mevcut yönetim DB'sinde, açık transaction
+dışında yalnız bir kez çalıştır.</p>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-sql">CREATE DATABASE shop_ef_lab;</code></pre>
+</div><p>Gerçek bağlantıyı User Secrets'a ekle. Örnek yer tutucular gerçek
+değer değildir. Parolanı kaynak koda, appsettings.json'a, ekran
+görüntüsüne, commit'e veya rapora koyma. User Secrets geliştirme
+amaçlıdır, şifreli üretim kasası değildir.</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet user-secrets set "ConnectionStrings:Shop" "Host=localhost;Port=5432;Database=shop_ef_lab;Username=&lt;user&gt;;Password=&lt;password&gt;"
+$env:ASPNETCORE_ENVIRONMENT = "Development"</code></pre>
+</div><h3>G02 — Bağlantı hazırlığı</h3>
+<ul>
+<li>Uyumlu paket/araç sürümlerini bağlantı bilgisi olmadan raporla.</li>
+<li>DBeaver'da shop_ef_lab bağlantısını aç;
+<code>SELECT current_database();</code> sonucunu doğrula.</li>
+<li><code>dotnet build</code> çalıştır. Bağımlılık hatası varsa model
+yazmaya geçmeden sürüm çakışmasını gider.</li>
+</ul>
+</section><section class="screen" hidden="" id="model"><div class="eyebrow">10.20–11.10 · Öğrenme ve uygulama · G03</div><h1>Entity modeli ve Fluent API</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Trevoir Williams · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=GDkA28nu9SM&amp;t=617s" target="_blank" rel="noopener noreferrer">.NET
+Entity Framework Core Full Tutorial — Defining Data Models</a> —
+10:17–18:28 · <strong>8:11</strong>. Entity ve model eşleme; EF Core
+6'daki SQL Server paketlerini değil, kurduğun 10.x PostgreSQL ortamını
+kullan.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/" target="_blank" rel="noopener noreferrer">Microsoft
+— DbContext lifetime and configuration</a> — AddDbContext, constructor;
+7 dk.</p>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/modeling/relationships/one-to-many" target="_blank" rel="noopener noreferrer">Microsoft
+— One-to-many relationships</a> — Required one-to-many; 5 dk.</p>
+</div>
+<h3>Öğretici örnek — farklı iş
+alanı</h3>
+<p>Kütüphane modelinde fiyatın hassasiyeti ve DbSet eşlemesi:</p>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">public class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public decimal Price { get; set; }
+}
+
+public class LibraryContext(DbContextOptions&lt;LibraryContext&gt; options)
+    : DbContext(options)
+{
+    public DbSet&lt;Book&gt; Books =&gt; Set&lt;Book&gt;();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        builder.Entity&lt;Book&gt;().Property(b =&gt; b.Title)
+            .IsRequired().HasMaxLength(150);
+        builder.Entity&lt;Book&gt;().Property(b =&gt; b.Price)
+            .HasPrecision(12, 2);
+    }
+}</code></pre>
+</div><p>EF Core paketiyle Microsoft.EntityFrameworkCore namespace'ini ekle.
+HasPrecision(12, 2) PostgreSQL'de numeric(12,2) üretir; en fazla 10 tam
+ve 2 ondalık basamak saklanır. Bu özellik negatif fiyatı tek başına
+engellemez; check constraint ayrıca gerekir. Fluent API, model
+eşlemesini merkezi olarak tanımlar.</p>
+<h3>G03 — Model oluştur</h3>
+<p>35 dk uygulama, kalan 6 dk 49 sn model kontrolü.</p>
+<ul>
+<li>Mevcut Product modelinin DTO sözleşmesini değiştirmeden kalıcı
+Product ve Category entity'lerini belirle.</li>
+<li>Product: sunucunun ürettiği pozitif ID, zorunlu ad, decimal fiyat ve
+zorunlu CategoryId FK. Category: ID ve benzersiz, boş olmayan ad.</li>
+<li>Ürün adının benzersiz olması gerekmez. Fiyat 0 olabilir, negatif
+olamaz. Açık precision/scale seç (örneğin 12,2); mevcut DTO uzunluk
+kurallarını koru. DB constraint ile uygulama doğrulamasını ayrı
+değerlendir.</li>
+<li>ShopDbContext'e Product ve Category için DbSet ekle. Model
+mapping'ini Fluent API ile tanımla. Category 1 → N Product; kategori
+silinince ürünlerin kendiliğinden silinmesine izin verme.</li>
+<li>Program.cs'de bağlantı ayarını yapılandırmadan al ve AddDbContext
+ile UseNpgsql kullan. Varsayılan lifetime scoped'dur. Eski singleton
+store'a DbContext bağlama.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Kontrol</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fiyat</td>
+<td>numeric seçilen precision/scale, NOT NULL, CHECK price &gt;= 0</td>
+</tr>
+<tr class="even">
+<td>CategoryId</td>
+<td>FK ve NOT NULL</td>
+</tr>
+<tr class="odd">
+<td>Kategori adı</td>
+<td>UNIQUE, zorunlu</td>
+</tr>
+<tr class="even">
+<td>DI</td>
+<td>ShopDbContext scoped olarak çözülür; eski API çalışır</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" hidden="" id="migration"><div class="eyebrow">11.10–12.00 · Öğrenme ve uygulama · G04</div><h1>İlk migration ve şema kontrolü</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Trevoir Williams · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=GDkA28nu9SM&amp;t=1665s" target="_blank" rel="noopener noreferrer">.NET
+Entity Framework Core Full Tutorial — Migrations and Database Schema
+Management</a> — 27:45–44:31 · <strong>16:46</strong>. Migration
+oluşturma, inceleme ve uygulama; SQL Server yerine Npgsql kullan. EF
+Core 10 CLI komutlarını aşağıdaki gibi çalıştır.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/" target="_blank" rel="noopener noreferrer">Microsoft
+— Migrations overview</a> — first migration, updating the database; 5
+dk.</p>
+</div>
+<h3>Konu anlatımı</h3>
+<p>Migration, mevcut model ile son snapshot arasındaki şema farkını
+tarif eder. Up ileri değişikliği, Down geri alma değişikliğini,
+ModelSnapshot ise son EF şema görünümünü taşır. Uygulama kaydı eklemek
+migration değildir. Migration dosyasını okumadan veritabanına uygulamak,
+yanlış şema veya veri kaybı oluşturabilir.</p>
+<h3>G04 — İlk şemayı kur</h3>
+<p>33 dk 14 sn uygulama ve SQL kontrolü. API projesinin içinde ve
+Development ortamında:</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet ef migrations add InitialCatalog --context ShopDbContext
+dotnet ef migrations script --context ShopDbContext
+dotnet ef database update --context ShopDbContext
+dotnet ef migrations list --context ShopDbContext</code></pre>
+</div><ul>
+<li>Önce üretilen Up/Down, snapshot ve SQL'i incele.
+<code>current_database()</code> ile hedefi kontrol et. InitialCatalog
+yalnız shop_ef_lab'a uygulanmalı.</li>
+<li>DBeaver'da yeni bağlantıyı refresh et; tablo, FK, identity, unique
+constraint, check constraint ve fiyat türlerini incele.</li>
+<li>DBeaver'ın şema görünümündeki migration geçmişi tablosunda
+InitialCatalog kaydını bul. SQL projesinin tabloları olduğu gibi
+kalmalı.</li>
+</ul>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-sql">SELECT table_name, column_name, data_type, is_nullable,
+       numeric_precision, numeric_scale
+FROM information_schema.columns
+WHERE table_schema = 'public'
+ORDER BY table_name, ordinal_position;</code></pre>
+</div><h3>Kabul kriterleri</h3>
+<p>Migration kaynak kodda mevcut, şema doğru eğitim DB'sinde oluşmuş ve
+geçmiş tablosunda uygulanmış olarak görülmüş olmalıdır. Çıktıyı
+day16-setup.md'ye kaydet.</p>
+</section><section class="screen" hidden="" id="seed"><div class="eyebrow">13.00–14.00 · Öğrenme ve uygulama · G05</div><h1>Başlangıç verileri ve model değişikliği</h1><div class="resource">
+<div class="eyebrow"><strong>Video · freeCodeCamp / Alan Omary · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=38GNKtclDdE&amp;t=2659s" target="_blank" rel="noopener noreferrer">Build
+REST APIs in .NET 9 — Seeding data</a> — 44:19–47:28 ·
+<strong>3:09</strong>. Seed ve model değişikliği; SQL Server/PMC yerine
+PostgreSQL ve dotnet ef kullan.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding" target="_blank" rel="noopener noreferrer">Microsoft
+— Data Seeding</a> — UseSeeding/UseAsyncSeeding ve model managed data; 8
+dk.</p>
+</div>
+<h3>Görev tanımı</h3>
+<p>Yarın in-memory store'dan EF Core'a geçerken aynı örnek katalog
+kullanılabilmeli. Aşağıdaki seed verilerini kendi mevcut sözleşmenle
+karşılaştır ve DB'de oluştur.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Ürün</th>
+<th style="text-align: right;">Örnek ID</th>
+<th style="text-align: right;">Fiyat</th>
+<th>Kategori</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mouse</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">250</td>
+<td>Electronics</td>
+</tr>
+<tr class="even">
+<td>Keyboard</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">500</td>
+<td>Electronics</td>
+</tr>
+<tr class="odd">
+<td>Notebook</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">80</td>
+<td>Office</td>
+</tr>
+</tbody>
+</table>
+</div><ul>
+<li>Bir seed yaklaşımı seç: EF Core 10 UseSeeding/UseAsyncSeeding veya
+kontrollü yerel seed adımı. Tekrar çalıştırıldığında aynı başlangıç
+ürünlerini yeniden oluşturmamalı. Sabit model seed kullanıyorsan
+HasData'nın migration ile yönetildiğini bil.</li>
+<li>Identity ID'lerini DB üretsin ve gerçek ID'leri kaydet. 101–103'ü
+korumayı seçersen sonraki identity değerinin bu ID'lerle çakışmadığını
+ayrıca doğrula.</li>
+<li>Category kaydının tekil olduğunu ve ürünlerin doğru FK ile
+bağlandığını kontrol et.</li>
+<li>Ardından Product modeline yarınki stok gereksinimi için negatif
+olmayan integer Stock alanını ekle. Mevcut satırlara mantıklı başlangıç
+değeri ver; yarın baz verilerle düzenlenecek. Yeni
+<code>AddProductStock</code> migration'ı üret, SQL'ini kontrol edip
+uygula. İlk migration'ı değiştirme.</li>
+<li>Yeni migration sonrası ürün sayısı, fiyat ve kategorilerin
+değişmediğini doğrula.</li>
+</ul>
+<p>Kalan 56 dk 51 sn: 26 dk seed, 20 dk model değişikliği/migration, 10
+dk 51 sn doğrulama.</p>
+</section><section class="screen" hidden="" id="persistence"><div class="eyebrow">14.00–15.00 · Uygulama · G06</div><h1>EF ile kalıcılık deneyi</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Microsoft / Let's Learn .NET · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-data" target="_blank" rel="noopener noreferrer">Let's
+Learn .NET: Data — Interacting with Data in EF Core</a> —
+01:31:30–01:52:00 · <strong>20:30</strong>. Sayfadaki 1:31:30 bölümüne
+git; veri okuma/yazma akışını izle. 2022 örneklerindeki sağlayıcıyı
+değil Npgsql'ı kullan.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN · İsteğe bağlı</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/ef/core/saving/" target="_blank" rel="noopener noreferrer">Microsoft
+— Saving data</a> — basic SaveChanges; 5 dk.</p>
+</div>
+<h3>Öğretici örnek</h3>
+<p>Aşağıdaki küçük örnek kütüphane context'inin bir scope içinde
+çalıştığını varsayar. Add değişikliği takip etmeye başlar,
+SaveChangesAsync kaydı kalıcı yapar; ikinci okuma yeni context ile
+ispatlanmalıdır.</p>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">library.Books.Add(new Book { Title = "SQL", Price = 42.50m });
+await library.SaveChangesAsync(ct);
+var saved = await library.Books
+    .AsNoTracking()
+    .FirstOrDefaultAsync(b =&gt; b.Title == "SQL", ct);</code></pre>
+</div><h3>G06 — Kalıcılığı kanıtla</h3>
+<p>39 dk 30 sn: 20 dk yerel deneme kodu, 15 dk restart ve DBeaver, 4 dk
+30 sn kayıt.</p>
+<ul>
+<li>ShopDbContext'i bir yerel deneme scope'unda çöz. Public
+endpoint'lerin mevcut store davranışını değiştirme. Geçici deneme
+girişini sadece Development'ta kullan; tamamlandığında kaldır.</li>
+<li><code>EF Demo Cable</code> adlı 150 TL fiyatlı bir Electronics ürünü
+EF üzerinden kaydet, ID'yi al; mevcut category FK'sini kullan.</li>
+<li>Yeni scope/context ile ID üzerinden sorgula. DBeaver'da aynı ID'nin
+varlığını doğrula. Tablo adların büyük harf içeriyorsa PostgreSQL'de
+çift tırnak kullan.</li>
+<li>API'yi kapatıp yeniden aç; eski context'e ihtiyaç olmadan aynı DB
+kaydını oku. Deneme kaydını yalnız doğru DB'den kaldırabilirsin; seed
+kayıtlarını koru.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Senaryo</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EF kaydı</td>
+<td>Üretilmiş ID, 150 TL, doğru kategori</td>
+</tr>
+<tr class="even">
+<td>Yeni context ve SQL</td>
+<td>Aynı kayıt</td>
+</tr>
+<tr class="odd">
+<td>Uygulama restart</td>
+<td>Kayıt kaybolmaz</td>
+</tr>
+<tr class="even">
+<td>Mevcut in-memory API</td>
+<td>Beş uç önceki davranışını korur</td>
+</tr>
+<tr class="odd">
+<td>Migration tekrar listeleme</td>
+<td>InitialCatalog ve AddProductStock görünür</td>
+</tr>
+</tbody>
+</table>
+</div><p>Sonuçları <code>docs/day16-results.md</code> dosyasına gerçek ID, DB
+adı, gözlenen değer ve restart sonucu ile yaz.</p>
+</section><section class="screen" hidden="" id="git"><div class="eyebrow">15.20–15.30 · Teslim</div><h1>Git ve teslim</h1><ul>
+<li>Build al; migration, snapshot, model, DbContext ve dokümanları
+kontrol et. Geçici deneme kodunu, parola ve bağlantı değerlerini stage
+etme.</li>
+<li>README'ye .NET 10/Npgsql sürümleri, shop_ef_lab ayrımı, secrets
+yapılandırma anahtarı ve migration adımlarını yaz.</li>
+</ul>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">git status
+git add -- Api docs README.md
+git diff --cached
+git commit -m "Configure EF Core PostgreSQL catalog migrations"</code></pre>
+</div><aside class="note danger">
+<div class="tag"><strong>Kritik — Yarın kullanılacak girdiler</strong></div>
+<p>ShopDbContext, Product/Category modelleri, migration'lar ve seed
+sonuçları 17. günün girdisidir. Mevcut ProductService, DTO ve
+requests.http dosyalarını koru.</p>
+</aside>
+</section><section class="screen" hidden="" id="exam"><div class="eyebrow">15.30–16.00 · Bağımsız değerlendirme</div><h1>Gün sonu sınavı</h1><p>10 dk teori, 15 dk uygulama, 5 dk cevaplarını kaydetme. Not ve kaynak
+kullanmadan çöz; ana projeyi değiştirme.</p>
+<h3>Teori — 50 puan</h3>
+<ol type="1">
+<li>ORM SQL'in yerine geçer mi? Neden?</li>
+<li>DbSet ile DbContext arasındaki sorumluluk farkını açıkla.</li>
+<li>Scoped DbContext neden singleton store içinde tutulmamalı?</li>
+<li>Migration ve SaveChanges hangi farklı değişiklikleri yapar?</li>
+<li>Model snapshot ne işe yarar? Connection string'i neden Git'e
+eklememelisin?</li>
+</ol>
+<h3>Uygulama — 50 puan</h3>
+<p>Ayrı bir taslakta bir Course entity'si (ID, zorunlu Title, sıfır veya
+daha büyük Fee, decimal(10,2)) ve CourseContext mapping'i tasarla. İlk
+migration'ı oluşturma/inceleme/uygulama komutlarını yaz; hangi yerel
+DB'nin hedef olduğunu belirt. Entity (10), DbContext/DbSet (10), mapping
+ve constraint (15), migration sırası (10), güvenli bağlantı (5). Sınav
+kodunu sakla; cevap anahtarı yok.</p>
+</section><section class="screen" hidden="" id="glossary"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Kavram sözlüğü</h1><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Terim</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ORM</td>
+<td>Nesne ve ilişkisel model arasında eşleme aracı</td>
+</tr>
+<tr class="even">
+<td>Provider</td>
+<td>EF ile belirli veritabanı motorunu bağlayan sağlayıcı</td>
+</tr>
+<tr class="odd">
+<td>Migration / Snapshot</td>
+<td>Şema değişikliği / son model durumu</td>
+</tr>
+<tr class="even">
+<td>Scoped</td>
+<td>Bir istek veya DI scope'unda aynı instance</td>
+</tr>
+<tr class="odd">
+<td>Identity</td>
+<td>DB tarafından üretilen kimlik</td>
+</tr>
+<tr class="even">
+<td>Seed</td>
+<td>Kontrollü başlangıç verisi</td>
+</tr>
+<tr class="odd">
+<td>Precision / Scale</td>
+<td>Toplam basamak / ondalık basamak</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" hidden="" id="pitfalls"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Sık yapılan hatalar</h1><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SQL lab'a migration</td>
+<td>Ayrı shop_ef_lab kullan</td>
+</tr>
+<tr class="even">
+<td>Yanlış provider sürümü</td>
+<td>Uyumlu kararlı 10.x paketleri seç</td>
+</tr>
+<tr class="odd">
+<td>Add sonrası veri yok</td>
+<td>SaveChangesAsync ve yeni context ile kontrol et</td>
+</tr>
+<tr class="even">
+<td>EnsureCreated ile migrations karışması</td>
+<td>Migration kullanılan DB'de EnsureCreated kullanma</td>
+</tr>
+<tr class="odd">
+<td>Seed ID çakışması</td>
+<td>DB ID üretimi veya doğru sequence</td>
+</tr>
+<tr class="even">
+<td>Secrets değerini commit etmek</td>
+<td>Yalnız yapılandırma anahtarını belgelemek</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" hidden="" id="algorithm"><div class="eyebrow">İsteğe bağlı · Algoritma · Easy · C#</div><h1>LeetCode 169 — Majority Element</h1><aside class="note optional">
+<div class="tag"><strong>İsteğe bağlı</strong></div>
+<p><a href="https://leetcode.com/problems/majority-element/" target="_blank" rel="noopener noreferrer">LeetCode —
+Majority Element</a> · Günlük süreye dahil değil.</p>
+</aside>
+<p>Bir tamsayı dizisinde eleman sayısının yarısından fazla tekrar eden
+değeri bul. Örnek: [3,2,3] → 3. Bellekte veri modelini ve tekrar eden
+değerleri inceleme becerisini pekiştirir; SQL GROUP BY ile karıştırmadan
+C# çözümünü bağımsız geliştir.</p>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#orm" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 16 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day16-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day16-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script></body></html>

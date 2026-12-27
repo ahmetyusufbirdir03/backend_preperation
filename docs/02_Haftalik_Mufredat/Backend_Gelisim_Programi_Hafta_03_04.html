@@ -1,0 +1,869 @@
+<!doctype html><html lang="tr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Backend Academy · 3–4. Hafta</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+
+.week-heading{margin:1.8rem 0 .7rem;font-size:1.16rem}.schedule.project{border-left:3px solid var(--accent)}.schedule.project strong{color:var(--ink)}.screen .eyebrow{margin-bottom:.4rem}.screen h3{padding-top:.4rem;border-top:1px solid var(--line)}.screen h3:first-child{border:0}.schedule{grid-template-columns:7.5rem minmax(0,1fr) 1.1rem}.navitem small{line-height:1.45}@media(max-width:650px){.schedule{grid-template-columns:5.8rem minmax(0,1fr) .8rem}}</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>3–4. HAFTA · GÜN 11–20</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav id="sidebar" class="sidebar" aria-label="Konu menüsü"><div class="navlabel">ANA PROGRAM</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Genel program</span></a><div class="navlabel">3. HAFTA · SQL</div><a class="navitem" href="#day11"><span class="navindex">11</span><span>PostgreSQL, DDL/DML ve kısıtlar<small>3. Hafta, 1. Gün · 14 Aralık Pazartesi</small></span></a><a class="navitem" href="#day12"><span class="navindex">12</span><span>SELECT, filtreler ve aggregate<small>3. Hafta, 2. Gün · 15 Aralık Salı</small></span></a><a class="navitem" href="#day13"><span class="navindex">13</span><span>İlişkiler, JOIN, Subquery, CTE<small>3. Hafta, 3. Gün · 16 Aralık Çarşamba</small></span></a><a class="navitem" href="#day14"><span class="navindex">14</span><span>Normalizasyon, transaction, indeks<small>3. Hafta, 4. Gün · 17 Aralık Perşembe</small></span></a><a class="navitem" href="#day15"><span class="navindex">15</span><span>PROJE · Sipariş ve stok DB<small>3. Hafta, 5. Gün · 18 Aralık Cuma</small></span></a><div class="navlabel">4. HAFTA · EF CORE</div><a class="navitem" href="#day16"><span class="navindex">16</span><span>EF Core, Npgsql, migration<small>4. Hafta, 1. Gün · 21 Aralık Pazartesi</small></span></a><a class="navitem" href="#day17"><span class="navindex">17</span><span>İlişkiler ve async CRUD<small>4. Hafta, 2. Gün · 22 Aralık Salı</small></span></a><a class="navitem" href="#day18"><span class="navindex">18</span><span>LINQ, tracking, pagination<small>4. Hafta, 3. Gün · 23 Aralık Çarşamba</small></span></a><a class="navitem" href="#day19"><span class="navindex">19</span><span>Transaction ve concurrency<small>4. Hafta, 4. Gün · 24 Aralık Perşembe</small></span></a><a class="navitem" href="#day20"><span class="navindex">20</span><span>PROJE · Kalıcı sipariş API<small>4. Hafta, 5. Gün · 25 Aralık Cuma</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#reference"><span class="navindex">·</span><span>Sözlük ve hatalar<small>3–4. Hafta · İhtiyaç duyduğunda</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">14–25 ARALIK 2026 · 3–4. HAFTA</div><h1>SQL, PostgreSQL ve<br>Entity Framework Core</h1><p>İki haftalık ana çalışma planı. Pazartesi–perşembe öğrenme ve uygulama; cuma bağımsız haftalık proje.</p><div class="metrics"><div><small>NET ÇALIŞMA</small><strong>51 sa 20 dk</strong></div><div><small>İŞ GÜNÜ</small><strong>10</strong></div><div><small>PROJE GÜNÜ</small><strong>2</strong></div></div></div><h2 class="week-heading">3. Hafta — SQL ve PostgreSQL</h2><div class="schedulelist"><a class="schedule " href="#day11"><span class="time">11. Gün<small>14.12 Pazartesi</small></span><span><strong>PostgreSQL, DDL/DML ve kısıtlar</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule " href="#day12"><span class="time">12. Gün<small>15.12 Salı</small></span><span><strong>SELECT, filtreler ve aggregate</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule " href="#day13"><span class="time">13. Gün<small>16.12 Çarşamba</small></span><span><strong>İlişkiler, JOIN, Subquery, CTE</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule " href="#day14"><span class="time">14. Gün<small>17.12 Perşembe</small></span><span><strong>Normalizasyon, transaction, indeks</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule project" href="#day15"><span class="time">15. Gün<small>18.12 Cuma</small></span><span><strong>PROJE · Sipariş ve stok DB</strong><small>4 sa 20 dk · Haftalık proje</small></span><span class="arrow">→</span></a></div><h2 class="week-heading">4. Hafta — EF Core ve kalıcı API</h2><div class="schedulelist"><a class="schedule " href="#day16"><span class="time">16. Gün<small>21.12 Pazartesi</small></span><span><strong>EF Core, Npgsql, migration</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule " href="#day17"><span class="time">17. Gün<small>22.12 Salı</small></span><span><strong>İlişkiler ve async CRUD</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule " href="#day18"><span class="time">18. Gün<small>23.12 Çarşamba</small></span><span><strong>LINQ, tracking, pagination</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule " href="#day19"><span class="time">19. Gün<small>24.12 Perşembe</small></span><span><strong>Transaction ve concurrency</strong><small>5 sa 20 dk · Teori + uygulama</small></span><span class="arrow">→</span></a><a class="schedule project" href="#day20"><span class="time">20. Gün<small>25.12 Cuma</small></span><span><strong>PROJE · Kalıcı sipariş API</strong><small>4 sa 20 dk · Haftalık proje</small></span><span class="arrow">→</span></a></div><p>3–4. haftalar · 14–25 Aralık 2026 · 10 iş günü · .NET 10 / PostgreSQL / EF Core.</p>
+<p>Bu ana program iki haftanın konu sıralamasını, zaman bloklarını ve proje gereksinimlerini belirler. Pazartesi–perşembe günlük rehberlerinde Bro Code uygunsa öncelikli, değilse kaliteli İngilizce eğitmenler ve resmi yazılı kaynaklar kullanılacak; doğrulanmış video aralıkları o rehberlerde verilecek. Bu ön programda video süreleri henüz belirlenmedi. Cuma günlerinde yalnız kapsamlı proje görevi, test ve teslim var.</p>
+<h3>Çalışma düzeni</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Saat</th>
+<th>Pazartesi–Perşembe</th>
+<th>Cuma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08.00–09.00</td>
+<td>Hazırlık</td>
+<td>Hazırlık</td>
+</tr>
+<tr>
+<td>09.00–10.00</td>
+<td>Öğrenme / çalışma</td>
+<td>Proje A</td>
+</tr>
+<tr>
+<td>10.00–10.20</td>
+<td>Mola</td>
+<td>Mola</td>
+</tr>
+<tr>
+<td>10.20–12.00</td>
+<td>Uygulama</td>
+<td>Proje B</td>
+</tr>
+<tr>
+<td>12.00–13.00</td>
+<td>Öğle arası</td>
+<td>Cuma arası (12.00–14.00)</td>
+</tr>
+<tr>
+<td>13.00–14.00</td>
+<td>Öğrenme / uygulama</td>
+<td>Cuma arası devam</td>
+</tr>
+<tr>
+<td>14.00–15.00</td>
+<td>Uygulama</td>
+<td>Proje C</td>
+</tr>
+<tr>
+<td>15.00–15.20</td>
+<td>Mola</td>
+<td>Mola</td>
+</tr>
+<tr>
+<td>15.20–16.00</td>
+<td>Teslim ve kısa sınav</td>
+<td>Proje D: test ve teslim</td>
+</tr>
+<tr>
+<td>16.00 sonrası</td>
+<td>Paydos</td>
+<td>Paydos; isterse 17.00'ye kadar tamamlayabilir</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pazartesi–perşembe: günde 5 sa 20 dk. Cuma: 4 sa 20 dk. Haftalık 25 sa 40 dk, iki haftalık toplam 51 sa 20 dk (isteğe bağlı uzatma hariç). Hafta sonları program yok.</p>
+<h3>Önceki proje ve geçiş</h3>
+<p>İlk iki haftada oluşturulan controller tabanlı Shop API, DTO'lar, ProductService, bellek içi store ve middleware/hata yönetimi yapısı esas alınır. Ürün fiyatının sıfır olabilmesi ve sunucunun kimlik üretmesi gibi kurallar korunur. 3. haftada SQL'i ayrı laboratuvar DB'sinde öğrenecek, 4. haftada aynı iş alanını EF Core ile çalışan API'ye taşıyacaksın. Sipariş API'si ve stok yönetimi bu iki haftanın yeni uygulama kapsamıdır; kimlik doğrulama sonraki haftada.</p>
+<h3>Haftalık başarı ve cuma çalışma yöntemi</h3>
+<ul>
+<li>Pazartesi–perşembe: konu öğrenme, küçük denemeler, uygulama, Git ve son 30 dakika kısa teorik/uygulamalı sınav. Cevap anahtarı yok.</li>
+<li>Cuma: tek proje için gereksinimler, başlangıç verileri, dört çalışma bloğu ve ölçülebilir kabul kriterleri. Hazır çözüm ve video yok. Önce bağımsız dene; takılırsan kendi notlarına ve dokümantasyona başvur, aldığın yardımı teslimde belirt.</li>
+<li>85–100: kritik kriterler tamamlandıysa ilerle. 70–84: eksikleri hedefli tekrar et. 70 altı veya kritik veri bütünlüğü/kalıcılık hatası: temel eksikleri kapatmadan yeni kapsam ekleme. Bunlar eğitim değerlendirmesi, işe alım standardı değil.</li>
+<li>Cuma günleri sonuç, çalışan kod ve test kanıtları üzerinden değerlendirilir. Öğrenme rehberlerinin sonunda isteğe bağlı, çözümsüz algoritma problemi yer almaya devam eder; cuma proje süresine ek zorunlu algoritma görevi konmaz.</li>
+</ul>
+<h3>Kaynak ve kapsam</h3>
+<p>Ana konu sırası, <code>Backend_Gelisim_Programi_Ilk_2_Hafta_Revize.pdf</code> sayfa 14'teki yol haritasından gelir. Proje sürekliliği Gün 07–09 çalışma rehberlerindeki Shop API, DTO, servis, DI ve hata yönetimi gereksinimlerine dayanır. Yeni günlük dağılım, proje verileri ve kabul kriterleri bu plan için tasarlanmıştır; önceki programın birebir aktarımı değildir.</p>
+</section><section class="screen" id="day11" hidden><div class="eyebrow">3. Hafta, 1. Gün · 14 Aralık Pazartesi</div><h1>11. Gün — PostgreSQL ve tablo tasarımı</h1><p><strong>Hedef:</strong> İlişkisel bir veritabanında ürün verisini güvenli biçimde saklayabilmek. Bugün C# yerine doğrudan SQL yazacaksın.</p>
+<h3>09.00–10.00 | Öğrenme ve kurulum</h3>
+<ul>
+<li>PostgreSQL sunucusu, database, schema, table ve row kavramlarını öğren. PostgreSQL ile SQL dilinin aynı şey olmadığını açıkla.</li>
+<li>PostgreSQL'in desteklenen kararlı bir sürümünü kur veya mevcut kurulumunu doğrula. pgAdmin ya da psql ile yerel sunucuya bağlan; <code>shop_sql_lab</code> adlı eğitim veritabanını oluştur.</li>
+<li><code>integer</code>, <code>text</code>, <code>varchar</code>, <code>numeric</code>, <code>boolean</code> ve <code>timestamptz</code> türlerini incele. Ürün fiyatı için ondalıklı sayıya uygun <code>numeric</code> kullanmanın nedenini araştır.</li>
+</ul>
+<h3>10.20–12.00 | DDL ve veri bütünlüğü</h3>
+<p><strong>Görev: Ürün tablosu oluştur.</strong></p>
+<ul>
+<li><code>products</code> tablosunda benzersiz ve pozitif kimlik, ürün adı, fiyat ve kategori alanları bulunmalı. Sunucunun kimlik üretmesini öğren (identity).</li>
+<li><code>PRIMARY KEY</code>, <code>NOT NULL</code>, <code>CHECK</code> ve <code>UNIQUE</code> kısıtlarını farklı örnekler üzerinde dene. Ürün adının benzersiz olması gerekmez; bunu önceki API sözleşmesinden koru.</li>
+<li>Fiyat negatif olamaz; sıfır geçerlidir. Ad ve kategori boş metin veya yalnız boşluk olamaz. Bu kuralları yalnız uygulamaya bırakmadan veritabanında da uygula.</li>
+</ul>
+<h3>13.00–15.00 | DML ve uygulama</h3>
+<ul>
+<li>Tabloya Mouse (250 TL, Electronics), Keyboard (500 TL, Electronics) ve Notebook (80 TL, Office) kayıtlarını ekle.</li>
+<li>Bir ürünün fiyatını güncelle, geçici bir ürün ekleyip sil ve <code>RETURNING</code> ile değişen kaydı gözlemle.</li>
+<li><code>NULL</code>, negatif fiyat ve boş ad için ayrı ayrı hatalı ekleme denemeleri yap. Hatanın türünü ve tablonun son durumunu kaydet.</li>
+<li><code>UPDATE</code> ve <code>DELETE</code> komutlarında <code>WHERE</code> kullanmadığında ne olacağını güvenli bir deneme tablosunda gözlemle. Asıl tablonun verisini silme.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: <code>database/week03/day11.sql</code> dosyasına tablo ve veri işlemlerini kaydet; Git diff'i incele.</li>
+<li>15.30–16.00: Notsuz olarak farklı bir varlık için küçük bir tablo ve iki geçersiz veri senaryosu tasarla. Primary key ile unique farkını kendi örneğinle açıkla.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>Üç geçerli ürün listelenir; negatif fiyat, boş ad ve eksik zorunlu alan kabul edilmez.</li>
+<li>Güncelleme yalnız hedef kaydı etkiler; geçici ürün silindikten sonra diğer kayıtlar durur.</li>
+<li>SQL dosyası boş bir eğitim veritabanında uygulanabilecek şekilde sıralıdır.</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://www.postgresql.org/docs/current/tutorial-sql.html" rel="noopener noreferrer" target="_blank">PostgreSQL — SQL tutorial</a> · Tablo, veri ekleme, güncelleme ve silme.</p>
+</div>
+<div class="note"><div class="tag">Uyarı — Kurulum uzarsa</div>
+
+<p>İlk blokta kurulum sorunu yaşarsan daha önce kurduğun yerel PostgreSQL'i kullan. Öncelik sorgu yazabilmek; GUI tercihini değiştirmek zorunlu değil.</p>
+</div>
+</section><section class="screen" id="day12" hidden><div class="eyebrow">3. Hafta, 2. Gün · 15 Aralık Salı</div><h1>12. Gün — SELECT, filtreleme ve raporlama</h1><p><strong>Hedef:</strong> Katalog verisinden doğru kayıtları seçmek ve özet rapor üretmek.</p>
+<h3>09.00–10.00 | Öğrenme</h3>
+<ul>
+<li><code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, karşılaştırma operatörleri, <code>AND</code>, <code>OR</code>, <code>IN</code>, <code>BETWEEN</code> ve <code>LIKE</code>/<code>ILIKE</code> konularını çalış.</li>
+<li>SQL'de <code>NULL</code> ile normal değerlerin farkını öğren. <code>IS NULL</code> ve <code>IS NOT NULL</code> ile doğru kontrol yap.</li>
+<li><code>LIMIT</code> ve <code>OFFSET</code> ile sonuçları sınırla; eşit fiyatlarda ID gibi ikinci bir sıralama alanı kullanarak tutarlı sıralama kur.</li>
+</ul>
+<h3>10.20–12.00 | Katalog sorguları</h3>
+<p><strong>Görev:</strong> Dünkü ürün tablosuna birkaç yeni ürün ekle ve mağaza çalışanının aşağıdaki sorularına SQL ile cevap ver.</p>
+<ul>
+<li>Fiyatı 100–500 TL arasında olan elektronik ürünler hangileri?</li>
+<li>Adı belirli bir metni içeren ürünler hangileri? Büyük/küçük harf farkını dene.</li>
+<li>En ucuz üç ürün hangileri? İkinci sayfada hangi ürünler görünür?</li>
+<li>Tekrarlanan kategorileri yalnız bir kez göster.</li>
+</ul>
+<h3>13.00–15.00 | Aggregate functions ve GROUP BY</h3>
+<ul>
+<li><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>GROUP BY</code> ve <code>HAVING</code> kavramlarını öğren.</li>
+<li>Kategori başına ürün sayısını ve ortalama fiyatı hesapla. İki veya daha fazla ürünü olan kategorileri filtrele.</li>
+<li>Başlangıçtaki üç ürün üzerinde Electronics toplamının 750 TL ve ortalamasının 375 TL olduğunu doğrula. Eklediğin ürünler raporu değiştireceği için bu kontrolü başlangıç veri setinde yap.</li>
+<li><code>WHERE</code> ile satırların, <code>HAVING</code> ile grupların nasıl filtrelendiğini kendi iki sorgunla karşılaştır.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: <code>day12-queries.sql</code> dosyasında en az sekiz sorguyu amaçlarıyla sakla.</li>
+<li>15.30–16.00: Yeni bir veri kümesi için filtreleme, sıralama ve kategori özeti sorgularını kaynak kullanmadan yaz. <code>COUNT(*)</code> ile <code>COUNT(column)</code> arasındaki farkı açıkla.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>En az sekiz sorgu çalışır; filtre ve sıralama doğru sonuç verir.</li>
+<li>Kategori raporunda toplam, ortalama ve adet doğru hesaplanır.</li>
+<li>Sıralama olmadan sayfalama sonucunun garanti edilmediğini açıklayabilirsin.</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://www.postgresql.org/docs/current/sql.html" rel="noopener noreferrer" target="_blank">PostgreSQL — SQL language</a> · Querying ve aggregate functions.</p>
+</div>
+</section><section class="screen" id="day13" hidden><div class="eyebrow">3. Hafta, 3. Gün · 16 Aralık Çarşamba</div><h1>13. Gün — İlişkiler, JOIN, Subquery ve CTE</h1><p><strong>Hedef:</strong> Ürün, müşteri ve sipariş kayıtlarını birbirine bağlayıp ilişkili veriyi tek sorguda okuyabilmek.</p>
+<h3>09.00–10.00 | İlişkisel modelleme</h3>
+<ul>
+<li>PK/FK, bire-çok ve çoka-çok ilişkiyi öğren. Sipariş ile ürün arasındaki ilişkinin neden <code>order_items</code> ara tablosuyla kurulduğunu anla.</li>
+<li><code>FOREIGN KEY</code> ve silme davranışlarını (RESTRICT/NO ACTION, CASCADE) karşılaştır. Sipariş geçmişinin yanlışlıkla silinmesini engelleyen yaklaşımı seç.</li>
+<li><code>customers</code>, <code>orders</code> ve <code>order_items</code> için kısa bir ilişki şeması çiz. Sipariş satırında quantity ve satış anındaki unit_price sakla; ürün fiyatı değiştiğinde geçmiş sipariş toplamı değişmesin.</li>
+</ul>
+<h3>10.20–12.00 | İlişkili tablolar ve JOIN</h3>
+<ul>
+<li>İlişkili tabloları oluştur. Her sipariş bir müşteriye, her satır bir sipariş ve bir ürüne bağlı olmalı.</li>
+<li>Ayşe ve Mehmet için iki sipariş oluştur; hiç siparişi olmayan Deniz adlı üçüncü müşteriyi ekle.</li>
+<li><code>INNER JOIN</code> ile sipariş satırlarının müşteri ve ürün adlarını göster. <code>LEFT JOIN</code> ile siparişi olmayan müşteriyi de raporda tut.</li>
+<li>Olmayan müşteri veya ürün ID'siyle kayıt eklemeyi dene; FK'nın bu işlemi engellediğini doğrula.</li>
+</ul>
+<h3>13.00–15.00 | Raporlama ve sorgu düzeni</h3>
+<p><strong>Görev: Satış raporu.</strong></p>
+<ul>
+<li>Sipariş başına toplam tutarı <code>quantity × unit_price</code> üzerinden hesapla.</li>
+<li>Müşteri bazında toplam harcamayı listele; siparişi olmayan müşterinin harcaması sıfır görünsün (<code>COALESCE</code> konusuna giriş).</li>
+<li>Ortalama ürün fiyatından pahalı ürünleri subquery ile getir; sipariş toplamı raporunu bir CTE ile yeniden düzenle.</li>
+<li>Aynı siparişin satır sayısı nedeniyle müşteri veya sipariş adedinin hatalı çoğalıp çoğalmadığını kontrol et.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: İlişki şemasını, tablo komutlarını ve rapor sorgularını <code>day13-relations.sql</code> ile sakla.</li>
+<li>15.30–16.00: Notsuz olarak bir müşteri/sipariş sorgusu ve siparişi olmayanları koruyan bir rapor yaz. INNER ve LEFT JOIN farkını açıkla.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>Yabancı anahtarlar olmayan kayıtlara referans verilmesini engeller.</li>
+<li>INNER JOIN yalnız eşleşen kayıtları getirir; LEFT JOIN Deniz'i kaybetmez.</li>
+<li>Ürün fiyatı güncellense bile eski sipariş satırının unit_price değeri değişmez.</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://www.postgresql.org/docs/current/tutorial-join.html" rel="noopener noreferrer" target="_blank">PostgreSQL — Joins</a> ve <a href="https://www.postgresql.org/docs/current/sql.html" rel="noopener noreferrer" target="_blank">SQL language</a> · Constraints, subqueries, WITH.</p>
+</div>
+</section><section class="screen" id="day14" hidden><div class="eyebrow">3. Hafta, 4. Gün · 17 Aralık Perşembe</div><h1>14. Gün — Normalizasyon, indeks ve transaction</h1><p><strong>Hedef:</strong> Veritabanı tasarımını iyileştirip birden fazla değişikliğin birlikte başarılı veya başarısız olmasını sağlamak.</p>
+<h3>09.00–10.00 | Normalizasyon ve tasarım</h3>
+<ul>
+<li>1NF, 2NF ve 3NF'yi basit bir satış tablosu üzerinden öğren; tekrar eden müşteri adresi ve ürün bilgisi örneğini ayrı tablolara ayır.</li>
+<li>Dünkü şemayı gözden geçir. Kategoriyi ayrı tabloya taşımanın faydasını değerlendir; eğitim şemasında categories ve products arasında FK kur. API'deki kategori metni daha sonra DTO ile eşlenecek.</li>
+<li>Satış anındaki unit_price alanını normalizasyon hatası olarak silme; bu değer tarihsel bir iş verisidir.</li>
+</ul>
+<h3>10.20–12.00 | Transaction ve ACID</h3>
+<ul>
+<li><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code> ve ACID kavramlarını öğren. Transaction isolation düzeylerini tanı; bugün varsayılan Read Committed davranışına odaklan.</li>
+<li>Ürünlere negatif olamayan <code>stock</code> alanı ekle. İki ürünün stok değişimini tek transaction içinde gerçekleştir.</li>
+<li>İkinci değişiklikte kasıtlı bir kısıt hatası oluştur. Rollback sonrası ilk stok değişikliğinin de geri alındığını doğrula.</li>
+<li>Stok düşürmede yeterli stok koşulunu kullan. UPDATE'in hiçbir satırı değiştirmediği durumda işlemi başarılı sayma.</li>
+</ul>
+<h3>13.00–15.00 | Index ve EXPLAIN</h3>
+<ul>
+<li>B-tree indeksinin okuma maliyeti, depolama ve yazma maliyeti üzerindeki etkisini öğren. PK ve UNIQUE kısıtlarının indeksle ilişkisini incele.</li>
+<li>Ayrı bir deneme tablosunda yeterli sayıda örnek kayıt oluştur. Sık kullanılan bir filtre sorgusunu indeks öncesi ve sonrası <code>EXPLAIN (ANALYZE, BUFFERS)</code> ile karşılaştır.</li>
+<li>Seq Scan, Index Scan, tahmini ve gerçek satır sayılarını tanı. Küçük tabloda indeks yerine Seq Scan seçilmesinin normal olabileceğini unutma.</li>
+<li>Sipariş raporunun hangi kolonlarda filtre veya JOIN yaptığını belirle; uygun indeks önerisini gerekçelendir.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: <code>day14-transactions.sql</code> ve sorgu planı notlarını sakla.</li>
+<li>15.30–16.00: Kaynaksız transaction senaryosu tasarla; ikinci işlem başarısızsa ne olacağını açıkla. İndeks eklemenin her sorguyu otomatik hızlandırmamasını gerekçelendir.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>Kategori ilişkisi veri kaybı olmadan çalışır; stok negatif olamaz.</li>
+<li>Hatalı transaction sonrası bütün ilgili değerler başlangıç durumuna döner.</li>
+<li>Önce/sonra sorgu planları karşılaştırılır; ölçümde görülmeyen bir hız artışı iddia edilmez.</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" rel="noopener noreferrer" target="_blank">PostgreSQL — Transactions</a>, <a href="https://www.postgresql.org/docs/current/using-explain.html" rel="noopener noreferrer" target="_blank">Using EXPLAIN</a> ve <a href="https://www.postgresql.org/docs/current/sql.html" rel="noopener noreferrer" target="_blank">SQL language</a>.</p>
+</div>
+<div class="note"><div class="tag">Uyarı — Zaman kalmazsa</div>
+
+<p>İleri izolasyon düzeylerini ayrıntılı deneyimlemek sonraya bırakılabilir. Temel transaction, JOIN ve veri bütünlüğü cuma projesi için gereklidir.</p>
+</div>
+</section><section class="screen" id="day15" hidden><div class="eyebrow">3. Hafta, 5. Gün · 18 Aralık Cuma</div><h1>15. Gün — Haftalık proje: Sipariş ve stok veritabanı</h1><p><strong>Görev:</strong> Bir mağazanın ürün, müşteri, sipariş ve stok bilgilerini yönetebileceği PostgreSQL veritabanını bağımsız tasarla. Hafta boyunca yaptığın alıştırmaları tek bir çalışan SQL projesinde birleştir. Video, yeni konu anlatımı ve ayrı teorik sınav yok.</p>
+<div class="note danger"><div class="tag">Kritik — 4. haftanın model girdisi</div>
+
+<p>Tamamlanan şema ve iş kurallarını sakla. 4. hafta EF Core entity ilişkileri bu tasarıma göre oluşturulacak. SQL projesini ayrı bir eğitim veritabanında tut; gelecek hafta EF migration'larını başka bir veritabanına uygulayacağız.</p>
+</div>
+<h3>Başlangıç verileri</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ürün</th>
+<th>Kategori</th>
+<th style="text-align:right">Fiyat (TL)</th>
+<th style="text-align:right">Başlangıç stoku</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Mouse</td>
+<td>Electronics</td>
+<td style="text-align:right">250</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Keyboard</td>
+<td>Electronics</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Notebook</td>
+<td>Office</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Pen</td>
+<td>Office</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">30</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Müşteri</th>
+<th>Başlangıç siparişi</th>
+<th>Satırlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — Ayşe</td>
+<td>1001</td>
+<td>Mouse × 2; Keyboard × 1</td>
+</tr>
+<tr>
+<td>2 — Mehmet</td>
+<td>1002</td>
+<td>Notebook × 3</td>
+</tr>
+<tr>
+<td>3 — Deniz</td>
+<td>Yok</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Verilen stok miktarları mevcut tarihsel siparişler işlendi <strong>sonraki</strong> durumdur. Örnek fiyatlar geçmiş siparişlerin satış anındaki fiyatlarıdır. Yeni siparişler için stok yeniden azaltılır.</p>
+<h3>09.00–10.00 | Bölüm A — Şema ve kurallar</h3>
+<ul>
+<li><code>shop_sql_project</code> adında ayrı bir eğitim DB'sinde categories, products, customers, orders ve order_items tablolarını oluştur.</li>
+<li>ID üretimi, PK/FK, zorunlu alanlar, para hassasiyeti, pozitif adet ve negatif olmayan stok/fiyat kurallarını uygula. Ürün adı benzersiz olmak zorunda değil; aynı kategori adı iki kez açılmasın.</li>
+<li>Sipariş satırı, ürün fiyatını kopya olarak saklamalı. Geçmiş siparişe bağlı ürünün doğrudan silinmesini engelle. Şema ve seed script'ini oluştur; kimlik sayaçlarını seed kayıtlarıyla çakışmayacak şekilde ayarla.</li>
+</ul>
+<h3>10.20–12.00 | Bölüm B — Sorgular ve raporlar</h3>
+<ul>
+<li>Ürünleri kategori ve fiyat aralığına göre filtrele; fiyata göre sıralanmış sayfalı liste döndür.</li>
+<li>Sipariş 1001'in detaylarını müşteri adı, ürün adı, miktar, birim fiyat ve satır toplamıyla getir.</li>
+<li>Her müşterinin toplam harcamasını ve sipariş sayısını göster; Deniz raporda bulunmalı. Sipariş adedini satır adediyle karıştırma.</li>
+<li>Kategori bazında satış miktarını hesapla. Bir raporu CTE veya subquery ile düzenle. En sık kullanılan bir sorgu için uygun indeks oluştur ve EXPLAIN planını kaydet.</li>
+</ul>
+<h3>14.00–15.00 | Bölüm C — Atomik sipariş oluşturma</h3>
+<p>Ayşe için Mouse × 2 ve Notebook × 1 içeren yeni bir sipariş ekle. Toplamı satırların satış fiyatından hesapla. Sipariş başlığı, satırlar ve stok değişiklikleri aynı transaction içinde olmalı.</p>
+<ul>
+<li>Yeterli stok varsa siparişi ve iki satırı ekle; stokları azalt ve commit et.</li>
+<li>İkinci bir denemede önce geçerli bir Mouse satırı, sonra stokta olmayan miktarda Notebook iste. Stok yetersizliğinde bütün işlemi geri al; yeni sipariş veya kısmi stok değişikliği kalmasın.</li>
+<li>Transaction komutlarını ve sonuç kontrolü sorgularını sakla. Bu hafta sıralı oturum testi yeterli; eşzamanlı sipariş güvenliğini 4. haftada ele alacağız.</li>
+</ul>
+<h3>15.20–16.00 | Bölüm D — Kabul testi ve teslim</h3>
+<ul>
+<li>Aşağıdaki kabul senaryolarını çalıştır. Sonuçları kaydet ve başarısız senaryoları düzelt.</li>
+<li><code>schema.sql</code>, <code>seed.sql</code>, <code>reports.sql</code>, <code>transactions.sql</code>, ilişki şeması ve kısa <code>README.md</code> dosyalarını <code>database/week03/project/</code> altında teslim et. Gerçek parola yazma. Git commit oluştur.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Senaryo</th>
+<th>Beklenen sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Başlangıç siparişleri</td>
+<td>1001 toplam 1000 TL, 1002 toplam 240 TL</td>
+</tr>
+<tr>
+<td>Siparişsiz müşteri</td>
+<td>Deniz: 0 sipariş, 0 TL</td>
+</tr>
+<tr>
+<td>Yeni sipariş</td>
+<td>Toplam 580 TL; Mouse 8, Notebook 19 stok</td>
+</tr>
+<tr>
+<td>Yeni rapor</td>
+<td>Ayşe toplam 1580 TL; genel satış tutarı 1820 TL</td>
+</tr>
+<tr>
+<td>Başarısız sipariş denemesi</td>
+<td>Sipariş sayısı ve bütün stoklar değişmez</td>
+</tr>
+<tr>
+<td>Negatif stok/fiyat veya geçersiz FK</td>
+<td>Veritabanı reddeder</td>
+</tr>
+<tr>
+<td>Referanslı ürünü silme</td>
+<td>Silme engellenir, sipariş geçmişi korunur</td>
+</tr>
+<tr>
+<td>Ürün fiyatı değişir</td>
+<td>Tarihsel sipariş toplamı değişmez</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Proje değerlendirmesi</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ölçüt</th>
+<th style="text-align:right">Puan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Şema, normalizasyon, veri bütünlüğü</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>JOIN, filtre ve satış raporları</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>Transaction ve başarısız senaryo</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>İndeks ve sorgu planını yorumlama</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Bağımsız çözüm, test kanıtları ve Git/README</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note optional"><div class="tag">İsteğe bağlı — 16.00 sonrası</div>
+
+<p>Kendin istersen 17.00'ye kadar yalnız eksik kalan testleri veya README'yi tamamla. Zorunlu yeni konu yok.</p>
+</div>
+</section><section class="screen" id="day16" hidden><div class="eyebrow">4. Hafta, 1. Gün · 21 Aralık Pazartesi</div><h1>16. Gün — EF Core, Npgsql ve Migration</h1><p><strong>Hedef:</strong> Mevcut Shop API ile PostgreSQL arasında kalıcı veri bağlantısı kurmak.</p>
+<div class="note danger"><div class="tag">Kritik — Mevcut proje</div>
+
+<p>Gün 7–9'da geliştirdiğin Shop API, DTO'lar, servis sözleşmesi, logging ve ProblemDetails davranışını sakla. 3. hafta cuma şemasını model için kullan. <code>shop_ef_lab</code> adlı ayrı veritabanında EF migration'ları çalıştır; SQL projesindeki tabloları yeniden oluşturmayı deneme.</p>
+</div>
+<h3>09.00–10.00 | ORM ve DbContext</h3>
+<ul>
+<li>ORM'nin nesne ve ilişkisel tablo arasındaki eşlemeyi nasıl yaptığını öğren. EF Core'un SQL yerine geçmediğini; SQL üreten bir araç olduğunu anla.</li>
+<li>.NET 10 projesinde EF Core 10.x, uyumlu Npgsql.EntityFrameworkCore.PostgreSQL 10.x ve dotnet-ef araç sürümünü eşleştir. Ön sürüm kullanma.</li>
+<li>Connection string'i development için User Secrets üzerinden sağla. Repository'ye gerçek kullanıcı/parola ekleme.</li>
+</ul>
+<p>Kurulum doğrulaması için terminalde:</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet --list-sdks
+dotnet ef --version
+</code></pre></div>
+<p>İkinci komut, dotnet-ef aracı kurulu olduğunda çalışır; sürüm eşleştirmesini günlük rehberde ayrıntılandıracağız.</p>
+<h3>10.20–12.00 | Model ve ilk migration</h3>
+<ul>
+<li><code>ShopDbContext</code> oluştur; Product ve Category entity'lerini eşle. Fiyat için açık precision/scale, zorunlu alan ve veritabanı kısıtlarını belirle.</li>
+<li>DbContext'i <code>AddDbContext</code> ile scoped kaydet. Migration oluştur; üretilen SQL ve model snapshot'ı incele, doğru eğitim DB'sine uygula.</li>
+<li>Başlangıç ürünlerini seed et. 101–103 kimliklerini koruyorsan identity üretimini sonraki değerde başlat; alternatif olarak üretilen kimlikleri test verilerinde belgeleyerek çakışmayı önle.</li>
+</ul>
+<h3>13.00–15.00 | Kalıcılık deneyi</h3>
+<ul>
+<li>Basit bir yerel denemede EF üzerinden ürün kaydet, yeniden sorgula ve PostgreSQL'de doğrudan SQL ile kaydı doğrula.</li>
+<li>Uygulamayı kapatıp aç; veri kaybolmamalı. İlk migration'ı Git'te sakla, sonraki model değişikliğinin yeni migration oluşturduğunu gözlemle.</li>
+<li>DbContext'i singleton store'a enjekte etme. Bugün eski CRUD davranışını koru; ürün servisinin tamamını yarın EF'ye geçir.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: Migration'ları, DbContext kodunu ve bağlantı kurulum notlarını kaydet.</li>
+<li>15.30–16.00: Migration ile SaveChanges farkını açıkla; uygun DbContext lifetime'ını gerekçelendir ve yeni bir entity mapping taslağı yaz.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>Yeni eğitim DB'sinde migration başarılı; fiyat alanı ve ilişkiler doğru tür/kısıtlarla oluşur.</li>
+<li>EF ile kaydedilen veri restart sonrası okunur ve PostgreSQL sorgusunda görünür.</li>
+<li>Bağlantı bilgisi ve parola Git'e girmez.</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://www.npgsql.org/efcore/" rel="noopener noreferrer" target="_blank">Npgsql EF Core provider</a>, <a href="https://www.npgsql.org/efcore/release-notes/10.0.html" rel="noopener noreferrer" target="_blank">Npgsql 10.0 release notes</a>, <a href="https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/" rel="noopener noreferrer" target="_blank">EF Core — Migrations</a>.</p>
+</div>
+</section><section class="screen" id="day17" hidden><div class="eyebrow">4. Hafta, 2. Gün · 22 Aralık Salı</div><h1>17. Gün — EF Core ilişkileri ve asenkron CRUD</h1><p><strong>Hedef:</strong> Bellek içi ürün store'unu kaldırıp gerçek PostgreSQL verisi kullanan API'ye geçmek.</p>
+<h3>09.00–10.00 | Entity ilişkileri ve Fluent API</h3>
+<ul>
+<li>Navigation property, FK, one-to-many ve join entity kavramlarını çalış. Customer, Order ve OrderItem entity'lerini 3. hafta şemasına göre tanımla.</li>
+<li>OrderItem'da quantity ve unit_price; Product'ta stock alanı bulunmalı. Geçmiş sipariş satırını koruyan silme davranışını belirle.</li>
+<li>Entity modelini API response DTO'su olarak doğrudan döndürme; ilişkili nesnelerde JSON döngüsü ve gereksiz alan açığa çıkarma riskini incele.</li>
+</ul>
+<h3>10.20–12.00 | Model eşleme ve migration</h3>
+<ul>
+<li>İlişkileri Fluent API ile tanımla. Migration oluştur ve incele; mevcut ürün kayıtlarının kaybolmadığını doğrula.</li>
+<li>Category ilişkisine göre ürünün eski Category metin sözleşmesini DTO'da koru. Yeni kategori adlarının nasıl çözüleceğini belirle: eğitimde geçerli, boş olmayan ad için mevcut kategoriyi bul veya güvenli biçimde oluştur; kategorinin adını benzersiz tut. Aynı adın yazım standardını belgeleyerek tutarlı kullan.</li>
+<li>En az iki müşteri ve gerekli ürün/stok verilerini test DB'sinde hazırla. Sipariş endpoint'lerini henüz kodlama.</li>
+</ul>
+<h3>13.00–15.00 | API CRUD geçişi</h3>
+<ul>
+<li>ProductService'in veri erişimini DbContext'e taşı. Singleton InMemoryProductStore kaydını kaldır; scoped servis ile scoped DbContext kullan.</li>
+<li>GET liste, GET ID, POST, PUT ve DELETE işlemlerini gerçek async EF metotlarıyla çalıştır. Controller ve servis metotlarını Task dönecek şekilde uyumlu düzenle; request CancellationToken'ı veri erişimine ilet.</li>
+<li><code>SaveChangesAsync</code> yalnız gerekli yazma işlemlerinde çağrılsın. İş kuralları, DTO ve 200/201/204/400/404 sözleşmesi korunsun.</li>
+<li>Fiyatı 0 olan ürünün geçerli, negatif/eksik fiyatın geçersiz olduğunu tekrar kontrol et. Testlerde var olan kimlikleri yanıt veya seed verisinden al.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: Beş CRUD isteğini <code>requests.http</code> ile doğrula; eski in-memory testlerin artık hangi bağımlılığa ihtiyaç duyduğunu not et. Testleri sahte başarı için silme.</li>
+<li>15.30–16.00: Yeni bir entity için async okuma/yazma tasarla; DbSet, DbContext ve SaveChangesAsync sorumluluğunu anlat.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>Oluşturulan ürün restart sonrası bulunur. Güncelleme ve silme DB'de de görünür.</li>
+<li>Hatalı DTO kaydı değiştirmez. ProductResponse JSON sözleşmesi korunur.</li>
+<li>FK ilişkileri doğru; bağlı sipariş satırının korunması için silme çatışması güvenli şekilde ele alınacak (19. gün/20. gün).</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://learn.microsoft.com/en-us/ef/core/modeling/relationships" rel="noopener noreferrer" target="_blank">EF Core — Relationships</a> ve <a href="https://learn.microsoft.com/en-us/ef/core/saving/" rel="noopener noreferrer" target="_blank">Saving data</a>.</p>
+</div>
+</section><section class="screen" id="day18" hidden><div class="eyebrow">4. Hafta, 3. Gün · 23 Aralık Çarşamba</div><h1>18. Gün — LINQ to SQL, tracking ve sorgu performansı</h1><p><strong>Hedef:</strong> API'nin yalnız gerekli veriyi PostgreSQL'den çekmesini sağlamak ve SQL'in nasıl üretildiğini gözlemlemek.</p>
+<h3>09.00–10.00 | IQueryable ve query execution</h3>
+<ul>
+<li><code>IQueryable</code> ile <code>IEnumerable</code> farkını öğren. Filtreleme ve sıralamanın SQL tarafında kalması için sorgunun ne zaman çalıştırıldığını gözlemle.</li>
+<li><code>ToListAsync</code>, <code>FirstOrDefaultAsync</code>, <code>AnyAsync</code> ve <code>CountAsync</code> kullanımını karşılaştır. <code>ToQueryString</code> ile oluşan sorguyu incele; hassas parametreleri üretim loglarına yazma.</li>
+<li>Change Tracking, entity state ve <code>AsNoTracking</code> kavramlarını öğren. Okuma için tracking gerekli değilken güncelleme akışında değişiklik takibinin faydasını gözlemle.</li>
+</ul>
+<h3>10.20–12.00 | Öğrenme ve deneme: ilişkili veriler</h3>
+<ul>
+<li>Eager, explicit ve lazy loading farkını kavra. Lazy loading'i otomatik açma; N+1 sorununu küçük bir sorgu deneyiyle gözlemle.</li>
+<li><code>Include</code>/<code>ThenInclude</code> ile DTO projection (<code>Select</code>) arasında amaca uygun seçim yap. Yalnız gerekli alanları döndür.</li>
+<li>Aynı raporu önce erken <code>ToList</code>, ardından DB üzerinde filtre ve projection ile çalıştır; üretilen SQL ve çekilen veri miktarını karşılaştır.</li>
+</ul>
+<h3>13.00–15.00 | Ürün sorgu özelliği</h3>
+<ul>
+<li>Mevcut GET <code>/api/products</code> adresinde isteğe bağlı <code>category</code>, <code>minPrice</code>, <code>maxPrice</code>, <code>page</code>, <code>pageSize</code> parametrelerini destekle. Parametre gönderilmezse önceki liste davranışını koru; örnek eğitim verisi küçük.</li>
+<li>Page ve pageSize gönderildiğinde ikisi birlikte gerekli, ikisi de pozitif olmalı; pageSize en fazla 100. Minimum/maksimum fiyat negatif olamaz, min max'ı aşamaz. Hatalı query 400 dönsün.</li>
+<li>Fiyat ve ID ile tutarlı sıralama kur. Filtreyi, sıralamayı ve sayfalamayı DB tarafında uygula. Boş sonuç 200 ve <code>[]</code> dönsün; yanıt tipi önceki ProductResponse dizisi olarak kalsın.</li>
+<li>Test DB'de Electronics filtresi, fiyat aralığı, boş sonuç ve ikinci sayfayı doğrula. SQL çıktısını kaydet.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: Query senaryolarını <code>requests.http</code> ve <code>docs/day18-results.md</code> içine kaydet.</li>
+<li>15.30–16.00: Kaynaksız olarak ilişkili bir listeyi filtreleyip DTO'ya dönüştüren LINQ sorgusu tasarla. Tracking, N+1 ve erken materialization riskini açıkla.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>Filtre/sıralama/sayfalama SQL'e çevrilir; geçersiz parametre 400 döner.</li>
+<li>Aynı koşullarda sayfalama tutarlı; boş liste başarılıdır.</li>
+<li>N+1 ile tek/az sayıda sorgu arasındaki farkı ölçüm veya SQL logu üzerinden açıklarsın.</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" rel="noopener noreferrer" target="_blank">EF Core — Efficient querying</a> ve <a href="https://learn.microsoft.com/en-us/ef/core/querying/tracking" rel="noopener noreferrer" target="_blank">Tracking vs. no-tracking</a>.</p>
+</div>
+</section><section class="screen" id="day19" hidden><div class="eyebrow">4. Hafta, 4. Gün · 24 Aralık Perşembe</div><h1>19. Gün — Transaction, concurrency ve veri bütünlüğü</h1><p><strong>Hedef:</strong> Cuma günkü sipariş akışı için birden fazla veritabanı değişikliğini güvenli yönetmek.</p>
+<h3>09.00–10.00 | Change Tracking ve transaction</h3>
+<ul>
+<li>DbContext'in takip ettiği değişikliklerin SaveChangesAsync ile nasıl yazıldığını öğren. İlişkisel sağlayıcıda bir SaveChanges çağrısının normalde atomik olduğunu, birden fazla çağrıda açık transaction gerekebileceğini anla.</li>
+<li><ol start="3">
+<li>hafta SQL rollback denemesini hatırla. Test DB'sinde iki ürün stok değişikliğini bir işlem olarak tasarla.</li>
+</ol>
+</li>
+<li>Transaction süresince kullanıcı girdisi bekleme veya uzun harici I/O yapma. Hata olursa yeni scope/context ile son DB durumunu doğrula.</li>
+</ul>
+<h3>10.20–12.00 | Atomik stok güncellemesi</h3>
+<ul>
+<li>Ayrı bir yerel denemede iki ürünün stok değerini azalt. Biri yetersizse hiçbir değişiklik saklanmamalı.</li>
+<li>Önce başarılı, sonra kasıtlı başarısız ikinci değişiklik senaryosu çalıştır. Rollback sonrası yeni DbContext ile iki stok değerini tekrar oku.</li>
+<li>CancellationToken'ı async DB çağrılarına ilet. İptal gerçekleşse bile commit edilmiş işlemin otomatik geri alınmayacağını öğren.</li>
+</ul>
+<h3>13.00–15.00 | Optimistic concurrency ve test</h3>
+<ul>
+<li>Aynı ürünü iki ayrı DbContext ile oku. Uygulama tarafından yönetilen bir Guid concurrency token tanımla; ürün yazmalarında token yenilensin. Migration ile ekle ve güncelleme yollarını uyumlu hale getir.</li>
+<li>İlk context'in değişikliği kaydedilsin. Eski token ile ikinci context kaydetmeye çalıştığında <code>DbUpdateConcurrencyException</code> gözlemle. Yeni context ile son durumu doğrula.</li>
+<li>Bilinen stok çakışması ve ilişkili ürünü silme çatışmasını HTTP 409 ile güvenli eşleştirmeyi dene; tüm DB hatalarını 409 yapma. Beklenmeyen hatalar önceki merkezi handler'da 500 olarak kalmalı.</li>
+<li>Cuma projesinde kullanılacak ayrı test DB'sini hazırla. En az bir gerçek DB testiyle rollback veya concurrency davranışını doğrula; SQL davranışını kanıtlamak için EF InMemory sağlayıcısını kullanma.</li>
+</ul>
+<h3>15.20–16.00 | Teslim ve kısa sınav</h3>
+<ul>
+<li>15.20–15.30: Rollback ve iki context deneyinin sonuçlarını sakla; migration ve testleri commit et.</li>
+<li>15.30–16.00: Kaynaksız iki eşzamanlı stok isteği senaryosunu tasarla. Transaction ve concurrency token'ın neden farklı problemleri çözdüğünü açıkla.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<ul>
+<li>Başarısız çoklu değişiklik hiçbir stok değişikliği bırakmaz.</li>
+<li>İki ayrı context ile eski verinin üzerine yazma girişimi yakalanır.</li>
+<li>Önceki API hata davranışı korunur; hassas DB ayrıntısı yanıt gövdesine sızmaz.</li>
+</ul>
+<div class="resource"><div class="eyebrow">Yazılı kaynak · İngilizce</div>
+
+<p><a href="https://learn.microsoft.com/en-us/ef/core/saving/transactions" rel="noopener noreferrer" target="_blank">EF Core — Transactions</a> ve <a href="https://learn.microsoft.com/en-us/ef/core/saving/concurrency" rel="noopener noreferrer" target="_blank">Concurrency conflicts</a>.</p>
+</div>
+<div class="note"><div class="tag">Uyarı — İleri çalışma</div>
+
+<p>Otomatik retry, pessimistic locking ve ileri isolation deneyleri bu hafta zorunlu değil. Temel atomiklik ve bir gerçek concurrency deneyi öncelikli.</p>
+</div>
+</section><section class="screen" id="day20" hidden><div class="eyebrow">4. Hafta, 5. Gün · 25 Aralık Cuma</div><h1>20. Gün — Haftalık proje: Kalıcı sipariş yönetimi API</h1><p><strong>Görev:</strong> Mevcut Shop API'ye sipariş oluşturma ve sipariş görüntüleme yeteneği ekle. Haftanın migration, ilişkiler, async CRUD, LINQ, transaction ve concurrency çalışmalarını tek bir uçtan uca özellikte birleştir. Video, yeni konu anlatımı ve ayrı teorik sınav yok.</p>
+<div class="note danger"><div class="tag">Kritik — Önceki çalışmalar gerekli</div>
+
+<p>16–19. günlerdeki Shop solution'ı, migration'lar, DTO'lar, scoped servisler, gerçek PostgreSQL bağlantısı, stok ve concurrency modeli ile devam et. 6. günün sipariş sözleşmesini esas al. Çalışan ürün API'sini ve middleware davranışını bozma.</p>
+</div>
+<h3>Başlangıç durumu</h3>
+<p>Ayrı bir geliştirme/test veritabanında kontrollü seed kullan. Aşağıdaki değerleri kabul testlerinden önce hazırla; müşteri ve ürün ID'leri örnektir, kendi DB'nde üretilen gerçek ID'leri kullanabilirsin.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ürün</th>
+<th style="text-align:right">Örnek ID</th>
+<th style="text-align:right">Fiyat (TL)</th>
+<th style="text-align:right">Stok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">250</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Notebook</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Müşteri: Ayşe, örnek ID 1. Kabul testleri birbirinden bağımsız başlangıç durumunda çalıştırılmalı; geçmiş testlerin sipariş ve stok değişiklikleri yeni testleri etkilememeli.</p>
+<h3>09.00–10.00 | Bölüm A — API sözleşmesi ve tasarım</h3>
+<ul>
+<li><code>POST /api/orders</code> ve <code>GET /api/orders/{id}</code> endpoint'lerini tasarla. Request DTO'da customerId ve items (productId, quantity); response DTO'da sipariş kimliği, müşteri, satırlar, unitPrice, total ve oluşturulma tarihi bulunmalı.</li>
+<li><code>OrderService</code> ile controller sorumluluklarını ayır. Entity ilişkileri, scoped DbContext ve DTO eşleme üzerinde çalış.</li>
+<li>İş kurallarını belirle: en az bir satır, pozitif adet, geçerli müşteri/ürün referansı. Tekrarlanan productId satırlarını 400 ile reddet. İstemci fiyat veya toplam belirleyemez; fiyat katalogdan alınır.</li>
+</ul>
+<h3>10.20–12.00 | Bölüm B — Sipariş ve veri bütünlüğü</h3>
+<ul>
+<li>POST isteğinde müşteriyi ve ürünleri DB'den asenkron sorgula, miktar ve stok kontrolü yap. Her satır için satış fiyatını kaydet; sipariş toplamını sunucuda hesapla.</li>
+<li>Sipariş başlığı, satırlar ve stok düşüşleri birlikte kaydedilsin. Bir SaveChanges ile atomiklik sağlanıyorsa gerekçelendir; birden fazla yazma adımı varsa aynı transaction içinde tut.</li>
+<li>Yetersiz stok ve concurrency çatışmasında 409 ProblemDetails dön; hiçbir kısmi kayıt bırakma. Eksik/geçersiz müşteri, ürün, adet veya satır için önceki sözleşmeye uygun 400 dön. Başarıda 201 ve GET sipariş adresini gösteren Location üret.</li>
+<li>GET ID mevcutsa 200 ve sipariş detayları; yoksa 404. Tarihsel unitPrice üzerinden toplam hesapla. İlişkili ürünün sonradan fiyatı değişse bile sipariş toplamı korunmalı.</li>
+</ul>
+<h3>14.00–15.00 | Bölüm C — Kabul testleri ve hata akışı</h3>
+<ul>
+<li>requests.http dosyasında geçerli/başarısız sipariş, sipariş detayı ve ürün CRUD isteklerini sakla.</li>
+<li>Gerçek PostgreSQL test DB'sinde en az iki otomatik veri erişim/servis testi yaz: başarılı sipariş ve başarısız siparişin stok ile kayıtları değiştirmemesi. 19. günün concurrency testini yeniden çalıştır. Testleri ayrı DB/scope ve kontrollü seed ile izole et.</li>
+<li>Mevcut ürün filtre/sıralama/sayfalama davranışını, 400 validation, 404, 409 ve güvenli hata yönetimini kontrol et. Siparişle ilişkili ürünü silmek artık 409 döndürmeli; geçmiş sipariş silinmemeli. Bağlantı bilgilerini veya istek gövdesini loglara yazma.</li>
+</ul>
+<h3>15.20–16.00 | Bölüm D — Teslim ve yeniden başlatma testi</h3>
+<ul>
+<li>API'yi yeniden başlat; oluşturulan sipariş ve stok değerleri korunmalı. <code>dotnet build</code> ve <code>dotnet test</code> sonuçlarını kaydet; başarısız testleri gizleme.</li>
+<li>Migration, kaynak kod, testler, requests.http ve README'yi Git'e ekle. README'de yerel kurulum, migration ve test DB ayrımını açıkla.</li>
+<li>Aşağıdaki kabul kriterlerini kanıtlarla değerlendir. Tamamlanamayan maddeleri açıkça yaz; çözüm kodu veya cevap anahtarı yok.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Senaryo</th>
+<th>Beklenen sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ayşe; Mouse × 2, Keyboard × 1</td>
+<td>201; toplam 1000 TL; stoklar 8 ve 7; Location geçerli</td>
+</tr>
+<tr>
+<td>GET oluşturulan sipariş</td>
+<td>200; iki satır, aynı fiyatlar ve toplam</td>
+</tr>
+<tr>
+<td>Boş satır listesi / adet 0 / yinelenen ürün</td>
+<td>400; veri değişmez</td>
+</tr>
+<tr>
+<td>Bilinmeyen müşteri veya ürün</td>
+<td>400; sipariş oluşmaz</td>
+</tr>
+<tr>
+<td>Mouse geçerli, Notebook miktarı stoktan fazla</td>
+<td>409; sipariş ve stoklar değişmez</td>
+</tr>
+<tr>
+<td>İki context aynı stok kaydını değiştirir</td>
+<td>Eski token'lı kaydetme başarısız; kısmi sipariş oluşmaz</td>
+</tr>
+<tr>
+<td>Bilinmeyen sipariş ID</td>
+<td>404</td>
+</tr>
+<tr>
+<td>Siparişteki ürünün fiyatı değişir</td>
+<td>Geçmiş sipariş toplamı aynı kalır</td>
+</tr>
+<tr>
+<td>Siparişte kullanılan ürünü silme</td>
+<td>409; sipariş geçmişi ve ürün korunur</td>
+</tr>
+<tr>
+<td>API yeniden başlar</td>
+<td>Sipariş, ürün ve stok verileri kalıcıdır</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Proje değerlendirmesi</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ölçüt</th>
+<th style="text-align:right">Puan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EF model, migration ve kalıcılık</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>API sözleşmesi, DTO ve doğru HTTP yanıtları</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>Sipariş iş kuralları ve ilişkiler</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>Transaction, concurrency ve veri bütünlüğü</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>Otomatik test, regresyon, Git ve README</td>
+<td style="text-align:right">20</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note optional"><div class="tag">İsteğe bağlı — 16.00 sonrası</div>
+
+<p>Gerekirse kendi kararınla 17.00'ye kadar eksik kabul testlerini veya hata düzeltmelerini tamamla. Authentication, Redis, ödeme entegrasyonu ve mikroservis bu projenin kapsamında değil.</p>
+</div>
+</section><section class="screen" id="reference" hidden><div class="eyebrow">3–4. Hafta · İhtiyaç duyduğunda</div><h1>Başvuru — Kavram sözlüğü ve sık yapılan hatalar</h1><h3>Kavram sözlüğü</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDL / DML</td>
+<td>Şemayı tanımlayan komutlar / veriyi değiştiren komutlar</td>
+</tr>
+<tr>
+<td>PK / FK</td>
+<td>Kaydı benzersiz belirleyen anahtar / ilişkili kayda referans</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td>Veri tekrarını ve güncelleme tutarsızlığını azaltan tasarım yaklaşımı</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>Belirli sorguları hızlandırabilen ek veri yapısı</td>
+</tr>
+<tr>
+<td>Transaction / ACID</td>
+<td>Birlikte tamamlanan değişiklik grubu / güvenilir transaction özellikleri</td>
+</tr>
+<tr>
+<td>ORM / EF Core</td>
+<td>Nesne–ilişkisel veri eşleme / .NET ORM aracı</td>
+</tr>
+<tr>
+<td>DbContext</td>
+<td>Veri erişimi ve değişiklik takibini yöneten çalışma birimi</td>
+</tr>
+<tr>
+<td>Migration</td>
+<td>Model ve şema değişikliklerinin sürümlenmiş temsili</td>
+</tr>
+<tr>
+<td>Projection</td>
+<td>Sorguda yalnız gereken alanların seçilmesi</td>
+</tr>
+<tr>
+<td>N+1</td>
+<td>Bir liste sorgusundan sonra her kayıt için ek sorgu yapılması</td>
+</tr>
+<tr>
+<td>Optimistic concurrency</td>
+<td>Çakışma olduğunda eski sürümle yazmayı engelleme yaklaşımı</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Sık yapılan hatalar</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Veritabanında parasal değeri yaklaşık sayıyla saklamak</td>
+<td>Decimal/numeric kullan, hassasiyeti belirle.</td>
+</tr>
+<tr>
+<td>UPDATE/DELETE işlemini WHERE olmadan yapmak</td>
+<td>Hedef kaydı doğrula; önce eğitim DB'sinde dene.</td>
+</tr>
+<tr>
+<td>JOIN sonrası yanlış COUNT</td>
+<td>Satır ile sipariş adedini ayır.</td>
+</tr>
+<tr>
+<td>Tüm tabloları indekslemek</td>
+<td>Gerçek sorgu planına göre karar ver.</td>
+</tr>
+<tr>
+<td>Elle kurulan şemaya kontrolsüz migration uygulamak</td>
+<td>SQL lab ve EF lab DB'lerini ayrı tut.</td>
+</tr>
+<tr>
+<td>DbContext'i singleton yapmak</td>
+<td>Request bazlı scoped kullanım; paralel işlemde aynı context'i paylaşma.</td>
+</tr>
+<tr>
+<td>ToList ile erken veri çekmek</td>
+<td>Filtre ve projection'ı sorguya dahil et.</td>
+</tr>
+<tr>
+<td>Stok kontrolünü tek başına güvenli saymak</td>
+<td>Transaction ve eşzamanlı değişiklikleri birlikte değerlendir.</td>
+</tr>
+<tr>
+<td>Gerçek parolayı Git'e veya loga yazmak</td>
+<td>User Secrets veya uygun secret provider kullan.</td>
+</tr>
+</tbody>
+</table></div>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#pipeline" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='3–4. Hafta · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-week0304-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-week0304-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script></body></html>

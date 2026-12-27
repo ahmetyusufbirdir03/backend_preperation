@@ -1,0 +1,424 @@
+<!doctype html><html lang="tr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gün 12 · SELECT, filtreleme ve raporlama</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 12 / 3. HAFTA · 2. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav class="sidebar" id="sidebar" aria-label="Konu menüsü"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program<small>15 Aralık · Salı</small></span></a><a class="navitem" href="#select"><span class="navindex">01</span><span>SELECT ve sorgu yapısı<small>09.00–09.30</small></span></a><a class="navitem" href="#filters"><span class="navindex">02</span><span>WHERE, operatörler ve NULL<small>09.30–10.45</small></span></a><a class="navitem" href="#catalog"><span class="navindex">03</span><span>Sıralama, sayfalama ve DISTINCT<small>10.45–11.30</small></span></a><a class="navitem" href="#aggregates"><span class="navindex">04</span><span>Aggregate, GROUP BY ve HAVING<small>11.30–13.50</small></span></a><a class="navitem" href="#join"><span class="navindex">05</span><span>Erken başlangıç — JOIN<small>13.50–15.00</small></span></a><a class="navitem" href="#delivery"><span class="navindex">06</span><span>Teslim, kısa sınav ve tekrar<small>15.20–16.00</small></span></a><a class="navitem" href="#criteria"><span class="navindex">07</span><span>Kabul kriterleri<small>Günün çıktısı</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#glossary"><span class="navindex">08</span><span>Kavram sözlüğü<small>Başvuru</small></span></a><a class="navitem" href="#pitfalls"><span class="navindex">09</span><span>Sık yapılan hatalar<small>Başvuru</small></span></a><a class="navitem" href="#algorithm"><span class="navindex">10</span><span>LeetCode 595 · SQL<small>İsteğe bağlı</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">12. GÜN / 3. HAFTA · 2. GÜN · 15 Aralık 2026</div><h1>SELECT, filtreleme ve raporlama</h1><p>Ürün sorguları ve kategori raporu oluştur. Temel çalışma biterse JOIN konusuna başla.</p><div class="metrics"><div><small>ÇALIŞMA</small><strong>09.00–16.00</strong></div><div><small>NET SÜRE</small><strong>5 sa 20 dk</strong></div><div><small>VİDEO</small><strong>25 dk 37 sn + 8 dk 14 sn</strong></div></div></div><h2 id="günün-hedefi">Günün hedefi</h2>
+<p><code>shop_sql_lab</code> içindeki <code>products</code> tablosuyla
+sorgular yaz, sonuçları tahmin et ve doğrula. Temel görevler bittiğinde
+Gün 13’ün JOIN konusuna giriş yapabilirsin. DBeaver’da etkin
+veritabanını kontrol et. Ana ürün tablosunda veri değiştirmek
+gerekmez.</p>
+<h2>Günlük program</h2><div class="schedulelist"><div class="schedule break"><span class="time">08.00–09.00</span><span>Kişisel hazırlık</span><span></span></div><a class="schedule" href="#select"><span class="time">09.00–09.30</span><span><strong>SELECT videosu, anlama ve G01</strong></span><span class="arrow">→</span></a><a class="schedule" href="#filters"><span class="time">09.30–10.00</span><span><strong>WHERE videosu ve deneme</strong></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span></span></div><a class="schedule" href="#filters"><span class="time">10.20–10.45</span><span><strong>G02–G03 operatör ve NULL</strong></span><span class="arrow">→</span></a><a class="schedule" href="#catalog"><span class="time">10.45–11.05</span><span><strong>Sıralama ve LIMIT</strong></span><span class="arrow">→</span></a><a class="schedule" href="#catalog"><span class="time">11.05–11.30</span><span><strong>G04 katalog sorguları</strong></span><span class="arrow">→</span></a><a class="schedule" href="#aggregates"><span class="time">11.30–12.00</span><span><strong>Aggregate videosu ve ilk deneme</strong></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">12.00–13.00</span><span>Öğle arası</span><span></span></div><a class="schedule" href="#aggregates"><span class="time">13.00–13.30</span><span><strong>G05 kategori raporu</strong></span><span class="arrow">→</span></a><a class="schedule" href="#aggregates"><span class="time">13.30–13.50</span><span><strong>HAVING ve doğrulama</strong></span><span class="arrow">→</span></a><a class="schedule" href="#join"><span class="time">13.50–14.20</span><span><strong>Temel bittiyse JOIN videosu ve örnek</strong></span><span class="arrow">→</span></a><a class="schedule" href="#join"><span class="time">14.20–15.00</span><span><strong>JOIN denemesi veya eksik temel çalışma</strong></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span></span></div><a class="schedule" href="#delivery"><span class="time">15.20–15.30</span><span><strong>SQL ve Git</strong></span><span class="arrow">→</span></a><a class="schedule" href="#delivery"><span class="time">15.30–15.50</span><span><strong>Kısa sınav</strong></span><span class="arrow">→</span></a><a class="schedule" href="#delivery"><span class="time">15.50–16.00</span><span><strong>Tekrar ve devreden adım</strong></span><span class="arrow">→</span></a></div><p>Net süre 60 + 100 + 120 + 40 = <strong>320 dakika</strong>. Yazılı
+kaynaklar isteğe bağlıdır ve ayrı süre almaz. Süreler tahmindir. Erken
+biten görevden sıradaki konuya geç. JOIN başlangıcı temel çalışma
+tamamlanınca açılır.</p>
+</section><section class="screen" hidden id="select"><div class="eyebrow">09.00–09.30</div><h1>SELECT ve sorgu yapısı</h1><h3 id="video-ve-çalışma-bütçesi">Video ve çalışma bütçesi</h3>
+<p>Video 5 dk 02 sn, anlama ve örnek 10 dk, bağımsız deneme 14 dk 58 sn.
+Görev erken biterse sonraki bloğa geç.</p>
+<p><strong>Video · JaneExplainsIT — PostgreSQL Full course for
+Beginners</strong> · 20 Temmuz 2026 · EN</p>
+<p><a
+href="https://www.youtube.com/watch?v=67gWjFjzfCs&amp;t=995s">SELECT,
+ORDER BY, LIMIT ve OFFSET</a> · 16:35–21:37 · 5 dk 02 sn. Sütun seçimi
+ve sonuç sırası.</p>
+<h3 id="sorguyu-oku">Sorguyu oku</h3>
+<p><code>SELECT</code> dönecek sütunları, <code>FROM</code> verinin
+kaynağını belirtir. Raporlarda gereken sütunları açıkça seç.
+<code>AS</code> ile sonuç sütununa ad verebilirsin.</p>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code>SELECT product_id, name, price AS unit_price
+FROM products;</code></pre></div>
+<h3 id="g01-katalog-görünümü">G01 — Katalog görünümü</h3>
+<ol type="1">
+<li><code>products</code> tablosundan kimlik, ad, fiyat ve kategori
+sütunlarını getir.</li>
+<li>Yalnız ad ve fiyatı getir, fiyat başlığını <code>unit_price</code>
+olarak değiştir.</li>
+<li>Başlıkları ve kayıt sayısını karşılaştır.</li>
+</ol>
+<p><strong>İsteğe bağlı yazılı kaynak</strong> <a
+href="https://www.postgresql.org/docs/current/sql-select.html">PostgreSQL
+— SELECT</a>, SELECT listesi ve FROM bölümü.</p>
+</section><section class="screen" hidden id="filters"><div class="eyebrow">09.30–10.45</div><h1>WHERE, operatörler ve NULL</h1><h3 id="video-ve-çalışma-bütçesi">Video ve çalışma bütçesi</h3>
+<p>09.30–10.00 içinde video 7 dk 38 sn, örnek 7 dk 22 sn, deneme 15 dk.
+Mola sonrasında operatör ve NULL denemelerine 25 dk ayrılır.</p>
+<p><strong>Video · JaneExplainsIT — PostgreSQL Full course for
+Beginners</strong> · 20 Temmuz 2026 · EN</p>
+<p><a
+href="https://www.youtube.com/watch?v=67gWjFjzfCs&amp;t=1297s">WHERE</a>
+· 21:37–29:15 · 7 dk 38 sn. Koşula göre satır seçme.</p>
+<h3 id="koşulları-birleştir">Koşulları birleştir</h3>
+<p><code>WHERE</code> satırları süzer. <code>AND</code> iki koşulun da,
+<code>OR</code> en az birinin doğru olmasını ister. <code>IN</code>
+listedeki değerleri arar. <code>BETWEEN</code> iki sınırı da kapsar.
+<code>LIKE</code> harf duyarlıdır, PostgreSQL’de <code>ILIKE</code> harf
+duyarsız örüntü arar. <code>%</code> sıfır veya daha fazla,
+<code>_</code> tek karakteri karşılar.</p>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code>SELECT name, price
+FROM products
+WHERE category = &#39;Electronics&#39;
+  AND price BETWEEN 100 AND 500;</code></pre></div>
+<p><code>NULL</code> bilinmeyen değerdir. <code>= NULL</code> yerine
+<code>IS NULL</code>, dolu değerler için <code>IS NOT NULL</code>
+kullan.</p>
+<h3 id="g02-koşulları-dene">G02 — Koşulları dene</h3>
+<ul>
+<li>Electronics kategorisinde 100–500 TL arası ürünleri getir.</li>
+<li>Adında “note” geçen ürünleri önce <code>LIKE</code>, sonra
+<code>ILIKE</code> ile ara.</li>
+<li>İki ürün adını <code>IN</code> ile ara. Karmaşık <code>AND</code> ve
+<code>OR</code> koşullarını parantezle grupla.</li>
+<li>Kategori <code>NOT NULL</code> ise <code>category IS NULL</code>
+sorgusunun neden boş döndüğünü açıkla.</li>
+</ul>
+<h3 id="g03-null-ile-boş-metni-karşılaştır">G03 — NULL ile boş metni
+karşılaştır</h3>
+<p>Aşağıdaki örneği aynı DBeaver bağlantı oturumunda bir kez çalıştır.
+Geçici tablo sonraki iki sorgunun kaynağıdır.</p>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code>CREATE TEMP TABLE query_notes_demo (product_name text, note text);
+INSERT INTO query_notes_demo VALUES
+  (&#39;Mouse&#39;, NULL), (&#39;Keyboard&#39;, &#39;wireless&#39;), (&#39;Notebook&#39;, &#39;&#39;);
+
+SELECT * FROM query_notes_demo WHERE note IS NULL;
+SELECT * FROM query_notes_demo WHERE note IS NOT NULL;
+SELECT * FROM query_notes_demo WHERE note = &#39;&#39;;</code></pre></div>
+<p><strong>İsteğe bağlı yazılı kaynaklar</strong> <a
+href="https://www.postgresql.org/docs/current/functions-comparison.html">Karşılaştırmalar</a>
+ve <a
+href="https://www.postgresql.org/docs/current/functions-matching.html">Pattern
+Matching</a>.</p>
+</section><section class="screen" hidden id="catalog"><div class="eyebrow">10.45–11.30</div><h1>Sıralama, sayfalama ve DISTINCT</h1><h3 id="video-ve-çalışma-bütçesi">Video ve çalışma bütçesi</h3>
+<p>Videolar toplam 2 dk 21 sn. Örnek ve açıklama için 7 dk 39 sn,
+sorgular için 35 dk planlandı.</p>
+<p><strong>Video · NeuralNine — PostgreSQL Crash Course - Beginner
+Tutorial</strong> · 3 Haziran 2026 · EN</p>
+<p><a
+href="https://www.youtube.com/watch?v=gySEbKmkvEU&amp;t=2135s">ORDER
+BY</a> · 35:35–36:50 · 1 dk 15 sn. Artan ve azalan sıralama.</p>
+<p><a
+href="https://www.youtube.com/watch?v=gySEbKmkvEU&amp;t=2511s">LIMIT</a>
+· 41:51–42:57 · 1 dk 06 sn. Sonuç sayısını sınırlama.</p>
+<h3 id="sıralı-sayfalar">Sıralı sayfalar</h3>
+<p>Eşit fiyatlarda kimliği ikinci sıralama alanı yap.
+<code>OFFSET</code> başlangıçtan kaç satır atlanacağını,
+<code>LIMIT</code> en fazla kaç satır döneceğini belirler. Sıra açıkça
+belirtilmezse sayfalar tutarlı olmayabilir.</p>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code>SELECT product_id, name, price
+FROM products
+ORDER BY price ASC, product_id ASC
+LIMIT 2 OFFSET 0;</code></pre></div>
+<h3 id="g04-mağaza-soruları">G04 — Mağaza soruları</h3>
+<ol type="1">
+<li>En ucuz iki ürünü getir. İkinci sayfayı aynı sıralamayla getir. Üç
+ürün varsa ikinci sayfada bir ürün beklenir.</li>
+<li>Fiyata göre en pahalı ürünleri sırala. Eşit fiyatlarda kimliği
+kullan.</li>
+<li>Kategorileri <code>DISTINCT</code> ile birer kez listele.</li>
+<li>Fiyat ve kategori koşullarını sıralamayla birleştiren kendi sorgunu
+yaz.</li>
+</ol>
+<p>Her sorgunun neyi döndürmesi gerektiğini çalıştırmadan önce tahmin
+et.</p>
+<p><strong>İsteğe bağlı yazılı kaynaklar</strong> <a
+href="https://www.postgresql.org/docs/current/queries-order.html">Sorting
+Rows</a> ve <a
+href="https://www.postgresql.org/docs/current/queries-limit.html">LIMIT
+and OFFSET</a>.</p>
+</section><section class="screen" hidden id="aggregates"><div class="eyebrow">11.30–13.50</div><h1>Aggregate, GROUP BY ve HAVING</h1><h3 id="video-ve-çalışma-bütçesi">Video ve çalışma bütçesi</h3>
+<p>11.30–12.00 içinde video 10 dk 36 sn, anlama 9 dk 24 sn, ilk deneme
+10 dk. Öğle arasından sonra rapor için 30 dk, doğrulama için 20 dk
+planlandı.</p>
+<p><strong>Video · JaneExplainsIT — PostgreSQL Full course for
+Beginners</strong> · 20 Temmuz 2026 · EN</p>
+<p><a
+href="https://www.youtube.com/watch?v=67gWjFjzfCs&amp;t=3309s">Aggregates</a>
+· 55:09–58:26 · 3 dk 17 sn. Özet hesapları.</p>
+<p><a
+href="https://www.youtube.com/watch?v=67gWjFjzfCs&amp;t=3506s">GROUP
+BY</a> · 58:26–1:05:02 · 6 dk 36 sn. Gruplama.</p>
+<p><a
+href="https://www.youtube.com/watch?v=67gWjFjzfCs&amp;t=3902s">HAVING</a>
+· 1:05:02–1:05:45 · 43 sn. Grupları filtreleme.</p>
+<h3 id="özetleri-oluştur">Özetleri oluştur</h3>
+<p><code>COUNT(*)</code> tüm satırları, <code>COUNT(column)</code> null
+olmayan değerleri sayar. <code>SUM</code>, <code>AVG</code>,
+<code>MIN</code> ve <code>MAX</code> fiyatları özetler.
+<code>WHERE</code> gruplamadan önce satırları, <code>HAVING</code>
+gruplamadan sonra grupları süzer.</p>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code>SELECT category, COUNT(*) AS product_count,
+       AVG(price) AS average_price
+FROM products
+GROUP BY category
+HAVING COUNT(*) &gt;= 2;</code></pre></div>
+<h3 id="g05-kategori-raporu">G05 — Kategori raporu</h3>
+<ol type="1">
+<li>Her kategori için adet, toplam ve ortalama fiyatı hesapla.</li>
+<li>Ortalamaya göre azalan sırala, eşitlikte kategori adını kullan.</li>
+<li>En az iki ürünü olan kategorileri getir. Önce Electronics
+satırlarını <code>WHERE</code> ile seçen sorguyla sonucu
+karşılaştır.</li>
+<li><code>COUNT(*)</code> ile <code>COUNT(category)</code> hangi durumda
+farklılaşır, açıkla.</li>
+</ol>
+<p>Mouse 250 ve Keyboard 500 olarak kaldıysa yalnız bu iki Electronics
+ürünü için toplam 750, ortalama 375 olur. Mouse 300’e güncellendiyse
+toplam 800, ortalama 400 olur. Ek ürün varsa hesabı mevcut satırlara
+göre yap.</p>
+<p><strong>İsteğe bağlı yazılı kaynaklar</strong> <a
+href="https://www.postgresql.org/docs/current/functions-aggregate.html">Aggregate
+Functions</a> ve <a
+href="https://www.postgresql.org/docs/current/sql-select.html">SELECT</a>.</p>
+</section><section class="screen" hidden id="join"><div class="eyebrow">13.50–15.00</div><h1>Erken başlangıç — JOIN</h1><p>Bu bölüme temel sorgular ve kategori raporu tamamlandıysa geç. Temel
+çalışma uzarsa bu süreyi ona ayır. JOIN çalışmasına ertesi gün kısa bir
+tekrar ile devam edebilirsin.</p>
+<h3 id="video-ve-çalışma-bütçesi">Video ve çalışma bütçesi</h3>
+<p>Video 8 dk 14 sn, anlama ve örnek 11 dk 46 sn, ilk deneme 10 dk.
+Bağımsız uygulama için 40 dk planlandı.</p>
+<p><strong>Video · JaneExplainsIT — PostgreSQL Full course for
+Beginners</strong> · 20 Temmuz 2026 · EN</p>
+<p><a
+href="https://www.youtube.com/watch?v=67gWjFjzfCs&amp;t=2653s">JOIN</a>
+· 44:13–52:27 · 8 dk 14 sn. Tabloları eşleşen alanlar üzerinden
+birleştirme.</p>
+<h3 id="iki-kaynağı-birleştir">İki kaynağı birleştir</h3>
+<p><code>INNER JOIN</code> eşleşen satırları getirir.
+<code>LEFT JOIN</code> soldaki eşleşmeyen satırları da korur ve sağdaki
+alanları null döndürür.</p>
+<p>Aşağıdaki sorgu geçici tabloya bağlıdır. Aynı bağlantıda önce tabloyu
+oluştur, sonra sorguyu çalıştır.</p>
+<div class="code"><div class="codebar"><span>SQL</span><button class="copy" type="button">Kopyala</button></div><pre><code>CREATE TEMP TABLE category_demo (category text PRIMARY KEY, label text);
+INSERT INTO category_demo VALUES
+  (&#39;Electronics&#39;, &#39;Elektronik&#39;), (&#39;Office&#39;, &#39;Ofis&#39;);
+
+SELECT p.name, c.label
+FROM products AS p
+INNER JOIN category_demo AS c ON c.category = p.category;</code></pre></div>
+<h3 id="g06-join-denemesi">G06 — JOIN denemesi</h3>
+<ol type="1">
+<li>Örneği çalıştır, hangi ürünlerin eşleştiğini gözlemle.</li>
+<li><code>LEFT JOIN</code> ile eşleşmeyen ürünleri de göster. Eşleşmeyen
+etiketin neden null olduğunu açıkla.</li>
+<li>Sonuçları kategori ve ürün adına göre sırala. Eşleşmeyen kategori
+yoksa geçici kategori tablosunda bir kategoriyi dışarıda bırakarak farkı
+gözlemle.</li>
+<li>Kaldığın sorguyu ve sonraki adımı not et. Gün 13’te ilişki,
+anahtarlar ve JOIN konularına buradan devam et.</li>
+</ol>
+<p><strong>İsteğe bağlı yazılı kaynak</strong> <a
+href="https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN">PostgreSQL
+— Joined Tables</a>.</p>
+</section><section class="screen" hidden id="delivery"><div class="eyebrow">15.20–16.00</div><h1>Teslim, kısa sınav ve tekrar</h1><p>15.20–15.30 sorguları kaydet ve Git farkını incele. 15.30–15.50
+kaynak kullanmadan sınavı yanıtla. 15.50–16.00 hataları gözden geçir ve
+varsa devreden adımı kaydet.</p>
+<p><code>database/week03/day12-queries.sql</code> dosyasına en az sekiz
+sorguyu amaçlarını açıklayan yorumlarla yaz. JOIN denemesini yaptıysan
+ayrı yorum başlığı altında sakla.</p>
+<div class="code"><div class="codebar"><span>POWERSHELL</span><button class="copy" type="button">Kopyala</button></div><pre><code>New-Item -ItemType Directory -Force database/week03
+git status
+git diff -- database/week03/day12-queries.sql</code></pre></div>
+<h3 id="kaynaksız-kısa-sınav">Kaynaksız kısa sınav</h3>
+<ol type="1">
+<li>Gerekli sütunları seçmenin faydası nedir?</li>
+<li><code>BETWEEN 100 AND 500</code> sınırları kapsar mı?</li>
+<li><code>LIKE</code> ile <code>ILIKE</code> nasıl ayrılır?</li>
+<li><code>= NULL</code> yerine neden <code>IS NULL</code>
+kullanılır?</li>
+<li><code>ORDER BY</code> olmadan sayfalama neden tutarsız
+olabilir?</li>
+<li><code>COUNT(*)</code> ile <code>COUNT(column)</code> ne zaman
+farklılaşır?</li>
+<li><code>WHERE</code> ile <code>HAVING</code> hangi sırada ve neyi
+süzer?</li>
+<li>En az iki ürünü olan kategorilerin adını, adedini ve ortalama
+fiyatını getiren sorguyu yaz.</li>
+</ol>
+<h3 id="devreden-çalışma">Devreden çalışma</h3>
+<p>Temel konular yetişmediyse son çalışan sorguyu ve kalan adımı kaydet.
+Ertesi gün 5–10 dk tekrar yaparak devam et. JOIN başlangıcı
+tamamlandıysa aynı videoyu yeniden izlemek yerine sorgunu gözden
+geçir.</p>
+</section><section class="screen" hidden id="criteria"><div class="eyebrow">Başvuru</div><h1>Kabul kriterleri</h1><ul>
+<li><code>shop_sql_lab</code> veritabanındaki ürünlerden sütun seçimi ve
+filtreleme sorguları yazılmıştır.</li>
+<li><code>IN</code>, <code>BETWEEN</code>,
+<code>LIKE</code>/<code>ILIKE</code>, <code>IS NULL</code> ve
+<code>IS NOT NULL</code> doğru amaçla kullanılmıştır.</li>
+<li>Sıralama eşitliklerinde ek alanla tutarlı sonuç kurulmuş;
+<code>LIMIT/OFFSET</code> <code>ORDER BY</code> ile birlikte
+kullanılmıştır.</li>
+<li>Kategori raporunda <code>COUNT</code>, <code>SUM</code> ve
+<code>AVG</code> doğru hesaplanmış; <code>GROUP BY</code> ve
+<code>HAVING</code> ayrımı açıklanmıştır.</li>
+<li>En az sekiz sorgu açıklama yorumlarıyla
+<code>database/week03/day12-queries.sql</code> dosyasına kaydedilip
+incelenmiştir.</li>
+<li>Ana <code>products</code> tablosunda bu günlük çalışma sırasında
+veri değiştirilmemiştir.</li>
+</ul>
+</section><section class="screen" hidden id="glossary"><div class="eyebrow">Başvuru</div><h1>Kavram sözlüğü</h1><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Terim</th>
+<th>Kısa açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projection</td>
+<td><code>SELECT</code> listesinde döndürülen sütunları belirleme.</td>
+</tr>
+<tr class="even">
+<td>Predicate / koşul</td>
+<td><code>WHERE</code> içinde satır seçmek için kullanılan doğru/yanlış
+ifadesi.</td>
+</tr>
+<tr class="odd">
+<td><code>NULL</code></td>
+<td>Değerin bilinmediğini veya mevcut olmadığını belirten özel
+durum.</td>
+</tr>
+<tr class="even">
+<td><code>LIKE</code> / <code>ILIKE</code></td>
+<td>Sırasıyla harf duyarlı ve harf duyarsız örüntü karşılaştırması.</td>
+</tr>
+<tr class="odd">
+<td><code>DISTINCT</code></td>
+<td>Yinelenen satır/değerleri sonuçtan tekilleştirme.</td>
+</tr>
+<tr class="even">
+<td>Aggregate</td>
+<td>Birden fazla satırı özetleyen <code>COUNT</code>, <code>SUM</code>,
+<code>AVG</code>, <code>MIN</code>, <code>MAX</code> gibi
+fonksiyon.</td>
+</tr>
+<tr class="odd">
+<td><code>GROUP BY</code></td>
+<td>Satırları ortak sütun değerlerine göre gruplama.</td>
+</tr>
+<tr class="even">
+<td><code>HAVING</code></td>
+<td>Aggregate sonucu oluşan grupları filtreleme.</td>
+</tr>
+<tr class="odd">
+<td>Pagination</td>
+<td>Büyük sonuç kümesini <code>LIMIT</code> ve <code>OFFSET</code> ile
+parçalara ayırma.</td>
+</tr>
+</tbody>
+</table>
+</section><section class="screen" hidden id="pitfalls"><div class="eyebrow">Başvuru</div><h1>Sık yapılan hatalar</h1><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>= NULL</code> ile null aramak</td>
+<td><code>IS NULL</code> veya <code>IS NOT NULL</code> kullan.</td>
+</tr>
+<tr class="even">
+<td><code>LIKE</code> ile harf duyarsız arama beklemek</td>
+<td>PostgreSQL’de harf duyarsız arama için <code>ILIKE</code>
+kullan.</td>
+</tr>
+<tr class="odd">
+<td><code>%</code> jokerini unutmak</td>
+<td>İçerir araması için <code>ILIKE '%metin%'</code> gibi desen
+yaz.</td>
+</tr>
+<tr class="even">
+<td><code>AND</code> ve <code>OR</code>’ı parantezsiz karıştırmak</td>
+<td>İstenen koşul gruplarını parantezle belirginleştir.</td>
+</tr>
+<tr class="odd">
+<td><code>LIMIT/OFFSET</code> ile <code>ORDER BY</code> kullanmamak</td>
+<td>Önce deterministik sıralama kur; eşitlikte ikinci sıralama sütunu
+ekle.</td>
+</tr>
+<tr class="even">
+<td><code>WHERE</code> koşulunu <code>HAVING</code> ile karıştırmak</td>
+<td>Satır filtrelerini <code>WHERE</code>, grup filtrelerini
+<code>HAVING</code> ile yap.</td>
+</tr>
+<tr class="odd">
+<td><code>COUNT(column)</code> sonucunu tüm satır sayısı sanmak</td>
+<td><code>NULL</code> değerleri saymayacağını bil; gerekirse
+<code>COUNT(*)</code> seç.</td>
+</tr>
+<tr class="even">
+<td><code>GROUP BY</code>’da seçilen sütunları düşünmemek</td>
+<td>Aggregate olmayan seçili sütunları gruplama listesine ekle.</td>
+</tr>
+<tr class="odd">
+<td>Sonucun her çalıştırmada aynı sırada olacağını varsaymak</td>
+<td>Sıralama açıkça yazılmadıysa sıra garantisi olmadığını kabul
+et.</td>
+</tr>
+</tbody>
+</table>
+</section><section class="screen" hidden id="algorithm"><div class="eyebrow">Başvuru</div><h1>İsteğe bağlı SQL problemi</h1><p><strong>LeetCode 595 — Big Countries</strong> · SQL.
+<code>SELECT</code> ve <code>WHERE</code> alıştırmasıdır. Bugünkü
+zorunlu süreye dahil değildir; problem metnini incele, çözüm
+verilmemiştir.</p>
+<p><a href="https://leetcode.com/problems/big-countries/">LeetCode — Big
+Countries</a></p>
+</section><nav class="pager" aria-label="Sayfalar arasında gezin"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#select" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 12 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day12-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day12-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script><script>document.addEventListener('DOMContentLoaded',()=>{for(const t of document.querySelectorAll('main table')){if(!t.parentElement.classList.contains('tablewrap')){const w=document.createElement('div');w.className='tablewrap';t.parentNode.insertBefore(w,t);w.appendChild(t)}}for(const p of document.querySelectorAll('.screen p')){const a=p.querySelector('a[href*="youtube.com"],a[href*="postgresql.org"],a[href*="learn.microsoft.com"]');if(a){const box=document.createElement('div');box.className='resource';const label=document.createElement('div');label.className='eyebrow';label.textContent=a.href.includes('youtube.com')?'Video · EN':'Yazılı kaynak · İngilizce';p.parentNode.insertBefore(box,p);box.append(label,p)}}for(const a of document.querySelectorAll('main a[href^="http"]')){a.target='_blank';a.rel='noopener noreferrer'}});</script></body></html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Gün 11 · PostgreSQL ve tablo tasarımı</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 11 / 3. HAFTA · 1. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav aria-label="Konu menüsü" class="sidebar" id="sidebar"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program<small>14 Aralık · Pazartesi</small></span></a><a class="navitem" href="#basics"><span class="navindex">01</span><span>PostgreSQL, kurulum ve veri türleri<small>09.00–10.00 · G01</small></span></a><a class="navitem" href="#ddl"><span class="navindex">02</span><span>DDL ve veri bütünlüğü<small>10.20–12.00</small></span></a><a class="navitem" href="#dml"><span class="navindex">03</span><span>DML: ekle, güncelle, sil<small>13.00–15.00</small></span></a><a class="navitem" href="#delivery"><span class="navindex">04</span><span>Teslim ve kısa sınav<small>15.20–16.00</small></span></a><a class="navitem" href="#criteria"><span class="navindex">05</span><span>Kabul kriterleri<small>Günün çıktısı</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#makeup"><span class="navindex">06</span><span>Gün 05 ve 09 telafisi<small>Planlama</small></span></a><a class="navitem" href="#glossary"><span class="navindex">07</span><span>Kavram sözlüğü<small>Başvuru</small></span></a><a class="navitem" href="#pitfalls"><span class="navindex">08</span><span>Sık yapılan hatalar<small>Başvuru</small></span></a><a class="navitem" href="#algorithm"><span class="navindex">09</span><span>LeetCode 175 · SQL<small>İsteğe bağlı</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">11. GÜN / 3. HAFTA, 1. GÜN · 14 Aralık 2026, Pazartesi</div><h1>PostgreSQL ve tablo tasarımı</h1><p>İlişkisel veritabanında ürün verisini güvenli tasarla; tablo kısıtlarını ve temel veri değiştirme komutlarını uygula.</p><div class="metrics"><div><small>ÇALIŞMA</small><strong>09.00–16.00</strong></div><div><small>NET SÜRE</small><strong>5 sa 20 dk</strong></div><div><small>VİDEO</small><strong>28 dk 30 sn</strong></div></div></div><h2>Günlük program</h2><div class="schedulelist"><div class="schedule break"><span class="time">08.00–09.00</span><span>Kişisel hazırlık · ders yok</span><span></span></div><a class="schedule" href="#basics"><span class="time">09.00–10.00</span><span><strong>PostgreSQL, kurulum ve veri türleri</strong><small>Öğrenme ve kurulum · G01</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span></span></div><a class="schedule" href="#ddl"><span class="time">10.20–12.00</span><span><strong>DDL, tablo tasarımı ve kısıtlar</strong><small>Uygulama · G01</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">12.00–13.00</span><span>Öğle arası</span><span></span></div><a class="schedule" href="#dml"><span class="time">13.00–15.00</span><span><strong>DML: ekleme, güncelleme ve silme</strong><small>Uygulama · G02–G04</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span></span></div><a class="schedule" href="#delivery"><span class="time">15.20–15.30</span><span><strong>SQL dosyası ve Git</strong><small>Teslim</small></span><span class="arrow">→</span></a><a class="schedule" href="#delivery"><span class="time">15.30–16.00</span><span><strong>Kaynaksız kısa sınav</strong><small>Bağımsız değerlendirme</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">16.00 sonrası</span><span>Paydos</span><span></span></div></div><div class="reference-links"><a href="#makeup">Gün 05 ve 09 telafi planı →</a><a href="#glossary">Kavram sözlüğü →</a><a href="#pitfalls">Sık yapılan hatalar →</a><a href="#algorithm">İsteğe bağlı algoritma →</a></div><div class="muted"><p>Üçüncü haftanın SQL programını olduğu gibi izler. Gün 05 ve Gün 09 konularının telafisi ayrı ekranda planlanmıştır; SQL gününün konusu ve saatleri değiştirilmemiştir.</p></div></section><section class="screen" hidden id="basics"><div class="eyebrow">09.00–10.00 · Öğrenme ve kurulum · G01</div><h1>PostgreSQL, veritabanı ve veri türleri</h1><p>Kullan mevcut yerel PostgreSQL kurulumunu; yeni kurulum zorunlu değil. pgAdmin veya <code>psql</code> kullanabilirsin. Arayüz tercihi bugünkü öğrenme hedefini değiştirmez.</p>
+<p>Ayrı bir <strong><code>shop_sql_lab</code></strong> eğitim veritabanında çalış. Mevcut gerçek veya önemli veritabanında tablo silme, veriyi boşaltma ya da deneme sorgusu çalıştırma. SQL dosyanın ilk satırlarına hangi eğitim veritabanında kullanılacağını yorum olarak yaz. Bağlantı/parola bilgisini dosyaya veya Git'e ekleme.</p>
+<p>PowerShell'de çözümünün kök klasörüne geçip dosyayı oluştur:</p>
+<div class="sourceCode" id="basics-cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="basics-cb1-1"><a href="#basics-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">New-Item</span> <span class="op">-</span>ItemType Directory <span class="op">-</span>Force database<span class="op">/</span>week03</span>
+<span id="basics-cb1-2"><a href="#basics-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">New-Item</span> <span class="op">-</span>ItemType File <span class="op">-</span>Force database<span class="op">/</span>week03<span class="op">/</span>day11<span class="op">.</span><span class="fu">sql</span></span></code></pre></div>
+
+<h3 id="basics-kaynakları-sırayla-çalış">Kaynakları sırayla çalış</h3>
+<p>Video 12 dk · Okuma 12 dk · Kurulum, örnek ve uygulama 36 dk</p><aside class="note"><div class="tag"><strong>Kaynak seçimi</strong></div><p>PostgreSQL'e özgü, bu dersin kapsamına uyan kısa bir Bro Code veya Microsoft videosu bulamadım; bu nedenle konuya uygun PostgreSQL dersleri veren Caleb Curry ve Sangam Mukherjee'yi seçtim. Veri türleri ve PostgreSQL'e özgü sözdizimi için resmi PostgreSQL dokümantasyonu esas alınmalıdır. Bölüm zamanları kaynaklardaki yayımlanmış içindekilerden kontrol edildi; videoların oynatımı burada doğrulanmadı.</p></aside>
+<p><strong>Video · Caleb Curry — PostgreSQL Tutorial for Beginners - Full Course (1.5 Hours!)</strong> · 4 Aralık 2026 · EN · tam video 1 sa 22 dk 37 sn. Bu yeni başlangıç kursunun izlenecek bölümü:</p>
+<p><a href="https://www.youtube.com/watch?v=l1X9_4NsnyI&amp;t=106s">YouTube · PostgreSQL kurulumu ve psql/pgAdmin</a> — 01:46–04:57 · 3 dk 11 sn. Kurulum ve istemci seçeneklerine hızlı bakış. PostgreSQL kuruluysa kurulum kısmını atlayıp veritabanı bağlantısını doğrula.</p>
+<p><strong>Video · Sangam Mukherjee — PostgreSQL Full course 2026 | Learn PostgreSQL in One Video</strong> · 11 Mayıs 2026 · EN · tam video 4 sa 7 dk 11 sn. Veri türleri için seçili bölüm:</p>
+<p><a href="https://www.youtube.com/watch?v=oQRmL4ry5qw&amp;t=2586s">YouTube · SQL Data Types</a> — 43:06–51:55 · 8 dk 49 sn. Sayısal ve metin türlerinin seçim mantığı; bugünkü <code>numeric</code> fiyat alanı gereksinimiyle ilişkilendir.</p>
+<p>Bu rehberdeki bağlantılar ilgili bölümün başlangıcına gider. Video süreleri yayımlanmış bölüm zamanlarından, 1× hızda hesaplanmıştır; reklam ve duraklatmalar hariçtir. Video içindeki örnekleri olduğu gibi kopyalamak yerine bugünkü PostgreSQL 19 ortamındaki resmî sözdizimi ve rehber gereksinimlerini uygula.</p>
+<h3 id="basics-kavramları-ayır">Kavramları ayır</h3>
+<ul>
+<li><strong>PostgreSQL:</strong> Veriyi saklayan ve SQL sorgularını çalıştıran ilişkisel veritabanı yönetim sistemi.</li>
+<li><strong>SQL:</strong> Tablo oluşturma, veri ekleme ve sorgulama için kullanılan dil.</li>
+<li><strong>Database:</strong> Bir uygulama veya çalışma alanına ait tabloların bulunduğu veritabanı.</li>
+<li><strong>Schema:</strong> Bir veritabanı içindeki nesneleri gruplandıran ad alanı. Varsayılan şema çoğunlukla <code>public</code> olur.</li>
+<li><strong>Table / row / column:</strong> Veri tablosu, tek kayıt ve kaydın alanları.</li>
+</ul>
+<h3 id="basics-öğrenme-sırası">Öğrenme sırası</h3>
+<ol type="1">
+<li>PostgreSQL'in resmî “SQL Language” öğreticisinde tablo oluşturma, satır ekleme, sorgulama ve güncelleme bölümlerini gözden geçir. Bugün <code>SELECT</code> derinlemesine işlenmiyor; yalnızca eklediğin satırları kontrol etmek için kullan.</li>
+<li>pgAdmin ya da <code>psql</code> ile yerel sunucuya bağlan. Kurulum/bağlantı sorunu ilk blokta çözülmezse mevcut çalışan PostgreSQL örneğini kullan veya öğretici sorguları okuyup SQL dosyasını yazmaya devam et; kurulum araştırması bütün günü tüketmesin.</li>
+<li><code>integer</code>, <code>text</code>, <code>varchar</code>, <code>numeric</code>, <code>boolean</code> ve <code>timestamptz</code> türlerine bak. Fiyatın neden <code>numeric</code> olması gerektiğini not et: yaklaşık kayan nokta değerleri parasal tutar için uygun varsayılan seçim değildir.</li>
+<li><code>shop_sql_lab</code> veritabanının doğru hedef olduğunu ekranda doğrula. Yanlış veritabanında olma ihtimali varsa yazma sorgularını çalıştırma.</li>
+</ol>
+<p><strong>Yazılı kaynak · İngilizce:</strong> <a href="https://www.postgresql.org/docs/current/tutorial-sql.html">PostgreSQL — SQL Language</a> — tablolar, veri ekleme ve değiştirme. 12 dakika önerilen okuma; tüm bölümün bitirilmesi beklenmiyor.</p>
+<h3 id="basics-kısa-kontrol">Kısa kontrol</h3>
+<p>Kendi cümlelerinle açıkla: PostgreSQL ile SQL arasındaki fark nedir? Bir tabloyu oluşturmak için hangi tür komut kullanılır? <code>numeric</code> ile <code>integer</code> hangi tür verilerde kullanılır?</p>
+</section><section class="screen" hidden id="ddl"><div class="eyebrow">10.20–12.00 · Öğrenme ve uygulama · G01</div><h1>DDL ve veri bütünlüğü</h1>
+<p>Video 12 dk 22 sn · Okuma 15 dk · Tasarım, örnek ve görev 72 dk 38 sn</p>
+<p><strong>Video · Caleb Curry — PostgreSQL Tutorial for Beginners - Full Course (1.5 Hours!)</strong> · 4 Aralık 2026 · EN:</p>
+<p><a href="https://www.youtube.com/watch?v=l1X9_4NsnyI&amp;t=672s">YouTube · Data definition, CREATE TABLE ve ALTER TABLE</a> — 11:12–14:04 · 2 dk 52 sn. DDL'nin amacı, tablo oluşturma ve tablo yapısını değiştirme.</p>
+<p><strong>Video · Sangam Mukherjee — PostgreSQL Full course 2026 | Learn PostgreSQL in One Video</strong> · 11 Mayıs 2026 · EN:</p>
+<p><a href="https://www.youtube.com/watch?v=oQRmL4ry5qw&amp;t=4108s">YouTube · Constraints</a> — 1:08:28–1:17:58 · 9 dk 30 sn. Kısıtların veri bütünlüğünü nasıl koruduğu. Bölümün içeriğini <code>NOT NULL</code>, <code>CHECK</code> ve birincil anahtar gereksinimlerine bağla.</p>
+<p>Video süreleri yayımlanmış bölüm zamanlarından, 1× hızda hesaplanmıştır; reklam ve duraklatmalar hariçtir. PostgreSQL 19 sözdizimi için aşağıdaki resmî dokümantasyon esas alınmalıdır.</p><h3 id="ddl-yazılı-kaynaklar">Yazılı kaynaklar</h3>
+<p><strong>İngilizce · PostgreSQL resmî dokümantasyonu:</strong> <a href="https://www.postgresql.org/docs/current/sql-createtable.html">CREATE TABLE</a> ve <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">Constraints</a>. Kimlik sütunu, <code>NOT NULL</code>, <code>CHECK</code>, <code>PRIMARY KEY</code> ve <code>UNIQUE</code> açıklamalarını incele. 15 dk önerilen okuma.</p>
+<p><strong>DDL (Data Definition Language)</strong> veritabanı nesnelerinin yapısını tanımlar. Bugünkü ana DDL komutu <code>CREATE TABLE</code>.</p>
+<h3 id="ddl-tasarım-gereksinimleri">Tasarım gereksinimleri</h3>
+<p><code>products</code> tablosunda şu alanlar bulunmalı:</p>
+<ul>
+<li><code>product_id</code>: sunucunun ürettiği, pozitif ve benzersiz birincil anahtar.</li>
+<li><code>name</code>: zorunlu metin; boş veya yalnız boşluklardan oluşan değer kabul edilmez.</li>
+<li><code>price</code>: zorunlu, negatif olamaz; sıfır geçerlidir.</li>
+<li><code>category</code>: zorunlu metin; boş veya yalnız boşluklardan oluşan değer kabul edilmez.</li>
+<li><code>created_at</code>: oluşturulma zamanı; varsayılanı veritabanı belirler.</li>
+</ul>
+<p><strong>İş kuralı:</strong> Ürün adı benzersiz olmak zorunda değildir. Önceki Shop API sözleşmesinde böyle bir zorunluluk yoktur; <code>UNIQUE(name)</code> ekleyerek yeni kural üretme.</p>
+<h3 id="ddl-kısıtları-anlamlandır">Kısıtları anlamlandır</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Kısıt</th>
+<th>Koruduğu kural</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PRIMARY KEY</code></td>
+<td>Satırı benzersiz tanımlar; null olamaz.</td>
+</tr>
+<tr class="even">
+<td><code>NOT NULL</code></td>
+<td>Alanın boş bırakılmasını engeller.</td>
+</tr>
+<tr class="odd">
+<td><code>CHECK</code></td>
+<td>Her satır için koşul uygular; örneğin fiyat negatif olamaz.</td>
+</tr>
+<tr class="even">
+<td><code>UNIQUE</code></td>
+<td>Aynı değer veya değer bileşiminin tekrarını engeller. Bugün ürün adına uygulanmayacak.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ddl-öğretici-örnek">Öğretici örnek</h3>
+<p>Aşağıdaki SQL bir başlangıç örneğidir. Kodu aynen kopyalamak yerine her satırdaki tür ve kısıtın hangi gereksinimi karşıladığını söyleyebil.</p>
+<div class="sourceCode" id="ddl-cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="ddl-cb1-1"><a href="#ddl-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> products (</span>
+<span id="ddl-cb1-2"><a href="#ddl-cb1-2" aria-hidden="true" tabindex="-1"></a>    product_id <span class="dt">integer</span> <span class="kw">GENERATED</span> ALWAYS <span class="kw">AS</span> IDENTITY <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="ddl-cb1-3"><a href="#ddl-cb1-3" aria-hidden="true" tabindex="-1"></a>    name text <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (btrim(name) <span class="op">&lt;&gt;</span> <span class="st">&#39;&#39;</span>),</span>
+<span id="ddl-cb1-4"><a href="#ddl-cb1-4" aria-hidden="true" tabindex="-1"></a>    price <span class="dt">numeric</span>(<span class="dv">10</span>, <span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (price <span class="op">&gt;=</span> <span class="dv">0</span>),</span>
+<span id="ddl-cb1-5"><a href="#ddl-cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">category</span> text <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (btrim(<span class="kw">category</span>) <span class="op">&lt;&gt;</span> <span class="st">&#39;&#39;</span>),</span>
+<span id="ddl-cb1-6"><a href="#ddl-cb1-6" aria-hidden="true" tabindex="-1"></a>    created_at timestamptz <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> now()</span>
+<span id="ddl-cb1-7"><a href="#ddl-cb1-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p><code>GENERATED ALWAYS AS IDENTITY</code>, kimliği PostgreSQL'in üretmesini sağlar. <code>numeric(10, 2)</code> toplam basamak ve ondalık basamak sınırı tanımlar. <code>btrim</code> baştaki ve sondaki boşlukları temizlediği için yalnız boşluk içeren ad/kategori de reddedilir. <code>DEFAULT now()</code> zamanı veritabanında üretir.</p>
+<h3 id="ddl-g01--tabloyu-kur-ve-kısıtları-dene">G01 — Tabloyu kur ve kısıtları dene</h3>
+<ol type="1">
+<li><code>products</code> tablosunu yalnızca <code>shop_sql_lab</code> içinde oluştur.</li>
+<li>Tablonun sütun ve kısıt tanımlarını istemci arayüzünden veya <code>\d products</code> komutuyla kontrol et (<code>\d</code> yalnızca <code>psql</code> içindir).</li>
+<li>Bir geçerli kayıt ekle; ardından aşağıdaki hatalı değerleri <strong>tek tek</strong> dene:
+<ul>
+<li>negatif fiyat,</li>
+<li>null ad,</li>
+<li>yalnız boşluklardan oluşan ad,</li>
+<li>null kategori,</li>
+<li>birincil anahtarın veritabanınca üretilmesi gereken alana elle değer verme.</li>
+</ul></li>
+<li>Her başarısız denemeden sonra tabloyu yeniden listele. Başarısız eklemenin geçerli kayıtları bozmadığını doğrula.</li>
+<li>Ürün adının tekrarına izin verildiğini gözlemle; bu, tasarım gereğidir.</li>
+</ol>
+<p><code>IDENTITY</code> için elle kimlik vermeyi denediğinde PostgreSQL'in <code>GENERATED ALWAYS</code> davranışını not et. Normal ürün eklemede bu sütunu <code>INSERT</code> listesine dahil etme.</p>
+<h3 id="ddl-kontrol-soruları">Kontrol soruları</h3>
+<ul>
+<li><code>NOT NULL</code> ile <code>CHECK (price &gt;= 0)</code> aynı sorunu mu çözer?</li>
+<li>Birincil anahtarı ürün adına bağlamak neden uygun değildir?</li>
+<li>Ürün adının tekrarlanmasına izin verme kararını hangi önceki iş kuralı belirliyor?</li>
+</ul>
+</section><section class="screen" hidden id="dml"><div class="eyebrow">13.00–15.00 · Uygulama · G02–G04</div><h1>DML: veri ekleme, değiştirme ve silme</h1><h3 id="dml-kaynakları-sırayla-çalış">Kaynakları sırayla çalış</h3>
+<p>Video 4 dk 08 sn · Okuma 15 dk · Örnek ve görev 100 dk 52 sn</p>
+<p><strong>Video · Caleb Curry — PostgreSQL Tutorial for Beginners - Full Course (1.5 Hours!)</strong> · 4 Aralık 2026 · EN:</p>
+<p><a href="https://www.youtube.com/watch?v=l1X9_4NsnyI&amp;t=844s">YouTube · INSERT</a> — 14:04–16:01 · 1 dk 57 sn. Satır ekleme.</p>
+<p><a href="https://www.youtube.com/watch?v=l1X9_4NsnyI&amp;t=987s">YouTube · UPDATE</a> — 16:27–18:07 · 1 dk 40 sn. Satır güncelleme ve hedef satır seçimi.</p>
+<p><a href="https://www.youtube.com/watch?v=l1X9_4NsnyI&amp;t=1087s">YouTube · DELETE</a> — 18:07–18:38 · 31 sn. Satır silme ve <code>WHERE</code> koşulunun rolü.</p>
+<p>Bu rehberdeki bağlantılar ilgili bölümün başlangıcına gider. Video süreleri yayımlanmış bölüm zamanlarından, 1× hızda hesaplanmıştır; reklam ve duraklatmalar hariçtir. DML videolarındaki kısa gösterimleri hemen ardından kendi eğitim tablon üzerinde tekrar et.</p>
+<h3 id="dml-yazılı-kaynaklar">Yazılı kaynaklar</h3>
+<p><strong>İngilizce · PostgreSQL resmî dokümantasyonu:</strong> <a href="https://www.postgresql.org/docs/current/sql-insert.html">INSERT</a>, <a href="https://www.postgresql.org/docs/current/sql-update.html">UPDATE</a> ve <a href="https://www.postgresql.org/docs/current/sql-delete.html">DELETE</a>. İlgili sözdizimi ile <code>RETURNING</code> örneklerini incele. 15 dk önerilen okuma.</p>
+<p><strong>DML (Data Manipulation Language)</strong> tablodaki satırları değiştirir. Bugün <code>INSERT</code>, <code>UPDATE</code> ve <code>DELETE</code> kullanacaksın. Bu komutları yalnızca eğitim veritabanında çalıştır.</p>
+<h3 id="dml-g02--katalog-verilerini-ekle">G02 — Katalog verilerini ekle</h3>
+<p>Şu üç ürünü ekle:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ürün</th>
+<th style="text-align: right;">Fiyat</th>
+<th>Kategori</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mouse</td>
+<td style="text-align: right;">250 TL</td>
+<td>Electronics</td>
+</tr>
+<tr class="even">
+<td>Keyboard</td>
+<td style="text-align: right;">500 TL</td>
+<td>Electronics</td>
+</tr>
+<tr class="odd">
+<td>Notebook</td>
+<td style="text-align: right;">80 TL</td>
+<td>Office</td>
+</tr>
+</tbody>
+</table>
+<p>Sütun adlarını açıkça belirt. Kimlik ve oluşturulma zamanı varsayılanla üretilsin. <code>RETURNING</code> ile veritabanının oluşturduğu kimlikleri ve eklenen değerleri göster. Her üç ürünün bir kere eklendiğini doğrula.</p>
+<div class="sourceCode" id="dml-cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="dml-cb1-1"><a href="#dml-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> products (name, price, <span class="kw">category</span>)</span>
+<span id="dml-cb1-2"><a href="#dml-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (<span class="st">&#39;Mouse&#39;</span>, <span class="fl">250.00</span>, <span class="st">&#39;Electronics&#39;</span>)</span>
+<span id="dml-cb1-3"><a href="#dml-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">RETURNING</span> product_id, name, price, <span class="kw">category</span>, created_at;</span></code></pre></div>
+<p>Diğer iki ürün için aynı biçimi uygula. Öğretici örnek yalnızca bir satırı gösterir.</p>
+<h3 id="dml-g03--tek-hedefi-güncelle-ve-geçici-satırı-sil">G03 — Tek hedefi güncelle ve geçici satırı sil</h3>
+<ul>
+<li>Mouse fiyatını 300 TL yap. <code>UPDATE</code> içinde <code>WHERE product_id = ...</code> kullan; ID'yi ekleme sonucundaki <code>RETURNING</code> çıktısından al.</li>
+<li><code>RETURNING</code> ile değişen satırı göster. Etkilenen kayıt sayısının bir olduğunu doğrula.</li>
+<li>Geçici bir ürün ekle, üretilen ID'yi not et, yalnız o ID'yi hedefleyen <code>DELETE</code> çalıştır ve <code>RETURNING</code> ile silinen kaydı gör.</li>
+<li>Son durumda üç asıl ürünün (Mouse, Keyboard, Notebook) kaldığını ve yalnız Mouse fiyatının değiştiğini kontrol et.</li>
+</ul>
+<div class="sourceCode" id="dml-cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="dml-cb2-1"><a href="#dml-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> products</span>
+<span id="dml-cb2-2"><a href="#dml-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> price <span class="op">=</span> <span class="fl">300.00</span></span>
+<span id="dml-cb2-3"><a href="#dml-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> product_id <span class="op">=</span> <span class="dv">1</span>  <span class="co">-- kendi laboratuvarındaki gerçek Mouse ID&#39;siyle değiştir</span></span>
+<span id="dml-cb2-4"><a href="#dml-cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">RETURNING</span> product_id, name, price;</span></code></pre></div>
+<p><code>1</code> yalnız örnek değerdir; gerçek ID olduğunu varsayma. Gerçek ID'yi kullan. <code>WHERE</code> olmadan <code>UPDATE</code> veya <code>DELETE</code> bütün satırları etkileyebilir.</p>
+<h3 id="dml-g04--güvenli-ve-güvensiz-komut-davranışı">G04 — Güvenli ve güvensiz komut davranışı</h3>
+<p><code>UPDATE</code>/<code>DELETE</code> için eksik <code>WHERE</code> koşulunun etkisini asıl <code>products</code> tablosunda deneme. Ayrı ve geçici bir <code>where_demo</code> tablosu kur, içine iki satır ekle, önce <code>UPDATE ...</code> komutunu <code>WHERE</code> olmadan çalıştır ve iki satırın da değiştiğini gözlemle. Sonra bu geçici tablodaki <code>DELETE</code> davranışını incele. Deneme bitince yalnız laboratuvar nesnesi olduğunu doğrula.</p>
+<h3 id="dml-hatalı-veri-denemeleri">Hatalı veri denemeleri</h3>
+<p>Aşağıdaki durumları ayrı ayrı çalıştır. Her denemeden sonra ürün sayısını ve değerleri kontrol et:</p>
+<ul>
+<li>negatif <code>price</code>,</li>
+<li>null <code>name</code>,</li>
+<li>yalnız boşluk içeren <code>name</code>,</li>
+<li>null <code>category</code>.</li>
+</ul>
+<p>Kısıt ihlali hatası beklenen sonuçtur. Hatanın mesajını kısaca not et; parola, bağlantı dizesi veya gizli bilgi kaydetme.</p>
+<h3 id="dml-çalışma-adımları-ve-süre-bütçesi">Çalışma adımları ve süre bütçesi</h3>
+<ul>
+<li>13.00–13.25: üç geçerli ürünü ekle ve <code>RETURNING</code> çıktısını kontrol et.</li>
+<li>13.25–13.55: fiyatı güncelle; tek satırın değiştiğini kanıtla.</li>
+<li>13.55–14.20: geçici ürünü ekle/sil; <code>RETURNING</code> ile doğrula.</li>
+<li>14.20–14.45: kısıt ihlallerini tek tek dene ve tabloyu kontrol et.</li>
+<li>14.45–15.00: güvenli <code>where_demo</code> deneyi ve notlar.</li>
+</ul>
+<p>Kurulum veya sorgu hatası nedeniyle süre daralırsa önce geçerli akış ile negatif fiyat/boş ad kontrollerini tamamla. Güvenli deney için gerçek veriyi tehlikeye atma.</p>
+</section><section class="screen" hidden id="delivery"><div class="eyebrow">15.20–16.00 · Teslim ve bağımsız değerlendirme</div><h1>Teslim ve kısa sınav</h1><h3 id="delivery-15201530--sql-dosyası-ve-git">15.20–15.30 — SQL dosyası ve Git</h3>
+<p><code>database/week03/day11.sql</code> dosyasında şu sırayı koru: eğitim veritabanı notu, <code>CREATE TABLE</code>, üç ana ürünün <code>INSERT</code> işlemleri, hedef ID'yi elle yazmanı gerektirmeyen açıklama/örnek güncelleme notu ve geçici ürün işlemleri. ID'ler her veritabanında değişebilir; gerçek ID'leri kaynak dosyaya sabit kabul kriteri gibi yazma.</p>
+<div class="sourceCode" id="delivery-cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="delivery-cb1-1"><a href="#delivery-cb1-1" aria-hidden="true" tabindex="-1"></a>git status</span>
+<span id="delivery-cb1-2"><a href="#delivery-cb1-2" aria-hidden="true" tabindex="-1"></a>git <span class="fu">diff</span> <span class="op">--</span> database<span class="op">/</span>week03<span class="op">/</span>day11<span class="op">.</span><span class="fu">sql</span></span></code></pre></div>
+<p>Sadece bugünkü SQL dosyasını kaydet. Silme denemesi veya başka bir günün dosyası değiştiyse önce <code>git diff</code> ile incele. SQL dosyasında parola/secret olmadığını kontrol et.</p>
+<h3 id="delivery-15301600--kaynaksız-kısa-sınav">15.30–16.00 — Kaynaksız kısa sınav</h3>
+<p>Cevap anahtarı yok. Notları kapat ve kendi açıklamanı yaz.</p>
+<ol type="1">
+<li>PostgreSQL ve SQL arasındaki farkı anlat. (10 puan)</li>
+<li>Primary key ile unique constraint arasındaki farkı örnekle açıkla. (15 puan)</li>
+<li>Ürün adı neden bu tasarımda unique değil? (10 puan)</li>
+<li>Fiyat için neden <code>numeric</code> seçildi? Sıfır ve negatif fiyat kuralları ne? (15 puan)</li>
+<li><code>INSERT</code>, <code>UPDATE</code> ve <code>DELETE</code> komutlarında <code>RETURNING</code> neyi görmene yarar? (15 puan)</li>
+<li><code>WHERE</code> unutulan <code>UPDATE</code> hangi riskleri taşır? Bunu güvenle nasıl denersin? (15 puan)</li>
+<li>Yeni bir <code>employees</code> tablosu için zorunlu alan, pozitif maaş ve otomatik kimlik kurallarını yazıyla tasarla. En az iki geçersiz değer belirt. (20 puan)</li>
+</ol>
+</section><section class="screen" hidden id="criteria"><div class="eyebrow">Günün çıktısı</div><h1>Kabul kriterleri</h1><ul>
+<li><code>shop_sql_lab</code> içinde <code>products</code> tablosu ve üç geçerli katalog ürünü vardır.</li>
+<li>Kimlik PostgreSQL tarafından üretilir; ad, fiyat ve kategori gereksinimleri kısıtlarla korunur.</li>
+<li>Negatif fiyat, null zorunlu alan ve boş ad reddedilir; ürün adı tekrarına izin verilir.</li>
+<li>Fiyat güncellemesi yalnız hedef Mouse kaydını değiştirir. Geçici ürün silinir; diğer ürünler kalır.</li>
+<li><code>RETURNING</code> çıktıları ve hatalı denemeler gözlemlenmiştir.</li>
+<li>SQL dosyası baştan sona güvenli sırayla uygulanabilir ve <code>git diff</code> ile gözden geçirilmiştir.</li>
+</ul>
+</section><section class="screen" hidden id="makeup"><div class="eyebrow">Program telafisi</div><h1>Eksik Gün 05 ve Gün 09 için telafi önerisi</h1><p>Bu iki konunun telafisi <strong>önemli</strong>. Gün 05'teki <code>async</code>/<code>await</code>, gerçek asenkron I/O, <code>Task.WhenAll</code>, istisna ve <code>CancellationToken</code>; 4. haftadaki EF Core asenkron CRUD ve veritabanı çağrıları için gereklidir. Gün 09'daki middleware sırası, yapılandırılmış loglama, güvenli merkezi hata yönetimi ve <code>ProblemDetails</code>; sonraki ASP.NET Core API çalışmalarında gereklidir. Bunlar 11. günün SQL konusunun ön koşulu değildir; SQL gününü bölmeden devam edebilirsin. Ancak 4. hafta async veri erişimi başlamadan önce telafi edilmelidir.</p>
+<p>İki tam günlük rehberi tek güne aynen sıkıştırmak yerine temel kazanımları tek bir <strong>5 saat 20 dakikalık telafi oturumunda</strong> birleştirmek mümkündür:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Saat</th>
+<th>Telafi odağı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>09.00–10.00</td>
+<td><code>Task</code>, <code>async</code>/<code>await</code>; <code>.Result</code>/<code>.Wait()</code> yerine <code>await</code>; I/O beklemesi ve thread farkı</td>
+</tr>
+<tr class="even">
+<td>10.20–11.20</td>
+<td>Asenkron dosya okuma/yazma, bağımsız görevler ve <code>Task.WhenAll</code>; kısa ölçüm</td>
+</tr>
+<tr class="odd">
+<td>11.20–12.00</td>
+<td><code>CancellationToken</code>, <code>OperationCanceledException</code>; iptal ile rollback farkı</td>
+</tr>
+<tr class="even">
+<td>13.00–14.00</td>
+<td>Middleware pipeline, <code>next</code>, sıralama ve bilinçli short-circuit</td>
+</tr>
+<tr class="odd">
+<td>14.00–15.00</td>
+<td>Request timing, yapılandırılmış log; hangi bilgilerin loglanmaması gerektiği</td>
+</tr>
+<tr class="even">
+<td>15.20–16.00</td>
+<td>400/404/409/500 ayrımı, <code>ProblemDetails</code>; <code>RequestAborted</code> token'ını gerçek async I/O'ya aktaran mini akış</td>
+</tr>
+</tbody>
+</table>
+<p>Bu telafi oturumu <strong>11. günün SQL çalışmalarının yerine geçmemeli</strong>. Onaylı 3. hafta programında beş çalışma günü, 4.20 saatlik cuma proje günü ve hafta sonu zorunlu çalışma olmaması nedeniyle telafi için boş bir tam gün bulunmuyor. Bu yüzden iki uygulanabilir yol var: (1) bu haftaya ek, gönüllü bir çalışma günü eklemek; veya (2) telafi oturumunu bir mevcut güne koyup o günün SQL kapsamını ve sonraki tarihleri bir iş günü kaydırmak. İkinci yol cuma projesinin tarihini de etkileyebilir. Rehber bu nedenle 11. günün SQL kapsamını değiştirmiyor; takvim değişikliği kullanıcı kararı gerektiriyor.</p>
+</section><section class="screen" hidden id="glossary"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Kavram sözlüğü</h1><table>
+<thead>
+<tr class="header">
+<th>Terim</th>
+<th>Kısa açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PostgreSQL</td>
+<td>SQL sorgularını çalıştıran ilişkisel veritabanı sistemi.</td>
+</tr>
+<tr class="even">
+<td>SQL</td>
+<td>İlişkisel veride şema ve veri işlemlerini ifade eden dil.</td>
+</tr>
+<tr class="odd">
+<td>Database</td>
+<td>Tabloları ve diğer veritabanı nesnelerini barındıran alan.</td>
+</tr>
+<tr class="even">
+<td>Schema</td>
+<td>Veritabanı nesnelerini isim alanında gruplandırır.</td>
+</tr>
+<tr class="odd">
+<td>DDL</td>
+<td>Tablo gibi nesnelerin yapısını tanımlama/değiştirme dili.</td>
+</tr>
+<tr class="even">
+<td>DML</td>
+<td>Tablolardaki satırları ekleme, değiştirme veya silme işlemleri.</td>
+</tr>
+<tr class="odd">
+<td>Constraint</td>
+<td>Verinin uyması gereken veritabanı kuralı.</td>
+</tr>
+<tr class="even">
+<td>Primary key</td>
+<td>Satırı benzersiz belirleyen anahtar.</td>
+</tr>
+<tr class="odd">
+<td>Identity</td>
+<td>Kimlik değerinin veritabanınca üretilmesini sağlayan sütun özelliği.</td>
+</tr>
+<tr class="even">
+<td><code>numeric(p, s)</code></td>
+<td>Belirli toplam basamak (<code>p</code>) ve ölçek (<code>s</code>) kullanan ondalıklı sayı türü.</td>
+</tr>
+<tr class="odd">
+<td><code>RETURNING</code></td>
+<td>Değişen/eklenen/silinen satır değerlerini sorgu sonucunda verir.</td>
+</tr>
+</tbody>
+</table>
+</section><section class="screen" hidden id="pitfalls"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Sık yapılan hatalar</h1><table>
+<thead>
+<tr class="header">
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PostgreSQL'i SQL sanmak</td>
+<td>Biri veritabanı sistemi, diğeri sorgu dilidir.</td>
+</tr>
+<tr class="even">
+<td>Parasal değeri yaklaşık kayan nokta türünde saklamak</td>
+<td>Uygun <code>numeric</code> hassasiyetini belirle.</td>
+</tr>
+<tr class="odd">
+<td>Her alana <code>UNIQUE</code> eklemek</td>
+<td>Yalnız onaylı iş kuralı varsa benzersizlik kısıtı koy.</td>
+</tr>
+<tr class="even">
+<td>Boş metni <code>NOT NULL</code> ile engelleyebileceğini sanmak</td>
+<td>Boş/boşluk değerini ayrıca <code>CHECK</code> ile değerlendir.</td>
+</tr>
+<tr class="odd">
+<td>Fiyatın yalnız API'de doğrulanması</td>
+<td>Kalıcı bütünlük için veritabanı kısıtlarını da kullan.</td>
+</tr>
+<tr class="even">
+<td>Gerçek tabloya <code>WHERE</code> olmadan yazmak</td>
+<td>Hedefi önce belirle; kapsamı ayrı geçici tabloda dene.</td>
+</tr>
+<tr class="odd">
+<td><code>UPDATE</code>/<code>DELETE</code> sonucunu kontrol etmemek</td>
+<td><code>RETURNING</code> veya etkilenen satır sayısını doğrula.</td>
+</tr>
+<tr class="even">
+<td>Kendi bilgisayarındaki identity değerini sabit kabul etmek</td>
+<td>Her ortamda üretilen gerçek ID'yi kullan.</td>
+</tr>
+<tr class="odd">
+<td>Test sorgularını ana veritabanında çalıştırmak</td>
+<td>Ayrı eğitim veritabanı ve geçici tablo kullan.</td>
+</tr>
+</tbody>
+</table>
+</section><section class="screen" hidden id="algorithm"><div class="eyebrow">İsteğe bağlı · LeetCode 175</div><h1>İsteğe bağlı algoritma problemi</h1><p><strong>LeetCode 175 — Combine Two Tables · SQL</strong><br />
+İki ilişkili tabloyu birleştiren sorgu alıştırmasıdır. JOIN henüz öğretilmediği için bugünün zorunlu kapsamı değildir; ileriye bakmak istersen yalnızca problem metnini incele. Günlük saate dahil değildir ve çözüm verilmemiştir.</p>
+<p><a href="https://leetcode.com/problems/combine-two-tables/">LeetCode — Combine Two Tables</a></p>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#basics" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 11 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day11-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day11-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script><script>document.addEventListener('DOMContentLoaded',()=>{for(const t of document.querySelectorAll('main table')){if(!t.parentElement.classList.contains('tablewrap')){const w=document.createElement('div');w.className='tablewrap';t.parentNode.insertBefore(w,t);w.appendChild(t)}}for(const p of document.querySelectorAll('.screen p')){const a=p.querySelector('a[href*="youtube.com"],a[href*="postgresql.org"],a[href*="learn.microsoft.com"]');if(a){const box=document.createElement('div');box.className='resource';const label=document.createElement('div');label.className='eyebrow';label.textContent=a.href.includes('youtube.com')?'Video · EN':'Yazılı kaynak · İngilizce';p.parentNode.insertBefore(box,p);box.append(label,p)}}for(const a of document.querySelectorAll('main a[href^="http"]')){a.target='_blank';a.rel='noopener noreferrer'}});</script></body></html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>20. Gün (4. Hafta, 5. Gün) — Haftalık proje: Order Management REST API</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 20 / 4. HAFTA · 5. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav aria-label="Konu menüsü" class="sidebar" id="sidebar"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program</span></a><a class="navitem" href="#design"><span class="navindex">01</span><span>Bölüm A — API sözleşmesi ve tasarım<small>09.00–10.00</small></span></a><a class="navitem" href="#orders"><span class="navindex">02</span><span>Bölüm B — Sipariş ve veri bütünlüğü<small>10.20–12.00</small></span></a><a class="navitem" href="#tests"><span class="navindex">03</span><span>Bölüm C — Kabul testleri ve hata akışı<small>14.00–15.00</small></span></a><a class="navitem" href="#delivery"><span class="navindex">04</span><span>Bölüm D — Teslim ve yeniden başlatma testi<small>15.20–16.00</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#glossary"><span class="navindex">05</span><span>Kavram sözlüğü<small>Başvuru</small></span></a><a class="navitem" href="#pitfalls"><span class="navindex">06</span><span>Sık yapılan hatalar<small>Başvuru</small></span></a><a class="navitem" href="#algorithm"><span class="navindex">07</span><span>LeetCode 387 — First Unique Character in a String<small>İsteğe bağlı</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">20. GÜN / 4. HAFTA, 5. GÜN · 25 Aralık 2026, Cuma</div><h1>Haftalık proje: Order Management REST API</h1><p>Mevcut Shop API&#x27;ye sipariş oluşturma ve görüntüleme yeteneği ekle. İlişkiler, asenkron CRUD, LINQ, transaction ve concurrency tekniklerini gerçek PostgreSQL üzerinde birleştir.</p><div class="metrics"><div><small>ÇALIŞMA</small><strong>09.00–16.00</strong></div><div><small>NET SÜRE</small><strong>4 sa 20 dk</strong></div><div><small>VİDEO</small><strong>Video yok</strong></div></div></div><h2>Günlük program</h2><div class="schedulelist"><div class="schedule break"><span class="time">08.00–09.00</span><span>Uyanış, kahvaltı ve hazırlık</span><span></span></div><a class="schedule" href="#design"><span class="time">09.00–10.00</span><span><strong>Bölüm A — API sözleşmesi ve tasarım</strong><small>Proje geliştirme · G01</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span></span></div><a class="schedule" href="#orders"><span class="time">10.20–12.00</span><span><strong>Bölüm B — Sipariş ve veri bütünlüğü</strong><small>Proje geliştirme · G02</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">12.00–14.00</span><span>Cuma arası</span><span></span></div><a class="schedule" href="#tests"><span class="time">14.00–15.00</span><span><strong>Bölüm C — Kabul testleri ve hata akışı</strong><small>Proje geliştirme ve test · G03</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span></span></div><a class="schedule" href="#delivery"><span class="time">15.20–16.00</span><span><strong>Bölüm D — Teslim ve yeniden başlatma testi</strong><small>Proje değerlendirme ve teslim · G04</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">16.00 sonrası</span><span>Paydos</span><span></span></div></div><div class="reference-links"><a href="#glossary">Kavram sözlüğü →</a><a href="#pitfalls">Sık yapılan hatalar →</a><a href="#algorithm">İsteğe bağlı algoritma →</a></div><div class="muted"><p>Cuma günü yeni konu anlatımı, öğretici video ve ayrı günlük sınav
+yoktur. Proje, haftanın mevcut çalışmalarını birleştirir. 260 dakika net
+çalışmanın dışında zorunlu görev bulunmaz.</p>
+</div></section><section class="screen" hidden="" id="design"><div class="eyebrow">09.00–10.00 · Proje geliştirme · G01</div><h1>Bölüm A — API sözleşmesi ve tasarım</h1><aside class="note danger">
+<div class="tag"><strong>Kritik — Önceki çalışmalar gerekli</strong></div>
+<p>16–19. günlerin Shop solution'ı, EF migration'ları, ShopDbContext,
+ProductService, scoped DI, Category/Customer/Order/OrderItem ilişkileri,
+Product.Stock ve Guid concurrency token ile devam et. 6. günün sipariş
+sözleşmesi, 7–9. günlerin DTO, Validation, Logging ve ProblemDetails
+davranışları korunmalıdır. Yeni bir Shop API oluşturma. 15. günün SQL
+projesindeki sipariş tablosunu doğrudan kullanma; ayrı shop_ef_lab ve
+shop_ef_test DB'leri kullan.</p>
+</aside>
+<h3>Başlangıç durumu</h3>
+<p>Aşağıdaki seed verileri kabul testleri öncesinde development/test
+DB'sinde kontrollü olarak hazır olsun. ID'ler örnektir; gerçek ID'leri
+seed sonuçlarından ve HTTP response'lardan al.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Ürün</th>
+<th style="text-align: right;">Örnek ID</th>
+<th style="text-align: right;">Fiyat (TL)</th>
+<th>Kategori</th>
+<th style="text-align: right;">Stok</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mouse</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">250</td>
+<td>Electronics</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>Keyboard</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">500</td>
+<td>Electronics</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td>Notebook</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">80</td>
+<td>Office</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+</div><p>Müşteri: Ayşe, örnek ID 1. Ayrıca önceki gün oluşturulan Deniz
+kaydını koruyabilirsin. Test başlangıcında sipariş sayısını kaydet; her
+test bağımsız başlangıç durumunda çalışmalı. 16. günün kalıcılık
+deneyinde eklenen geçici kayıtları fixture'dan ayır.</p>
+<h3>İş ihtiyacı</h3>
+<p>Bir mağaza, müşterinin istediği ürünlerle sipariş oluşturabilmesini
+ve oluşan siparişin detayını okuyabilmesini istiyor. Stok yetersizse
+veya eşzamanlı güncelleme çatışırsa siparişin hiçbir parçası kalıcı
+olmamalı. Satış anında hesaplanan tutar, katalog fiyatı daha sonra
+değişse de korunmalı.</p>
+<h3>Zorunlu gereksinimler</h3>
+<ul>
+<li>POST /api/orders: customerId ve items (productId, quantity) alır.
+İstemci sipariş ID, fiyat veya toplam belirlemez.</li>
+<li>GET /api/orders/{id}: müşteri, satırlar, satış anındaki unitPrice,
+toplam, oluşturulma tarihi ve sipariş ID'sini döndürür.</li>
+<li>OrderService ve controller sorumlulukları ayrı olmalı; scoped
+DbContext kullan. Entity grafiğini doğrudan serialize etme,
+request/response DTO'ları kullan.</li>
+<li>Boş satır listesi, eksik/mantıksız customerId, productId, quantity
+ve aynı siparişte yinelenen productId için 400 dön. Pozitif quantity
+zorunlu; bilinmeyen müşteri veya ürün de 400 üretir.</li>
+<li>Her satırın fiyatı DB'deki Product.Price'dan belirlenmeli.
+Fiyat/Tutar için decimal kullan. Satış zamanı UTC saklanıp JSON'da tarih
+sözleşmesi korunmalı.</li>
+</ul>
+<h3>Örnek istek</h3>
+<div class="code"><div class="codebar"><span>HTTP</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-http">POST http://localhost:5077/api/orders
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "items": [
+    { "productId": 101, "quantity": 2 },
+    { "productId": 102, "quantity": 1 }
+  ]
+}</code></pre>
+</div><p>Beklenen başarılı cevap: 201 Created; Location
+/api/orders/{üretilenId}. Örnek yanıt biçimi (ID ve tarih örnektir;
+kendi sözleşmendeki adları koru):</p>
+<div class="code"><div class="codebar"><span>JSON</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-json">{
+  "id": 501,
+  "customerId": 1,
+  "customerName": "Ayşe",
+  "createdAt": "2026-12-25T07:15:00Z",
+  "items": [
+    {"productId": 101, "quantity": 2, "unitPrice": 250},
+    {"productId": 102, "quantity": 1, "unitPrice": 500}
+  ],
+  "total": 1000
+}</code></pre>
+</div><h3>Çalışma sırası</h3>
+<ul>
+<li>09.00–09.15: Mevcut model ve seed'i kontrol et, DB ayrımını
+doğrula.</li>
+<li>09.15–09.35: İstek/yanıt sözleşmesini ve tüm status code
+senaryolarını yaz.</li>
+<li>09.35–10.00: OrderService, controller, DTO ve DI iskeletini oluştur.
+Kodun mimari kararlarını kısa not et.</li>
+</ul>
+<h3>Kabul kriterleri</h3>
+<p>G01 sonunda endpoint sözleşmesi, gereksinim listesi, DTO ve
+service/controller iskeleti mevcut olmalı. Henüz hazır sipariş çözümü
+beklenmez.</p>
+</section><section class="screen" hidden="" id="orders"><div class="eyebrow">10.20–12.00 · Proje geliştirme · G02</div><h1>Bölüm B — Sipariş ve veri bütünlüğü</h1><h3>Görev tanımı</h3>
+<p>G01'in sözleşmesini gerçek PostgreSQL verisiyle çalışan uçtan uca bir
+özelliğe dönüştür. Başlangıç verileri ve iş kuralları değişmeden
+korunmalıdır.</p>
+<h3>Fonksiyonel gereksinimler</h3>
+<ul>
+<li>POST isteğindeki müşteri ve ürünleri DB'den async sorgula; her
+miktarın doğruluğunu ve stok yeterliliğini denetle.</li>
+<li>Başlık, satırlar ve stok azaltımlarını aynı çalışma biriminde işle.
+Sipariş toplamını satış anında saklanan UnitPrice × Quantity
+değerlerinin toplamından hesapla.</li>
+<li>Tek SaveChangesAsync ile tüm değişiklikler atomik kaydediliyorsa
+gerekçeni belirt; birden fazla yazma adımı varsa aynı explicit
+transaction içine al. Başarısız işlemde başlık, satır, stok değişikliği
+veya yeni token kalmamalı.</li>
+<li>Her değişen Product için uygulama tarafından yönetilen token
+yenilensin. İki context'in eski token ile yazma girişiminde çakışma DB
+tarafından algılanmalı.</li>
+<li>Yetersiz stok veya concurrency çatışması → 409 ProblemDetails.
+Geçersiz müşteri/ürün/satır/adet → 400; bulunamayan sipariş → 404.
+Bilinmeyen DB hatalarını mevcut merkezi hata yönetimiyle güvenli 500
+olarak ele al.</li>
+<li>Başarıda 201, oluşturulan ID ve GET endpoint'ini gösteren Location
+dön. GET 200 ile tarihsel UnitPrice üzerinden hesaplanan aynı toplamı
+göstermeli.</li>
+<li>Katalog fiyat değişikliği geçmiş sipariş toplamını değiştirmemeli.
+Geçmiş sipariş satırına bağlı Product silme işlemi 409 ile reddedilmeli;
+geçmiş kayıt korunmalı.</li>
+</ul>
+<h3>Çalışma sırası</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Saat</th>
+<th>Aşama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10.20–10.40</td>
+<td>Request doğrulama, müşteri/ürün kontrolü</td>
+</tr>
+<tr class="even">
+<td>10.40–11.20</td>
+<td>Sipariş satırları, fiyat, stok, transaction ve concurrency</td>
+</tr>
+<tr class="odd">
+<td>11.20–11.40</td>
+<td>GET detay projection, 201 Location ve hata eşlemesi</td>
+</tr>
+<tr class="even">
+<td>11.40–12.00</td>
+<td>Başarılı ve kontrollü başarısız yerel deneme</td>
+</tr>
+</tbody>
+</table>
+</div><h3>Doğrulama</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Senaryo</th>
+<th>Beklenen veri durumu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ayşe: Mouse × 2, Keyboard × 1</td>
+<td>Toplam 1000 TL; Mouse 8, Keyboard 7</td>
+</tr>
+<tr class="even">
+<td>Mouse × 2, Notebook × 21</td>
+<td>409; başlık/satır eklenmez, Mouse 10, Notebook 20</td>
+</tr>
+<tr class="odd">
+<td>Aynı productId iki kez</td>
+<td>400; hiçbir değişiklik yok</td>
+</tr>
+<tr class="even">
+<td>Bilinmeyen müşteri veya ürün</td>
+<td>400; hiçbir değişiklik yok</td>
+</tr>
+<tr class="odd">
+<td>Sonradan Mouse fiyatı 300 TL</td>
+<td>Önceki sipariş toplamı 1000 TL olarak kalır</td>
+</tr>
+</tbody>
+</table>
+</div><p>12.00–14.00 arası tamamen boş; ders, test veya görev yok.</p>
+</section><section class="screen" hidden="" id="tests"><div class="eyebrow">14.00–15.00 · Proje geliştirme ve test · G03</div><h1>Bölüm C — Kabul testleri ve hata akışı</h1><h3>Görev tanımı</h3>
+<p>Sipariş API'sinin yalnız mutlu yolunu değil, veri bütünlüğünü ve
+önceki ürün API davranışını da doğrula. Testler ayrı gerçek PostgreSQL
+DB'sinde ve birbirinden bağımsız veri setlerinde çalışmalı.</p>
+<h3>HTTP senaryoları</h3>
+<p>Her istek için Api/requests.http dosyasında ayrı bölüm oluştur. Örnek
+ID'leri gerçek DB ID'si ile değiştir. Kabul tablosundaki tüm zorunlu
+senaryoları çalıştır ve status/body/Location/DB durumunu kaydet.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>No</th>
+<th>Senaryo</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ayşe; Mouse × 2, Keyboard × 1</td>
+<td>201; toplam 1000; stoklar 8 ve 7; Location geçerli</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>GET oluşturulan ID</td>
+<td>200; aynı iki satır, fiyatlar ve toplam</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Boş satır listesi</td>
+<td>400, veri değişmez</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Adet 0 veya yinelenen ürün</td>
+<td>400, veri değişmez</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Bilinmeyen müşteri/ürün</td>
+<td>400, sipariş yok</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Mouse geçerli, Notebook stoktan fazla</td>
+<td>409, sipariş ve stoklar değişmez</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>GET bilinmeyen sipariş ID</td>
+<td>404</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Siparişten sonra katalog fiyatını değiştir</td>
+<td>GET tarihsel toplamı korur</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Siparişte kullanılan ürünü sil</td>
+<td>409; ürün ve geçmiş korunur</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Mevcut GET ürün filtre/sayfalama, CRUD</td>
+<td>200/201/204/400/404 davranışları korunur</td>
+</tr>
+</tbody>
+</table>
+</div><h3>Otomatik testler</h3>
+<p>En az iki yeni xUnit veri erişim/servis testi yaz. Ayrı test DB
+bağlantısı, migration, scope ve kontrollü seed ile gerçek PostgreSQL'i
+kullan. EF InMemory SQL davranışının kanıtı değildir.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Gereksinim</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Başarılı sipariş</td>
+<td>Yeni scope ile başlık, iki satır, toplam 1000, stok 8/7</td>
+</tr>
+<tr class="even">
+<td>Başarısız sipariş</td>
+<td>Bir ürün yeterli, diğer yetersiz; sipariş/satır sayıları ve bütün
+stoklar aynı</td>
+</tr>
+<tr class="odd">
+<td>19. gün concurrency testi</td>
+<td>Eski token'lı ikinci context başarısız, kısmi sipariş/yazma yok</td>
+</tr>
+</tbody>
+</table>
+</div><p>Üçüncü test 19. günden yeniden çalıştırılmalı; gerekiyorsa sipariş iş
+biriminin atomik davranışını da doğrulayacak şekilde genişlet. Gerçek
+başlık/satır ve stok değerlerini yeni context ile kontrol et. Test
+ortamını sıradüzen, paylaşılan sabit ID veya önceki test sonucuna
+bağımlı hale getirme. Geçerli test bağlantısı yanlışsa güvenli şekilde
+başarısız olmalı; development DB'ye düşmemeli.</p>
+<h3>Bug Fix ve regresyon</h3>
+<p>Bir testte sipariş başlığı kaydediliyor ancak ikinci ürün stokta yok;
+ilk ürünün stoku değişmiş. Böyle bir hatayı kendi akışında tespit
+edersen önce tekrar üret, transaction sınırını incele, düzelt ve aynı
+testle kanıtla. Hata yoksa başarısız sipariş testinin bu kusuru
+yakalayabildiğini değerlendir. Hataların yanıtında DB bağlantısı, SQL
+ayrıntısı veya istek gövdesi bulunmamalı.</p>
+<h3>Çalışma sırası</h3>
+<ul>
+<li>14.00–14.20: Geçerli/başarısız HTTP istekleri.</li>
+<li>14.20–14.45: En az iki yeni gerçek DB testi ve 19. gün concurrency
+testi.</li>
+<li>14.45–15.00: Fiyat değişimi, ürün silme, filtre/sayfalama ve hata
+yönetimi regresyonu. Başarısız senaryoları 15.20'de önceliklendir.</li>
+</ul>
+</section><section class="screen" hidden="" id="delivery"><div class="eyebrow">15.20–16.00 · Proje değerlendirme ve teslim · G04</div><h1>Bölüm D — Teslim ve yeniden başlatma testi</h1><h3>Kalıcılık ve teslim</h3>
+<ul>
+<li>15.20–15.30: Başarılı sipariş oluştur; ID, stok ve toplamı kaydet.
+API'yi kapatıp yeniden aç, yeni GET isteğiyle aynı siparişi ve SQL ile
+stokları doğrula.</li>
+<li>15.30–15.45: Build ve testleri çalıştır; kırılan testleri veya eksik
+senaryoları dürüstçe kaydet. En önemli hatayı düzelt ve tekrar
+çalıştır.</li>
+<li>15.45–16.00: README, requests.http, test sonuçları ve migration'ları
+gözden geçir; Git commit'i oluştur. Gerçek bağlantı/parolayı stage
+etme.</li>
+</ul>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet build
+dotnet test
+git status
+git diff
+git add -- Api docs README.md
+# Test projesini de kendi klasör adıyla ayrıca stage et.
+git diff --cached
+git commit -m "Implement persistent order management API"</code></pre>
+</div><h3>Teslim edilecekler</h3>
+<ul>
+<li>Mevcut Shop solution ve API: OrderService, controller, DTO'lar, EF
+entity mapping ve migration'lar.</li>
+<li>Gerçek PostgreSQL servis/veri erişim testleri ve test
+altyapısı.</li>
+<li>Api/requests.http dosyası; 7–9 ve 16–19. günlerin çalışan
+isteklerini koru.</li>
+<li>docs/day20-results.md: bağımsız test senaryosu, gerçek ID,
+status/body/Location, işlem öncesi/sonrası stok ve sipariş sayısı,
+concurrency sonucu, restart sonucu, build/test çıktısı ve tamamlanamayan
+gereksinimler.</li>
+<li>README: .NET 10 ve gerekli uyumlu paketler, User Secrets anahtarları
+(değerler değil), yerel migration adımları, DB ayrımı, test çalıştırma
+komutları, kategori yazım kuralı.</li>
+</ul>
+<h3>Proje değerlendirme
+ölçütleri (100 puan)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Ölçüt</th>
+<th style="text-align: right;">Puan</th>
+<th>Kanıt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EF model, migration ve kalıcılık</td>
+<td style="text-align: right;">20</td>
+<td>FK/kısıtlar, PostgreSQL şeması ve restart testi</td>
+</tr>
+<tr class="even">
+<td>API sözleşmesi, DTO ve doğru HTTP yanıtları</td>
+<td style="text-align: right;">20</td>
+<td>POST/GET, status/Location, ürün API regresyonu</td>
+</tr>
+<tr class="odd">
+<td>Sipariş iş kuralları ve ilişkiler</td>
+<td style="text-align: right;">20</td>
+<td>Girdi doğrulaması, sunucu fiyatı, tarihsel toplam</td>
+</tr>
+<tr class="even">
+<td>Transaction, concurrency ve veri bütünlüğü</td>
+<td style="text-align: right;">20</td>
+<td>Rollback, token, kısmi kayıt olmaması</td>
+</tr>
+<tr class="odd">
+<td>Otomatik test, regresyon, Git ve README</td>
+<td style="text-align: right;">20</td>
+<td>İzole gerçek DB testleri, build/test ve teslim</td>
+</tr>
+<tr class="even">
+<td><strong>Toplam</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td>Sonuçlar görülmeden puan verilmez</td>
+</tr>
+</tbody>
+</table>
+</div><p>Bu dağılım 3–4. hafta onaylı ana müfredatındaki 20. gün proje
+ölçütleridir. Öğrenilen konular, bağımsız yapılabilenler, test sonuçları
+ve eksikler haftalık gelişim raporuna gerçek kanıtlarla aktarılabilir.
+Rapor veya code review, sonuçların paylaşılmasından sonra yapılır.</p>
+<h3>Bonus — isteğe bağlı</h3>
+<p>Zorunlu kabul kriterleri bittiyse, testlerde ek bir eşzamanlı sipariş
+denemesi veya sınır durumları eklenebilir. Tamamlanmaması temel puanı
+düşürmez. 16.00 sonrası çalışma zorunlu değildir; kullanıcı dilerse
+17.00'ye kadar eksik düzeltmeleri tamamlayabilir. Authentication, Redis,
+gerçek ödeme entegrasyonu ve mikroservis bu projenin kapsamı
+dışındadır.</p>
+</section><section class="screen" hidden="" id="glossary"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Kavram sözlüğü</h1><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Terim</th>
+<th>Projede karşılığı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OrderService</td>
+<td>Sipariş iş kuralları ve veri erişimi</td>
+</tr>
+<tr class="even">
+<td>OrderItem</td>
+<td>Satış anındaki ürün miktarı ve birim fiyat</td>
+</tr>
+<tr class="odd">
+<td>201 Created</td>
+<td>Oluşturma başarısı ve Location</td>
+</tr>
+<tr class="even">
+<td>ProblemDetails</td>
+<td>Güvenli standart hata yanıtı</td>
+</tr>
+<tr class="odd">
+<td>Atomicity</td>
+<td>Sipariş, satırlar ve stokların birlikte yazılması</td>
+</tr>
+<tr class="even">
+<td>Concurrency conflict</td>
+<td>Eski token'a sahip yazma isteğinin reddi</td>
+</tr>
+<tr class="odd">
+<td>Regression</td>
+<td>Var olan ürün davranışının bozulmadığını kanıtlama</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" hidden="" id="pitfalls"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Sık yapılan hatalar</h1><div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Toplamı istemciden almak</td>
+<td>Sunucuda güncel katalog satış fiyatıyla hesapla</td>
+</tr>
+<tr class="even">
+<td>Sipariş GET'te güncel Product.Price kullanmak</td>
+<td>OrderItem.UnitPrice üzerinden hesapla</td>
+</tr>
+<tr class="odd">
+<td>Stok hatasına rağmen ilk satırı saklamak</td>
+<td>Atomik işlem ve yeni context doğrulaması</td>
+</tr>
+<tr class="even">
+<td>Bağlı ürün silinince sipariş geçmişi kaybı</td>
+<td>FK koruması ve 409</td>
+</tr>
+<tr class="odd">
+<td>Test senaryolarını aynı değiştirilmiş stokla çalıştırmak</td>
+<td>İzole seed/scope</td>
+</tr>
+<tr class="even">
+<td>DB exception'ını istemciye göstermek</td>
+<td>Bilinen çatışmaları 409, diğerlerini güvenli handler</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" hidden="" id="algorithm"><div class="eyebrow">İsteğe bağlı · Algoritma · Easy · C#</div><h1>LeetCode 387 — First Unique Character in a String</h1><aside class="note optional">
+<div class="tag"><strong>İsteğe bağlı</strong></div>
+<p><a href="https://leetcode.com/problems/first-unique-character-in-a-string/" target="_blank" rel="noopener noreferrer">LeetCode
+— First Unique Character in a String</a> · Günlük çalışma süresinin
+dışında.</p>
+</aside>
+<p>Bir string içinde yalnız bir kez geçen ilk karakterin indeksini bul;
+hiç yoksa -1 dön. Örnek: "leetcode" → 0, "aabb" → -1. Siparişte
+benzersizlik ve tekrarlanan değerleri tespit etme becerisini farklı bir
+problemle pekiştirir; çözümü kendin geliştir.</p>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#design" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 20 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day20-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day20-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script></body></html>

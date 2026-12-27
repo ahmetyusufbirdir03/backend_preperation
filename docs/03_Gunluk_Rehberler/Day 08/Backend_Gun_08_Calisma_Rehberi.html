@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>8. Gün (2. Hafta, 3. Gün) — Dependency Injection, servis ve yapılandırma</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 08 / 2. HAFTA · 3. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav aria-label="Konu menüsü" class="sidebar" id="sidebar"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program</span></a><a class="navitem" href="#di"><span class="navindex">01</span><span>Dependency Injection ve IoC<small>09.00–09.40</small></span></a><a class="navitem" href="#service"><span class="navindex">02</span><span>Servis sözleşmesini tasarla<small>09.40–10.00</small></span></a><a class="navitem" href="#lifetime"><span class="navindex">03</span><span>Transient, Scoped ve Singleton<small>10.20–11.00</small></span></a><a class="navitem" href="#store"><span class="navindex">04</span><span>Kalıcı olmayan ortak store ve servis<small>11.00–12.00</small></span></a><a class="navitem" href="#config"><span class="navindex">05</span><span>Configuration ve ortam ayarları<small>13.00–13.50</small></span></a><a class="navitem" href="#tests"><span class="navindex">06</span><span>Servis testleri ve regresyon<small>13.50–15.00</small></span></a><a class="navitem" href="#git"><span class="navindex">07</span><span>Git ve teslim<small>15.20–15.30</small></span></a><a class="navitem" href="#exam"><span class="navindex">08</span><span>Gün sonu sınavı<small>15.30–16.00</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#glossary"><span class="navindex">09</span><span>Kavram sözlüğü<small>Başvuru</small></span></a><a class="navitem" href="#pitfalls"><span class="navindex">10</span><span>Sık yapılan hatalar<small>Başvuru</small></span></a><a class="navitem" href="#algorithm"><span class="navindex">11</span><span>LeetCode 383 — Ransom Note<small>İsteğe bağlı</small></span></a></nav><main><section class="screen" id="program"><div class="hero"><div class="eyebrow">8. GÜN / 2. HAFTA, 3. GÜN · 9 Aralık 2026, Çarşamba</div><h1>Dependency Injection, servis ve yapılandırma</h1><p>Controller’dan iş kurallarını ayır; servis ömürlerini, ortak store ve yapılandırmayı yönet.</p><div class="metrics"><div><small>ÇALIŞMA</small><strong>09.00–16.00</strong></div><div><small>NET SÜRE</small><strong>5 sa 20 dk</strong></div><div><small>VİDEO</small><strong>25 dk 37 sn</strong></div></div></div><h2>Günlük program</h2><div class="schedulelist"><div class="schedule break"><span class="time">08.00–09.00</span><span>Uyanış, kahvaltı ve hazırlık</span><span></span></div><a class="schedule" href="#di"><span class="time">09.00–09.40</span><span><strong>Dependency Injection ve IoC</strong><small>Öğrenme · G01</small></span><span class="arrow">→</span></a><a class="schedule" href="#service"><span class="time">09.40–10.00</span><span><strong>Servis sözleşmesini tasarla</strong><small>Uygulama · G02</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span></span></div><a class="schedule" href="#lifetime"><span class="time">10.20–11.00</span><span><strong>Transient, Scoped ve Singleton</strong><small>Öğrenme ve uygulama · G03</small></span><span class="arrow">→</span></a><a class="schedule" href="#store"><span class="time">11.00–12.00</span><span><strong>Kalıcı olmayan ortak store ve servis</strong><small>Ana proje · G04</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">12.00–13.00</span><span>Öğle arası</span><span></span></div><a class="schedule" href="#config"><span class="time">13.00–13.50</span><span><strong>Configuration ve ortam ayarları</strong><small>Öğrenme · G05</small></span><span class="arrow">→</span></a><a class="schedule" href="#tests"><span class="time">13.50–15.00</span><span><strong>Servis testleri ve regresyon</strong><small>Uygulama · G06</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span></span></div><a class="schedule" href="#git"><span class="time">15.20–15.30</span><span><strong>Git ve teslim</strong><small>Teslim</small></span><span class="arrow">→</span></a><a class="schedule" href="#exam"><span class="time">15.30–16.00</span><span><strong>Gün sonu sınavı</strong><small>Bağımsız değerlendirme</small></span><span class="arrow">→</span></a><div class="schedule break"><span class="time">16.00 sonrası</span><span>Paydos</span><span></span></div></div><div class="reference-links"><a href="#glossary">Kavram sözlüğü →</a><a href="#pitfalls">Sık yapılan hatalar →</a><a href="#algorithm">İsteğe bağlı algoritma →</a></div><div class="muted"><p>Video aralıkları yayımlanmış bölüm listelerinden hesaplanmıştır (1× hız; reklam ve duraklatma hariç). Yazılı kaynak süreleri çalışma bütçesidir. Bro Code’da bu konuları doğrudan kapsayan uygun ders doğrulanamadı; alternatif İngilizce kaynaklar kullanıldı. Video oynatımı ve C# örneklerinin derlenmesi doğrulanmadı. Julio Casal bölümleri: <a href="https://natokhd.com/video/aspnet-core-tutorial-for-beginners-net-7/bKCzoR01lpE" rel="noopener noreferrer" target="_blank">yayımlanan zaman listesi</a>.</p>
+</div></section><section class="screen" hidden="" id="di"><div class="eyebrow">09.00–09.40 · Öğrenme · G01</div><h1>Dependency Injection ve IoC</h1><aside class="note danger">
+<div class="tag"><strong>Kritik — 7. günün projesi gerekli</strong></div>
+<p>Shop/Api projesini ve requests.http dosyasını kullan. 7. günün CRUD ve DTO kontrolleri çalışıyor olmalı. Önceki davranışları bozmadan refactoring yapacağız. Git'te çalışan sürümü sakla; yeni branch üzerinde ilerle.</p>
+</aside>
+<h3>Çalışma sırası</h3>
+<ul>
+<li>09.00–09.10: Dünkü GET ve POST isteklerini tekrar çalıştır; mevcut controller'ın veri ve HTTP sorumluluklarını belirle.</li>
+<li>09.10–09.20: Video 7:25, kalan 2:35 kısa not.</li>
+<li>09.20–09.30: Yazılı kaynak.</li>
+<li>09.30–09.40: Öğretici örnek.</li>
+</ul>
+<div class="resource">
+<div class="eyebrow"><strong>Video · Microsoft / Safia Abdalla · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/shows/back-end-web-development-with-dotnet-for-beginners/dependency-injection-for-dotnet-apis-backend-web-development-with-dotnet-for-beginners" rel="noopener noreferrer" target="_blank">Dependency injection for .NET APIs</a> — 00:00–07:25 · <strong>7:25</strong>. Video Minimal API ile anlatıyor; DI mantığı controller için de geçerli.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — DI in ASP.NET Core</a> — giriş ve constructor injection.</p>
+</div>
+<h3>Temel kavramlar</h3>
+<p>IoC (Inversion of Control), nesne oluşturma ve bağımlılık bağlama kontrolünün framework tarafından yönetilmesidir. DIP, üst düzey iş kurallarının altyapı detaylarına doğrudan bağlanmamasını hedefleyen tasarım ilkesidir. DI, bağımlılığın dışarıdan verilmesini sağlayan tekniktir.</p>
+<h3>Öğretici örnek — bildirim servisi</h3>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">public interface IMessageService
+{
+    string GetMessage();
+}
+
+public class HelloService : IMessageService
+{
+    public string GetMessage() =&gt; "Hello";
+}
+</code></pre></div>
+<p>Program.cs'de <code>builder.Build()</code> öncesi kayıt örneği:</p>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">builder.Services.AddScoped&lt;IMessageService, HelloService&gt;();
+</code></pre></div>
+<p>Bir controller'ın constructor'ı <code>IMessageService</code> parametresi alırsa container uygun HelloService nesnesini verir. Controller içinde <code>new HelloService()</code> yazılması gerekmez. Bu örnek yalnız mekanizmayı öğretir; ana projeye eklemek zorunda değilsin.</p>
+</section><section class="screen" hidden="" id="service"><div class="eyebrow">09.40–10.00 · Uygulama · G02</div><h1>Servis sözleşmesini tasarla</h1><h3>Görev tanımı</h3>
+<p>ProductsController'ın içinde hem HTTP yanıtı hazırlama hem ürün verisini değiştirme kodu var. Ürün işlemlerini bir servise taşıyacağımız için önce sınırlarını belirle.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Sorumluluk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Services/IProductService.cs</td>
+<td>Ürün işlemlerinin sözleşmesi</td>
+</tr>
+<tr>
+<td>Services/ProductService.cs</td>
+<td>İş kuralları, DTO'ları model ve sonuçlarla eşleme</td>
+</tr>
+<tr>
+<td>Stores/InMemoryProductStore.cs</td>
+<td>Ürün koleksiyonunu ve ID sayacını saklama</td>
+</tr>
+<tr>
+<td>Controllers/ProductsController.cs</td>
+<td>HTTP girdisini alır, servisi çağırır, uygun status döndürür</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Metot sözleşmesi</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Metot</th>
+<th>Dönüş ve anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetAll()</td>
+<td>IReadOnlyList&lt;ProductResponse&gt;; boşsa boş liste</td>
+</tr>
+<tr>
+<td>GetById(int id)</td>
+<td>ProductResponse?; yoksa null</td>
+</tr>
+<tr>
+<td>Create(CreateProductRequest request)</td>
+<td>ProductResponse; geçersiz iş girdisinde ArgumentException</td>
+</tr>
+<tr>
+<td>Update(int id, UpdateProductRequest request)</td>
+<td>bool; bulunmazsa false, geçersiz girdide ArgumentException</td>
+</tr>
+<tr>
+<td>Delete(int id)</td>
+<td>bool; bulunmazsa false</td>
+</tr>
+</tbody>
+</table></div>
+<p>DTO alanları dünküyle aynı kalsın. HTTP sınıfları (IActionResult, ControllerBase) servis sözleşmesinde bulunmasın. Beklenen geçersiz girdiler için servis validasyonunu yap; controller'da kontrollü ArgumentException'ı 400 ValidationProblem/Problem sonucuna çevir. 9. gün hata biçimini ortaklaştıracağız.</p>
+<p>İlk 10 dakika tasarım, son 10 dakika interface'i ve dosyaları oluştur. Uygulama kodunu G04'te dolduracaksın.</p>
+</section><section class="screen" hidden="" id="lifetime"><div class="eyebrow">10.20–11.00 · Öğrenme ve uygulama · G03</div><h1>Transient, Scoped ve Singleton</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Julio Casal · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=bKCzoR01lpE&amp;t=7717s" rel="noopener noreferrer" target="_blank">ASP.NET Core Tutorial — Understanding Service Lifetimes</a> — 02:08:37–02:12:35 · <strong>3:58</strong>. .NET 7 videosu; lifetime kavramları aynı.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes" rel="noopener noreferrer" target="_blank">Microsoft — Service lifetimes</a> — üç lifetime ve scope sınırı (10 dk). <a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — DI sample</a> — Service lifetimes örneği.</p>
+</div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Lifetime</th>
+<th>Nesne ne zaman değişir?</th>
+<th>Bugünkü kullanım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transient</td>
+<td>Her çözümleme sırasında yeni nesne</td>
+<td>Bağımsız hafif nesneler</td>
+</tr>
+<tr>
+<td>Scoped</td>
+<td>Aynı request scope içinde aynı nesne</td>
+<td>ProductService</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td>Container ömrü boyunca aynı nesne</td>
+<td>InMemoryProductStore</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Öğretici örnek</h3>
+<div class="code"><div class="codebar"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-csharp">public class RequestMarker
+{
+    public Guid Id { get; } = Guid.NewGuid();
+}
+</code></pre></div>
+<p>Guid, örneği ayırt etmeye yardım eder. Aynı nesne aynı ID'yi verir. Tek request içinde bir servisi iki kez resolve etmek ile farklı HTTP isteklerinde resolve etmek aynı deney değildir.</p>
+<h3>G03 — Lifetime deneyi</h3>
+<ul>
+<li>Üç marker türü oluştur: TransientMarker, ScopedMarker, SingletonMarker; her birinde Guid Id olsun.</li>
+<li>Program.cs'de uygun AddTransient, AddScoped ve AddSingleton kayıtlarını oluştur.</li>
+<li><code>LifetimeController</code> içinde her marker türünü iki constructor parametresiyle al. GET <code>/api/lifetimes</code> yanıtında her türün iki Id değerini göster.</li>
+<li>Aynı GET'i iki kez gönder ve sonuçları aşağıdaki tabloyla karşılaştır. Bu controller yalnız yerel eğitim içindir; gözlemden sonra kaldır.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Aynı istek içindeki iki değer</th>
+<th>İki ayrı istek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transient</td>
+<td>Farklı</td>
+<td>Farklı</td>
+</tr>
+<tr>
+<td>Scoped</td>
+<td>Aynı</td>
+<td>Farklı</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td>Aynı</td>
+<td>Aynı</td>
+</tr>
+</tbody>
+</table></div>
+<p>3:58 video + 10 dk okuma + 20 dk kod + 6:02 gözlem = 40 dk. Singleton bir sınıf scoped servisi constructor ile tutmamalı; aksi halde captive dependency problemi veya scope validation hatası oluşabilir.</p>
+</section><section class="screen" hidden="" id="store"><div class="eyebrow">11.00–12.00 · Ana proje · G04</div><h1>Kalıcı olmayan ortak store ve servis</h1><aside class="note danger">
+<div class="tag"><strong>Kritik — 9. günün temeli</strong></div>
+<p>G02'deki servis sözleşmesini tamamla ve 7. günün API davranışlarını koru. Store request'ler arasında ortak olmalı. Yeni bir API projesi açma.</p>
+</aside>
+<h3>Görev tanımı</h3>
+<p>Mağaza çalışanı bir ürünü ekledikten sonra farklı bir HTTP isteğiyle aynı ürünü görebilmelidir. Controller'dan ayrılan servis her istek için farklı nesne olsa da katalog aynı uygulama süreci içinde korunmalıdır.</p>
+<h3>Store gereksinimleri (25 dk)</h3>
+<ul>
+<li>InMemoryProductStore içinde ilk üç ürünü bir kez oluştur (101 Mouse 250 Electronics, 102 Keyboard 500 Electronics, 103 Notebook 80 Office). İlk yeni ID 104.</li>
+<li>Koleksiyon ve ID sayacı store'a ait olsun. GET, ekleme, güncelleme ve silme işlemlerini store metotları üzerinden sun. Yeni ID üretimi ile eklemeyi aynı korunan işlemde yap.</li>
+<li>Eşzamanlı erişimde koleksiyonun değişmesi ve aynı ID'nin iki kez üretilmesi riski vardır. Bugünkü basit çözümde tek <code>lock</code> nesnesiyle okuma/yazma ve kopya alma işlemlerini koruyabilirsin. Değiştirilebilir Product referanslarını kilit dışına sızdırma; kopya/snapshot döndür. Lock içinde await kullanma.</li>
+<li>Süre yetmezse tek istemcili yerel kullanım sınırlamasını README'de açıkça belirt; paralel istek güvenliğini garanti etme.</li>
+</ul>
+<h3>Servis gereksinimleri (20 dk)</h3>
+<ul>
+<li>ProductService constructor üzerinden InMemoryProductStore alsın. G02 metotlarını gerçekleştir.</li>
+<li>Name ve Category boş olamaz; Price zorunlu ve negatif olamaz. Doğrulama başarısızsa store'u değiştirme. Update için ID yoksa false dön. Ekleme ve güncelleme sırasında DTO'nun Id belirlemesine izin verme.</li>
+<li>Service, API DTO sonuçlarını üretir; HTTP status kodunu belirlemez. Liste ve model referanslarını doğrudan dışarı verme.</li>
+</ul>
+<h3>Controller ve kayıt (15 dk)</h3>
+<p>Program.cs'deki builder bölümünde store'u singleton, service'i scoped kaydet. ProductsController constructor üzerinden IProductService alsın. Statik listeyi ve iş kuralı kodunu controller'dan kaldır. Controller 201/204/404 ve kontrollü 400 yanıtlarını önceki sözleşmeye uygun üretmeye devam etsin. GET işlemleri senkron kalsın.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kabul testi</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST geçerli ürün; yeni GET</td>
+<td>201 ardından 200; aynı ürün bulunur</td>
+</tr>
+<tr>
+<td>PUT ve sonraki GET</td>
+<td>Yeni değerler görünür</td>
+</tr>
+<tr>
+<td>DELETE ve sonraki GET</td>
+<td>204 ardından 404</td>
+</tr>
+<tr>
+<td>Sunucu restart</td>
+<td>Başlangıç verisi geri gelir; kalıcı veritabanı değil</td>
+</tr>
+<tr>
+<td>Geçersiz fiyat</td>
+<td>400; liste değişmez</td>
+</tr>
+</tbody>
+</table></div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — DI in ASP.NET Core</a> — service registration ve constructor injection. <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock" rel="noopener noreferrer" target="_blank">Microsoft — lock statement</a> — kısa kritik bölge.</p>
+</div>
+</section><section class="screen" hidden="" id="config"><div class="eyebrow">13.00–13.50 · Öğrenme · G05</div><h1>Configuration ve ortam ayarları</h1><div class="resource">
+<div class="eyebrow"><strong>Video · Julio Casal · EN</strong></div>
+<p><a href="https://www.youtube.com/watch?v=bKCzoR01lpE&amp;t=10481s" rel="noopener noreferrer" target="_blank">ASP.NET Core Tutorial — Configuration and local secrets</a> — 02:54:41–03:08:55 · <strong>14:14</strong>. Konu appsettings ve Secret Manager; videodaki SQL bağlantısını kurma.</p>
+</div>
+<div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Configuration in ASP.NET Core</a> — default configuration, appsettings ve environment variables. <a href="https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets?view=aspnetcore-10.0" rel="noopener noreferrer" target="_blank">Microsoft — Safe storage of app secrets</a> — Secret Manager. 15 dk.</p>
+</div>
+<h3>Öğretici örnek</h3>
+<div class="code"><div class="codebar"><span>JSON</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-json">{
+  "Shop": {
+    "DisplayName": "Demo Shop"
+  }
+}
+</code></pre></div>
+<p>Bu bölüm appsettings.json'daki mevcut Logging gibi alanlara eklenir; dosyanın tamamını değiştirme. IConfiguration içinden <code>configuration["Shop:DisplayName"]</code> ile değer okunabilir. İç içe anahtar için environment variable biçimi <code>Shop__DisplayName</code> olur.</p>
+<h3>G05 — Yapılandırmadan mağaza adını oku</h3>
+<ul>
+<li><code>appsettings.json</code> içine Shop:DisplayName değerini <code>Demo Shop</code>, <code>appsettings.Development.json</code> içine <code>Dev Shop</code> olarak ekle.</li>
+<li><code>InfoController</code> sınıfı constructor üzerinden IConfiguration alsın. GET <code>/api/info</code> yalnızca displayName alanını döndürsün; yapılandırmanın tamamını döndürme.</li>
+<li>Terminalde sunucuyu durdur. Api klasöründe aşağıdaki komutları kullanarak önce Development ortamında başlat. Ardından ikinci denemede environment variable tanımla.</li>
+</ul>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">$env:ASPNETCORE_ENVIRONMENT = 'Development'
+dotnet run --no-launch-profile --urls http://localhost:5077
+</code></pre></div>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell"># Sunucuyu durdurduktan sonra aynı terminalde:
+$env:Shop__DisplayName = 'Override Shop'
+dotnet run --no-launch-profile --urls http://localhost:5077
+</code></pre></div>
+<ul>
+<li>İstekleri ikinci terminalde gönder. İkinci denemeden sonra sunucuyu durdur ve <code>Remove-Item Env:Shop__DisplayName</code> ile override'ı temizle. Production ortamı ile tekrar başlatıp Demo Shop değerini doğrula.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ortam</th>
+<th>Beklenen displayName</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Development</td>
+<td>Dev Shop</td>
+</tr>
+<tr>
+<td>Development + env override</td>
+<td>Override Shop</td>
+</tr>
+<tr>
+<td>Production, override yok</td>
+<td>Demo Shop</td>
+</tr>
+</tbody>
+</table></div>
+<p>Video 14:14 + okuma 15:00 + ortam deneyi 10:46 + sır yönetimi 10:00 = 50 dk.</p>
+<h3>Sır yönetimi (son 10 dk)</h3>
+<p>Api proje klasöründe <code>dotnet user-secrets init</code> ve <code>dotnet user-secrets set "Demo:Token" "training-placeholder"</code> komutlarıyla yalnız sahte değer kullan. User Secrets Development için yerel dosyada tutulur, şifrelenmiş bir kasa değildir. Değeri HTTP yanıtına, loga veya Git'e koyma. Deneme bitince <code>dotnet user-secrets remove "Demo:Token"</code> ile kaldır. Gerçek üretim sırları ayrı güvenli mekanizma gerektirir.</p>
+</section><section class="screen" hidden="" id="tests"><div class="eyebrow">13.50–15.00 · Uygulama · G06</div><h1>Servis testleri ve regresyon</h1><div class="resource">
+<div class="eyebrow"><strong>Yazılı kaynak · EN</strong></div>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-csharp-with-xunit" rel="noopener noreferrer" target="_blank">Microsoft — Unit testing C# with xUnit</a> — test projesi, proje referansı, Fact ve Assert; 5 dk.</p>
+</div>
+<h3>Kurulum (10 dk)</h3>
+<p>Shop kökünde çalış:</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">dotnet new xunit -n Shop.Tests -o Tests -f net10.0
+dotnet sln add Tests/Shop.Tests.csproj
+dotnet add Tests/Shop.Tests.csproj reference Api/Shop.Api.csproj
+dotnet test
+</code></pre></div>
+<p>Varsayılan boş testi kaldır. <code>Tests/ProductServiceTests.cs</code> içinde gerçek service nesnesini yeni store ile oluştur. Her test kendi store'unu kullanmalı; DI container'a veya canlı HTTP sunucusuna gerek yok.</p>
+<h3>Görev tanımı (40 dk)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Başlangıç ve işlem</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetAll</td>
+<td>Yeni store</td>
+<td>3 ürün</td>
+</tr>
+<tr>
+<td>GetById</td>
+<td>ID 999</td>
+<td>null</td>
+</tr>
+<tr>
+<td>Create</td>
+<td>Cable, 150, Electronics</td>
+<td>ID 104; GetById ile bulunur</td>
+</tr>
+<tr>
+<td>Invalid create</td>
+<td>Negatif fiyat</td>
+<td>ArgumentException (veya alt türü); sayı 3 kalır</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>101, Mouse Pro, 300, Electronics</td>
+<td>true; ID değişmez, fiyat 300</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>103'ü iki kez sil</td>
+<td>true sonra false; ürün yok</td>
+</tr>
+</tbody>
+</table></div>
+<p>Her test Arrange–Act–Assert düzenini kullansın. İstisna türü <code>ArgumentOutOfRangeException</code> ise Assert.Throws tam tür bekler; sözleşmede alt tür de geçerliyse Assert.ThrowsAny&lt;ArgumentException&gt; kullan. Testler C# model davranışını ölçer; otomatik HTTP 400 davranışını bu unit testler tek başına kanıtlamaz.</p>
+<h3>Regresyon (15 dk)</h3>
+<ul>
+<li><code>dotnet test</code> çalıştır. Ardından API'yi başlat ve 7. günkü requests.http içindeki POST, GET, hatalı POST, PUT ve DELETE senaryolarını tekrar dene.</li>
+<li>Store verisinin farklı istekler arasında kaldığını doğrula. Sonuçları docs/day08-results.md'ye kaydet.</li>
+<li>Servis testlerinde yeni store oluşturmayı unutma; aksi halde testler birbirini etkileyebilir.</li>
+</ul>
+<aside class="note">
+<div class="tag"><strong>Uyarı — Atlanabilir ileri çalışma</strong></div>
+<p>Options Pattern veya yoğun paralel istek testi zaman kalırsa araştırılabilir. Temel DI, store ve altı unit test önceliklidir.</p>
+</aside>
+</section><section class="screen" hidden="" id="git"><div class="eyebrow">15.20–15.30 · Teslim</div><h1>Git ve teslim</h1><p>Shop kökünde dotnet test ve git diff çalıştır. <code>docs/day08-results.md</code> içinde lifetime deneyini ve store'un güvenlik sınırlamasını yaz. Sırları, geçici dosyaları veya bin/obj klasörlerini commit etme. Başka günün staged değişikliklerini ayır.</p>
+<div class="code"><div class="codebar"><span>PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code class="language-powershell">git status
+git add -- Shop
+git diff --cached
+git commit -m "Separate product service and register dependencies"
+</code></pre></div>
+<p>Komutlar Git kökünden, Shop alt klasörü varsayımıyla verilmiştir. 9. gün için çalışan Shop solution, store, service, DTO ve testleri sakla.</p>
+</section><section class="screen" hidden="" id="exam"><div class="eyebrow">15.30–16.00 · Bağımsız değerlendirme</div><h1>Gün sonu sınavı</h1><p>10 dk teori, 15 dk uygulama, 5 dk kayıt. Kaynak kullanma.</p>
+<h3>Teori — 50 puan</h3>
+<ol>
+<li>DIP ile DI arasındaki fark nedir?</li>
+<li>Scoped ve Singleton nesneleri iki ayrı HTTP isteğinde nasıl davranır?</li>
+<li>Singleton store neden eşzamanlı erişimde risklidir?</li>
+<li>IConfiguration aynı anahtarı JSON ve environment variable'da bulursa normalde hangisini kullanır?</li>
+<li>Servis neden IActionResult döndürmemelidir?</li>
+</ol>
+<h3>Uygulama — 50 puan</h3>
+<p>Bir kargo bilgisi sağlayan <code>IShippingMessage</code> interface'i ve <code>StandardShippingMessage</code> sınıfı oluştur. GetMessage metodu <code>Standard shipping</code> döndürsün. <code>ShippingExamController</code> constructor ile interface'i alsın. GET <code>/api/exam-shipping</code> 200 ve message JSON alanını döndürsün. Scoped olarak kaydet. Interface ve implementasyon (15), DI kaydı (10), constructor injection (15), endpoint ve başarılı istek (10). Sınav çözümünü sakla.</p>
+</section><section class="screen" hidden="" id="glossary"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Kavram sözlüğü</h1><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Terim</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DI / IoC</td>
+<td>Bağımlılıkların dışarıdan verilmesi / kontrolün framework'e devri</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>Kayıtlı servisleri oluşturup sağlayan yapı</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>Servis nesnesinin kullanım ömrü</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>İlişkili çözümlemelerin sınırı; web'de genellikle request</td>
+</tr>
+<tr>
+<td>Captive dependency</td>
+<td>Uzun ömürlü servisin kısa ömürlü bağımlılığı uygunsuz biçimde tutması</td>
+</tr>
+<tr>
+<td>Store</td>
+<td>Verileri saklayan bileşen</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>O anki durumun bağımsız kopyası</td>
+</tr>
+<tr>
+<td>Configuration provider</td>
+<td>Ayarların geldiği kaynak</td>
+</tr>
+<tr>
+<td>User Secrets</td>
+<td>Yerel geliştirme sırları için araç; şifreli kasa değil</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="screen" hidden="" id="pitfalls"><div class="eyebrow">Başvuru · İsteğe bağlı</div><h1>Sık yapılan hatalar</h1><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scoped service içinde yeni liste</td>
+<td>Ortak store'u singleton olarak ayrı kaydet</td>
+</tr>
+<tr>
+<td>Interface kaydı eksik</td>
+<td>AddScoped ile interface ve uygulama eşleştir</td>
+</tr>
+<tr>
+<td>Singleton scoped servisi tutuyor</td>
+<td>Ömürleri uyumlu tasarla</td>
+</tr>
+<tr>
+<td>List'i olduğu gibi döndürmek</td>
+<td>Snapshot ve değiştirilemez veri/kopya kullan</td>
+</tr>
+<tr>
+<td>Testler aynı store'u paylaşıyor</td>
+<td>Her test yeni store kullansın</td>
+</tr>
+<tr>
+<td>appsettings içine gerçek parola</td>
+<td>Yerel User Secrets veya güvenli üretim sağlayıcısı</td>
+</tr>
+<tr>
+<td>Ayarı değiştirip aynı çalışan process'te env beklemek</td>
+<td>Yeni process başlat ve override'ı temizle</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="screen" hidden="" id="algorithm"><div class="eyebrow">İsteğe bağlı · Algoritma · Easy · C#</div><h1>LeetCode 383 — Ransom Note</h1><aside class="note optional">
+<div class="tag"><strong>İsteğe bağlı</strong></div>
+<p><a href="https://leetcode.com/problems/ransom-note/" rel="noopener noreferrer" target="_blank">LeetCode — Ransom Note</a> · C# dilini seç.</p>
+</aside>
+<p>Bir metindeki karakterleri, ikinci metinde bulunan karakterleri en fazla mevcut sayıları kadar kullanarak oluşturup oluşturamayacağını belirle. Örneğin <code>aa</code> ve <code>ab</code> için false; <code>aa</code> ve <code>aab</code> için true. Frekans sayımı, tekrar eden kaynakları doğru yönetme ve sınır durumlarını düşünme becerisi kazandırır. Zorunlu çalışma süresine dahil değildir; hazır çözüm yok.</p>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#di" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 08 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day08-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day08-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script></body></html>
