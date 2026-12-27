@@ -13,7 +13,7 @@ public class ProductServiceTests
 	{
 		// Arrange: xUnit creates a new test instance and store for each test.
 		// Act
-		var products = _service.GetAll();
+		var products = _service.GetAllAsync();
 
 		// Assert
 		Assert.Equal(3, products.Count);
@@ -69,7 +69,7 @@ public class ProductServiceTests
 
 		// Act & Assert
 		Assert.ThrowsAny<ArgumentException>(() => _service.CreateProduct(request));
-		Assert.Equal(3, _service.GetAll().Count);
+		Assert.Equal(3, _service.GetAllAsync().Count);
 	}
 
 	[Fact]

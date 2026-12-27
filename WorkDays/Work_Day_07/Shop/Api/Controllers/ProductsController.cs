@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Shop.Api.Dtos.Filter.Dtos;
 using Shop.Api.Dtos.Product;
 using Shop.Api.Services.ProductServices;
 namespace Shop.Api.Controllers
@@ -14,28 +15,29 @@ namespace Shop.Api.Controllers
 		}
 
 		[HttpGet]
-		public ActionResult<IReadOnlyList<ProductResponseDto>> GetAll()
+		public async Task<ActionResult<IReadOnlyList<ProductResponseDto>>> GetAll(
+			[FromQuery] ProductFilterRequestDto? filterDto,
+			CancellationToken ct)
 		{
-			var response = _productService.GetAll();
+			var response = await _productService.GetAllAsync(filterDto, ct);
 
 			return Ok(response);
 		}
 
-		[HttpGet]
-		[Route("{id}")]
-		public ActionResult<ProductResponseDto> GetProductById(int id)
+		[HttpGet("{id}")]
+		public async Task<ActionResult<ProductResponseDto>> GetProductById(int id, CancellationToken ct)
 		{
-			var response = _productService.GetById(id);
+			var response = await _productService.GetByIdAsync(id, ct);
 
 			return response is not null ? Ok(response) : NotFound();
 		}
 
-		[HttpPost(Name = "AddProduct")]
-		public ActionResult<ProductResponseDto> AddProduct(CreateProductRequestDto requestDto)
+		[HttpPost("AddProduct")]
+		public async Task<ActionResult<ProductResponseDto>> AddProduct(CreateProductRequestDto requestDto, CancellationToken ct)
 		{
 			try
 			{
-				var response = _productService.CreateProduct(requestDto);
+				var response = await _productService.CreateProductAsync(requestDto, ct);
 
 				return CreatedAtAction(nameof(GetProductById), new { id = response.Id }, response);
 			}
@@ -49,11 +51,11 @@ namespace Shop.Api.Controllers
 		}
 
 		[HttpPut("{id}")]
-		public IActionResult UpdateProduct(int id, UpdateProductRequestDto updateDto)
+		public async Task<IActionResult> UpdateProduct(int id, UpdateProductRequestDto updateDto, CancellationToken ct)
 		{
 			try
 			{
-				var response = _productService.UpdateProduct(id, updateDto);
+				var response = await _productService.UpdateProductAsync(id, updateDto, ct);
 
 				return response ? NoContent() : NotFound();
 			}
@@ -67,9 +69,9 @@ namespace Shop.Api.Controllers
 		}
 
 		[HttpDelete("{id}")]
-		public IActionResult DeleteProduct(int id)
+		public async Task<IActionResult> DeleteProduct(int id, CancellationToken ct)
 		{
-			var response = _productService.DeleteProduct(id);
+			var response = await _productService.DeleteProductAsync(id, ct);
 			return response ? NoContent() : NotFound();
 
 		}

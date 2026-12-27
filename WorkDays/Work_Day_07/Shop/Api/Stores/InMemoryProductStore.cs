@@ -84,7 +84,7 @@ namespace Shop.Api.Stores
 			}
 		}
 
-		public ProductResponseDto? GetById(int id)
+		public async Task<ProductResponseDto?> GetById(int id)
 		{
 			lock (_lock)
 			{
