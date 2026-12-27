@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Local Git backups
 /GitBackups/
+
+# Solution backup files
+*.slnx.bak
