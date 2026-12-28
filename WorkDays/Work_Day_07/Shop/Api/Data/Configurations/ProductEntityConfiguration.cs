@@ -33,6 +33,8 @@ namespace Shop.Api.Data.Configurations
 				.IsRequired(true)
 				.HasDefaultValue(0);
 
+			builder.Property<uint>("Version").IsRowVersion();
+
 			// NAVIGATION PROPERTIES
 
 			// Product M -> Category 1

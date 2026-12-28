@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Shop.Api.Dtos.Filter.Dtos;
 using Shop.Api.Dtos.Product;
 using Shop.Api.Services.ProductServices;
@@ -15,8 +17,7 @@ namespace Shop.Api.Controllers
 		}
 
 		[HttpGet]
-		public async Task<ActionResult<IReadOnlyList<ProductResponseDto>>> GetAll(
-			[FromQuery] ProductFilterRequestDto? filterDto,
+		public async Task<ActionResult<IReadOnlyList<ProductResponseDto>>> GetAll([FromQuery] ProductFilterRequestDto? filterDto,
 			CancellationToken ct)
 		{
 			var response = await _productService.GetAllAsync(filterDto, ct);
@@ -66,14 +67,43 @@ namespace Shop.Api.Controllers
 					detail: ex.Message
 				);
 			}
+			catch (DbUpdateConcurrencyException)
+			{
+				return Problem(
+				   statusCode: StatusCodes.Status409Conflict,
+				   title: "Concurrency conflict",
+				   detail: "The product has been modified or deleted by another request."
+			   );
+			}
 		}
 
 		[HttpDelete("{id}")]
 		public async Task<IActionResult> DeleteProduct(int id, CancellationToken ct)
 		{
-			var response = await _productService.DeleteProductAsync(id, ct);
-			return response ? NoContent() : NotFound();
-
+			try
+			{
+				var response = await _productService.DeleteProductAsync(id, ct);
+				return response ? NoContent() : NotFound();
+			}
+			catch (DbUpdateException ex)
+				when (ex.InnerException is PostgresException pg
+					  && pg.SqlState == PostgresErrorCodes.ForeignKeyViolation
+					  && pg.ConstraintName == "FK_OrderItems_Products_ProductId")
+			{
+				return Problem(
+					statusCode: StatusCodes.Status409Conflict,
+					title: "Product deletion conflict",
+					detail: "The product is used in an existing order."
+				);
+			}
+			catch (DbUpdateConcurrencyException)
+			{
+				return Problem(
+				   statusCode: StatusCodes.Status409Conflict,
+				   title: "Concurrency conflict",
+				   detail: "The product has been modified or deleted by another request."
+			   );
+			}
 		}
 	}
 }
