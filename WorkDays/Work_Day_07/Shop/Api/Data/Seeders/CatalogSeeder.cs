@@ -8,6 +8,7 @@ namespace Shop.Api.Data.Seeders
 		public static void Seed(DbContext context)
 		{
 			// CATEGORY SEEDING
+			#region
 
 			var categories = context.Set<CategoryEntity>();
 
@@ -39,7 +40,10 @@ namespace Shop.Api.Data.Seeders
 
 			context.SaveChanges();
 
+			#endregion
+
 			// PRODUCT SEEDING
+			#region
 
 			var products = context.Set<ProductEntity>();
 
@@ -86,6 +90,41 @@ namespace Shop.Api.Data.Seeders
 			}
 
 			context.SaveChanges();
+
+			#endregion
+
+			// CUSTOMER SEEDING
+			#region
+
+			var customers = context.Set<Customer>();
+
+			var customer1 = customers
+				.FirstOrDefault(c => c.Name == "John Doe");
+
+			if (customer1 == null)
+			{
+				customers.Add(new Customer
+				{
+					Name = "John Doe",
+					Email = "john.doe@example.com"
+				});
+			}
+
+			var customer2 = customers
+				.FirstOrDefault(c => c.Name == "Patrick Jane");
+
+			if (customer2 == null)
+			{
+				customers.Add(new Customer
+				{
+					Name = "Patrick Jane",
+					Email = "patrick.jane@example.com"
+				});
+			}
+
+			context.SaveChanges();
+
+			#endregion
 		}
 
 		public static async Task SeedAsync(
@@ -93,6 +132,7 @@ namespace Shop.Api.Data.Seeders
 		   CancellationToken cancellationToken)
 		{
 			// CATEGORY SEEDING
+			#region
 
 			var categories = context.Set<CategoryEntity>();
 
@@ -128,7 +168,10 @@ namespace Shop.Api.Data.Seeders
 
 			await context.SaveChangesAsync(cancellationToken);
 
+			#endregion
+
 			// PRODUCT SEEDING
+			#region 
 
 			var products = context.Set<ProductEntity>();
 
@@ -181,6 +224,45 @@ namespace Shop.Api.Data.Seeders
 			}
 
 			await context.SaveChangesAsync(cancellationToken);
+
+			#endregion
+
+			// CUSTOMER SEEDING
+			#region
+
+			var customers = context.Set<Customer>();
+
+			var customer1 = await customers
+				.FirstOrDefaultAsync(
+					c => c.Name == "John Doe",
+					cancellationToken);
+
+			if (customer1 == null)
+			{
+				customers.Add(new Customer
+				{
+					Name = "John Doe",
+					Email = "john.doe@example.com"
+				});
+			}
+
+			var customer2 = await customers
+				.FirstOrDefaultAsync(
+					c => c.Name == "Patrick Jane",
+					cancellationToken);
+
+			if (customer2 == null)
+			{
+				customers.Add(new Customer
+				{
+					Name = "Patrick Jane",
+					Email = "patrick.jane@example.com"
+				});
+			}
+
+			await context.SaveChangesAsync(cancellationToken);
+
+			#endregion
 		}
 
 	}

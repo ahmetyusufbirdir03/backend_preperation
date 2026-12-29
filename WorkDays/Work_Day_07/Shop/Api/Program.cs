@@ -3,12 +3,14 @@ using Scalar.AspNetCore;
 using Shop.Api.Data;
 using Shop.Api.Data.Seeders;
 using Shop.Api.Entities;
+using Shop.Api.Services.OrderService;
 using Shop.Api.Services.ProductServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 var connectionString = builder.Configuration
 	.GetConnectionString("Shop")
