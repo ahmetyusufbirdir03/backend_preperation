@@ -1,6 +1,6 @@
 # Backend Gelişim Programı
 
-C# ve ASP.NET Core odaklı 12 haftalık backend geliştirici eğitim programı.
+C# ve ASP.NET Core odaklı, 13 hafta ve 65 planlı iş gününden oluşan backend geliştirici eğitim programı. Öğrenme ihtiyacına göre kullanıcı onayıyla genişletilebilir.
 
 ## Proje yapısı
 

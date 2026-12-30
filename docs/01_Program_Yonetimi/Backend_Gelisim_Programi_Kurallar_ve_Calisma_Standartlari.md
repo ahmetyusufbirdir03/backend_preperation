@@ -1,8 +1,8 @@
 # Backend Gelişim Programı — Kurallar ve Çalışma Standartları
 
 **Belge türü:** Eğitim programı kararları ve yapay zekâ çalışma talimatları  
-**Sürüm:** 1.0 — 10 Aralık 2026  
-**Kapsam:** 12 haftalık C# / ASP.NET Core backend eğitimi; ana müfredat, günlük rehberler, haftalık projeler, kod değerlendirmesi, teknik mülakat ve gelişim raporları.
+**Sürüm:** 1.1 — 30 Aralık 2026  
+**Kapsam:** 13 haftalık, gerektiğinde kullanıcı onayıyla genişletilebilir C# / ASP.NET Core backend eğitimi; ana müfredat, günlük rehberler, haftalık projeler, kod değerlendirmesi, teknik mülakat ve gelişim raporları.
 
 ## 1. Bu belge nasıl kullanılmalı?
 
@@ -16,7 +16,7 @@ Bu dosya başka bir yapay zekâ sohbetine verildiğinde, aşağıdaki kurallar e
 
 ## 2. Eğitim hedefi ve temel yaklaşım
 
-- Hedef, üç ay içinde C# ve ASP.NET Core alanında güçlü bir junior backend geliştirici temeli kazanmaktır. Eğitim süresinin tek başına profesyonel yetkinliği veya işe alınmayı garanti ettiği varsayılmamalıdır.
+- Hedef, mevcut 13 haftalık ve gerektiğinde genişletilebilen programla C# ve ASP.NET Core alanında güçlü bir junior backend geliştirici temeli kazanmaktır. Eğitim süresinin tek başına profesyonel yetkinliği veya işe alınmayı garanti ettiği varsayılmamalıdır.
 - Kullanıcı yalnızca framework kullanmayı değil; bağımsız problem çözmeyi, kod tasarlamayı, veritabanı yönetmeyi, test yazmayı, hata ayıklamayı, güvenliği ve uygulamayı yayına almayı öğrenmek istemektedir.
 - Öğrenme döngüsü: **Öğrenme → küçük deneme → bağımsız uygulama → test/debugging → tekrar/değerlendirme.**
 - Temel konular derinlemesine, ileri konular ise ayrılan süre ve yeterlilik ölçüsünde işlenmelidir. Teknoloji sayısı başarı ölçütü değildir.
@@ -26,7 +26,7 @@ Bu dosya başka bir yapay zekâ sohbetine verildiğinde, aşağıdaki kurallar e
 
 ## 3. Takvim ve numaralandırma
 
-- Program 12 hafta, haftada 5 iş günü, toplam 60 planlı çalışma günüdür.
+- Güncel program 13 hafta, haftada 5 iş günü, toplam 65 planlı çalışma günüdür. 13 hafta kesin bitiş sınırı değildir; öğrenme ihtiyacına göre kullanıcı onayıyla genişletilebilir. 30 Aralık 2026 onayıyla 1–25. günler değişmeden korunur.
 - Cumartesi ve pazar program dışıdır; zorunlu çalışma yoktur.
 - Gün numarası takvim günü değil, programdaki iş günü sırasıdır.
 - Başlıkta hem toplam program günü hem de hafta içindeki sıra mutlaka yazılmalıdır.
@@ -82,7 +82,7 @@ Bu dosya başka bir yapay zekâ sohbetine verildiğinde, aşağıdaki kurallar e
 
 ## 5. Ana müfredat
 
-Aşağıdaki 12 haftalık sıra programın genel yol haritasıdır. 3–4. haftalar ayrıntılı olarak planlanmıştır; sonraki haftalar, öğrenme sonuçlarına göre gerektiğinde kullanıcıyla birlikte güncellenebilir.
+Aşağıdaki 13 haftalık sıra güncel genel yol haritasıdır. 1–25. günlerin mevcut onaylı müfredat, rehber ve gereksinimleri değişmez. 6–7. haftalar mimari ve ileri uygulama desenlerine ayrılmıştır; önceki 7–12. haftalar konu sırası korunarak 8–13. haftalara kaydırılmıştır. Gün 26–35 konu dağılımı Ana_Mufredat.md'de yer alır; ayrıntılı rehberler ve kesin araç seçimleri ilgili çalışmada belirlenir.
 
 | Hafta | Ana konu |
 |---|---|
@@ -91,13 +91,14 @@ Aşağıdaki 12 haftalık sıra programın genel yol haritasıdır. 3–4. hafta
 | 3 | SQL ve PostgreSQL: ilişkisel tasarım, sorgular, JOIN, normalization, index, transaction |
 | 4 | EF Core: DbContext, migration, ilişkiler, async CRUD, LINQ sorguları, tracking, pagination, transaction ve concurrency |
 | 5 | Authentication, Authorization, Identity, JWT ve API Security |
-| 6 | Katmanlı mimari, Clean Architecture, Design Patterns, DDD/CQRS temelleri |
-| 7 | Unit ve Integration Testing, test stratejileri, TDD, test veritabanı |
-| 8 | Redis, caching, ölçüm, sorgu performansı ve concurrency |
-| 9 | Linux, networking, Docker ve Docker Compose |
-| 10 | CI/CD, deployment, logging, monitoring ve observability |
-| 11 | Background Services, RabbitMQ, servis iletişimi ve mikroservis temelleri |
-| 12 | System Design, bitirme projesi, bağımsız yeterlilik değerlendirmesi ve teknik mülakat hazırlığı |
+| 6 | Layered/Onion/Clean Architecture, katmanlar, bağımlılıklar, Repository, Unit of Work, Service Layer, DTO ve mapping |
+| 7 | FluentValidation, Result Pattern, Response Wrapper, Global Exception Handling, ProblemDetails, DDD/CQRS temelleri ve uygun Design Patterns |
+| 8 | Unit ve Integration Testing, test stratejileri, TDD, test veritabanı |
+| 9 | Redis, caching, ölçüm, sorgu performansı ve concurrency |
+| 10 | Linux, networking, Docker ve Docker Compose |
+| 11 | CI/CD, deployment, logging, monitoring ve observability |
+| 12 | Background Services, RabbitMQ, servis iletişimi ve mikroservis temelleri |
+| 13 | System Design, bitirme projesi, bağımsız yeterlilik değerlendirmesi ve teknik mülakat hazırlığı |
 
 ### 5.1. Onaylı 3–4. hafta dağılımı
 
@@ -125,6 +126,7 @@ Ayrıntılı günlük hedefler, görevler ve kabul kriterleri için `Backend_Gel
 - 6. gün API sözleşmesi; 7. gün ürün CRUD/DTO/validation; 8. gün DI, servis ve store; 9. gün middleware, logging, hata yönetimi ve asenkron I/O. İkinci hafta sonunda gerçek tamamlanma durumu kullanıcı sonuçlarından doğrulanır.
 - Gerçek proje bağımlılığı varsa hangi dosya, sınıf veya görevin gerekli olduğunu açıkça yaz. Önceki güne ait olmayan her görev için “bağımlı değil” açıklaması ekleme.
 - Mevcut davranışların refactoring sırasında korunmasına dikkat et. Öğrenilmemiş teknolojileri sırf mimariyi büyütmek için zorunlu kılma.
+- 6–7. haftalarda Shop'u aşamalı katmanlandır; HTTP sözleşmesi, Identity/JWT, yetkilendirme/sahiplik, transaction/concurrency ve veri bütünlüğü regresyonlarını kontrol et. Desenleri öğretmek bütün desenleri eklemeyi zorunlu kılmaz; uygulama kararları gereksinimlerle gerekçelendirilir. Bkz. Ana_Mufredat.md ve Teknik_Kararlar.md.
 - Her proje aynı Shop uygulamasının uzantısı olmak zorunda değildir. Onaylanan bağımsız proje günleriyle yeni iş alanlarına geçilebilir.
 - Gerçek ödeme entegrasyonu zorunlu değildir. İlk aşamalarda simülasyon yeterlidir. Üretim güvenliği konusunda eğitim amaçlı kısayolları gerçek sistem tavsiyesi olarak sunma.
 
@@ -466,6 +468,7 @@ Dosyaları teslim etmeden önce:
 | Her görevde bağımlı/bağımsız açıklaması | Sadece gerçek bağımlılık varsa açıkça belirt |
 | Kısa, sıkıştırılmış görev açıklamaları | Tam cümleler, profesyonel gereksinimler, örnek veriler ve kabul kriterleri |
 | Yeni özelliklerin öneri aşaması | Altı ek özellik onaylandı: bağımsız proje, zorunlu/bonus, Bug Fix, Code Review, teknik mülakat, gelişim raporu |
+| 12 hafta / 60 planlı gün | 30.12.2026 onayıyla 13 hafta / 65 planlı gün; 1–25. günler ve çalışma/teslim kuralları korunur, gerektiğinde program genişletilebilir |
 
 ---
 

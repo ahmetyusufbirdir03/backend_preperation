@@ -1,6 +1,6 @@
 # Backend Gelişim Programı — Teknik Kararlar
 
-Sürüm: 1.0 | Son güncelleme: 2026-12-27
+Sürüm: 1.1 | Son güncelleme: 2026-12-30
 
 Bu kayıt gelecekteki eğitimi etkileyen teknik seçimleri içerir. Bir göreve özgü gereksinim, evrensel mimari kuralı değildir. Öneri ile onaylı kararı karıştırma.
 
@@ -22,6 +22,13 @@ Kaynak: Kurallar ve Çalışma Standartları §5 ve §5.2; 3–4. hafta onaylı 
 | TK-010 | Gerçek PostgreSQL ile FK/transaction/concurrency testi; EF InMemory bunların kanıtı değil | Gerçek sağlayıcı davranışını sınamak | 19–20. gün |
 | TK-011 | Güvenli hata eşlemesi (bilinen çatışmalar 409, beklenmeyen hata güvenli 500) | HTTP sözleşmesi ve veri güvenliği | Shop API |
 | TK-012 | Önceki çalışan sözleşmeleri refactoring sırasında koru; öğrenilmemiş mimariyi zorunlu kılma | Kapsam kontrolü | Program |
+| TK-013 | 13 hafta / 65 planlı iş günü; 1–25. günleri değiştirme, 6–7. haftayı mimari/desenlere ayır, eski 7–12. haftaları 8–13. haftaya kaydır; gerektiğinde kullanıcı onayıyla tekrar genişlet | Yeterlilik ve derin öğrenme, sabit bitiş tarihinden öncelikli | Program, 30.12.2026 |
+| TK-014 | 6. haftada Shop'u Clean Architecture yönünde aşamalı refactor et; Layered/Onion/Clean karşılaştırması, Domain/Application/Infrastructure/API/Contracts, Repository/UoW, DI, DTO ve mapping konularını öğren | Sorumluluk ve bağımlılık ayrımı; mevcut API, veri ve yetkilendirme davranışlarının korunması | Gün 26–30, 30.12.2026 |
+| TK-015 | 7. haftada FluentValidation, Generic Result, Response Wrapper, Global Exception Handling, ProblemDetails, Domain Exceptions, DDD/CQRS ve uygun tasarım desenlerini öğren; StockAccount ResponseDto deneyimini referans al | Tekrarlanan kodu azaltmak, iş kurallarını doğru modellemek ve API sözleşmesini güvenli tutmak | Gün 31–35, 30.12.2026 |
+| TK-016 | Desenleri gereksinime göre seç; Generic Repository/ek Unit of Work, AutoMapper, Specification, Strategy, Factory ve MediatR gibi yapıların tamamı zorunlu uygulama değildir | EF Core'un mevcut özelliklerini değerlendirmek, overengineering'den kaçınmak | 6–7. hafta ve sonraki refactor, 30.12.2026 |
+| TK-017 | Result/Response tasarımında Application sonucu ve HTTP eşlemesini ayırmayı öğret; gerçek HTTP status code, 201 + Location, gövdesiz 204; beklenen iş hatalarını ve beklenmeyen güvenli 500 davranışını ayır | Body içindeki durum kodunun gerçek HTTP kodunun yerine geçmesini ve gizli hata ayrıntılarının sızmasını önlemek | 7. hafta, 30.12.2026 |
+
+TK-013–017 kaynak/onay: 30 Aralık 2026 tarihli kullanıcı sohbetinde mimari/ileri desen kapsamı ve 13 haftaya genişleme onayı, ardından yönetim belgelerinin güncellenmesine izin. Bu kayıtlar gelecek eğitim planıdır; uygulamanın tamamlandığı, kesin kütüphane seçildiği veya her desenin zorunlu olduğu anlamına gelmez. Günlük konu dağılımı Ana_Mufredat.md'de; kesin proje bağımlılıkları, paket sürümleri, response şeması ve kabul kriterleri ilgili günlerde belirlenir.
 
 ## Göreve özgü onaylı gereksinimler
 
@@ -46,7 +53,7 @@ Bunlar gerçek sohbet örnekleridir; tüm proje için yeni norm veya doğrulanm�
 ## Henüz onaylı zorunlu karar olmayan öneriler
 
 - Üretim API'sinde maksimum/varsayılan pagination, metadata/sarmalayıcı, uygun index, keyset pagination: ihtiyaç ve ölçüme göre.
-- Clean Architecture, Repository/Specification Pattern, DDD/CQRS: 6. hafta kapsamına göre, mevcut CRUD'a erkenden zorunlu eklenmez.
+- 6–7. haftada öğrenilecek Clean Architecture, Repository/Specification Pattern ve DDD/CQRS kapsamı onaylandı (TK-014–016); kesin proje bağımlılıkları, hangi desenlerin gerçekten uygulanacağı ve araç/paket seçimi henüz zorunlu karar değil. Mevcut gün 1–25'e geriye dönük eklenmez.
 - 19–20. gün test gereksiniminin netleştirilmesi: gerçek sipariş concurrency çatışması ve rollback kanıtı. Önceki inceleme önerisi, henüz müfredat değişikliği değil.
 - Identity/JWT ayrıntıları, Redis, Docker, CI/CD, RabbitMQ ve observability araçlarının uygulama kararları ilgili haftalarda belirlenir.
 
