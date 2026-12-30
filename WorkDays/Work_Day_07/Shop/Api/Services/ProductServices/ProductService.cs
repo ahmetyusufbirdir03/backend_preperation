@@ -49,7 +49,8 @@ namespace Shop.Api.Services.ProductServices
 				Id = p.Id,
 				Name = p.Name,
 				Price = p.Price,
-				Category = p.Category.Name
+				Category = p.Category.Name,
+				Stock = p.Stock
 			}).ToListAsync(ct);
 
 			return response;
@@ -87,7 +88,8 @@ namespace Shop.Api.Services.ProductServices
 			{
 				Name = createDto.Name!,
 				Price = createDto.Price!.Value,
-				Category = category!
+				Category = category!,
+				Stock = createDto.Stock
 			};
 
 			await _context.AddAsync(product, ct);
@@ -99,7 +101,8 @@ namespace Shop.Api.Services.ProductServices
 				Id = product.Id,
 				Name = product.Name,
 				Price = product.Price,
-				Category = product.Category.Name
+				Category = product.Category.Name,
+				Stock = product.Stock
 			};
 			return response;
 

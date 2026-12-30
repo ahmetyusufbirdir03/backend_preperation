@@ -18,5 +18,9 @@ namespace Shop.Api.Dtos.Product
 		[StringLength(60, MinimumLength = 3)]
 		[Required]
 		public string? Category { get; set; }
+
+		[Range(0, int.MaxValue)]
+		[Required]
+		public int Stock { get; set; }
 	}
 }

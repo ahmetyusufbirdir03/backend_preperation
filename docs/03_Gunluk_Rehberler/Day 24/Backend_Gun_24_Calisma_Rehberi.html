@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24.
+Gün (5. Hafta, 4. Gün) — Role/Policy-Based Authorization, sipariş
+sahipliği ve API Security</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#192739;--muted:#58697d;--line:#dce4ed;--accent:#126d68;--soft:#e7f4f1;--code:#152235;--codeink:#e6edf7;--size:16px;--sidebar:280px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101720;--panel:#172231;--ink:#e9eff8;--muted:#a5b4c7;--line:#324155;--accent:#85d9c9;--soft:#203b3d;--code:#0d1520;--codeink:#e6edf7}
+*{box-sizing:border-box}html{font-size:var(--size);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 'Segoe UI',system-ui,sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--accent);text-underline-offset:3px}button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.45rem .75rem}button:hover,a.navitem:hover,.schedule:hover{background:var(--soft)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:default}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);min-height:66px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--panel);border-radius:9px;font-family:monospace;font-weight:bold}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:600}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}.controls button{font-size:.84rem}.size-status{font-size:.75rem;color:var(--muted);min-width:2.6rem;text-align:center}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;padding:22px 14px 25px 20px;border-right:1px solid var(--line)}.navlabel{font-size:.67rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:14px 10px 7px}.navitem{display:flex;gap:10px;padding:9px 10px;text-decoration:none;color:var(--ink);font-size:.83rem;line-height:1.35;border-radius:7px;margin:2px 0;align-items:flex-start}.navindex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.71rem;min-width:1.25rem;padding-top:2px}.navitem small{display:block;font-size:.69rem;color:var(--muted);margin-top:4px}.navitem[aria-current=page]{background:var(--soft);font-weight:650;color:var(--accent)}main{min-width:0;padding:35px clamp(20px,4vw,65px) 55px;max-width:1080px;width:100%;margin:auto}.screen{background:var(--panel);padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #00000005}.screen[hidden]{display:none}.eyebrow{color:var(--accent);font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase}h1{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.17;letter-spacing:-.04em;margin:.6rem 0 1rem}h2{font-size:1.23rem;line-height:1.35;letter-spacing:-.02em;margin:2rem 0 .7rem}p{margin:.5rem 0 1rem}.lede,.hero p{color:var(--muted);font-size:1.05rem;max-width:70ch}.hero{padding:0 0 1rem;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.6rem 0 .4rem}.metrics div{border-left:2px solid var(--accent);padding-left:12px}.metrics small{display:block;font-size:.69rem;letter-spacing:.06em;color:var(--muted);font-weight:700}.metrics strong{display:block;font-size:1.2rem;line-height:1.3;margin-top:.2rem}.schedulelist{border:1px solid var(--line);border-radius:10px;overflow:hidden}.schedule{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1.2rem;align-items:center;gap:10px;padding:11px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}.schedule:last-child{border-bottom:0}.schedule small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}.schedule strong{font-size:.95rem;font-weight:600}.schedule .time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}.schedule .arrow{color:var(--accent);font-size:1.1rem}.schedule.break{color:var(--muted);background:var(--bg);font-size:.85rem;padding-top:8px;padding-bottom:8px}.reference-links{display:flex;flex-wrap:wrap;gap:16px;margin:1.5rem 0;font-size:.85rem}.muted,.budget{color:var(--muted);font-size:.83rem}.budget{font-variant-numeric:tabular-nums;margin-bottom:14px}.resource{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:10px 0}.resource .eyebrow{font-size:.66rem}.resource a{font-weight:650;line-height:1.4;display:inline-block}.resource p{color:var(--muted);font-size:.86rem;margin:.2rem 0 0}ul,ol{padding-left:1.4rem;margin:.6rem 0 1rem}li{padding-left:.2rem;margin:.5rem 0}li::marker{color:var(--accent)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin:1rem 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:.75rem .9rem;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;color:var(--ink)}tr:last-child td{border-bottom:0}td:first-child{font-weight:550;width:37%}code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em}p code,li code,td code{background:var(--soft);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}.code{background:var(--code);color:var(--codeink);border-radius:10px;overflow:hidden;margin:1rem 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid #ffffff20;color:#b7c7db;font-size:.73rem;letter-spacing:.04em}.copy{border-color:#ffffff30;color:#e6edf7;background:transparent;font-size:.75rem;padding:3px 9px}.copy:hover{background:#ffffff15}.code pre{margin:0;overflow:auto;padding:16px 18px;line-height:1.65;tab-size:4;font-size:.9rem}.code code{font-size:inherit}.tok-str{color:#bce3a0}.tok-key{color:#aebdff}.tok-num{color:#ffcc92}.tok-comment{color:#9bb0bd}.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--soft);border-radius:0 7px 7px 0;margin:1rem 0;font-size:.9rem}.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.pager a{display:block;text-decoration:none;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.88rem}.pager a[aria-disabled=true]{visibility:hidden}.pager a:hover{background:var(--soft)}.pagecount{color:var(--muted);font-size:.77rem;text-align:center}.mobile-nav{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){:root{--sidebar:215px}header{padding:10px 14px}.sidebar{padding:12px 8px}.layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}main{padding:20px 15px}.screen{padding:24px}.schedule{grid-template-columns:6.7rem minmax(0,1fr) 1rem;padding:10px}.metrics{gap:7px}.metrics strong{font-size:1rem}}
+@media(max-width:650px){header{position:relative;flex-wrap:wrap}.layout{display:block}.sidebar{display:none;position:relative;top:auto;height:auto;max-height:55vh;border-bottom:1px solid var(--line);border-right:0}.sidebar.open{display:block}.mobile-nav{display:inline-block}.brand{font-size:.9rem}main{padding:12px}.screen{padding:18px;border-radius:10px}.schedule{grid-template-columns:6.2rem minmax(0,1fr) .8rem;gap:6px}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:center;gap:10px}.metrics strong{margin:0}.pager a{font-size:.78rem;padding:8px}.pagecount{font-size:.7rem}h1{font-size:1.8rem}}
+@media print{header,.sidebar,.pager,.copy{display:none!important}.layout{display:block}main{padding:0;max-width:none}.screen,.screen[hidden]{display:block!important;box-shadow:none;border:0;padding:0;break-before:page}.screen:first-child{break-before:auto}body{background:white;color:black}.code{print-color-adjust:exact}a{color:#126d68}}
+
+/* ==== Visual refresh: GitHub One Dark-like theme ==== */
+:root{--success:#3fb950;--warn-bg:#3a2f06;--warn-border:#d29922;--warn-text:#f2cc60;--danger-bg:#3b1516;--danger-border:#f85149;--danger-text:#ffb3ad;--blue-bg:#0d2238;--blue-border:#58a6ff;--blue-text:#dce6f2}
+html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--soft:#11161c;--code:#0b0f14;--codeink:#e6edf3}
+html[data-theme=light]{color-scheme:light;--bg:#f6f8fa;--panel:#ffffff;--ink:#1f2328;--muted:#59636e;--line:#d0d7de;--accent:#0969da;--soft:#eff6ff;--code:#111827;--codeink:#e6edf3}
+a{color:var(--success)}
+a:hover{text-decoration:underline}
+.mark{background:#21262d;color:#f0f6fc;border:1px solid var(--line)}
+.controls button{background:var(--panel);border-color:var(--line)}
+.navitem[aria-current=page]{background:rgba(88,166,255,.12);color:var(--ink)}
+.navitem:hover,.schedule:hover,button:hover,.pager a:hover{background:rgba(88,166,255,.08)}
+.metrics div{border-left:3px solid var(--accent)}
+th{background:rgba(88,166,255,.10)}
+p code,li code,td code{background:rgba(88,166,255,.10);border:1px solid var(--line)}
+.resource{background:rgba(88,166,255,.10);border:1px solid var(--blue-border);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.resource .eyebrow{color:var(--accent)}
+.resource a{color:var(--success)}
+.note{border:1px solid var(--warn-border);border-left:4px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;color:var(--ink);padding:14px 16px}
+.note .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;margin-bottom:.45rem;color:var(--warn-text)}
+.note.danger{background:var(--danger-bg);border-color:var(--danger-border);border-left-color:var(--danger-border)}
+.note.danger .tag{color:var(--danger-text)}
+.note.optional{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:var(--blue-border)}
+.note.optional .tag{color:#8cc8ff}
+.note p:last-child{margin-bottom:0}
+.codebar{background:#0d1117}
+.copy{border-color:#30363d;background:#161b22}
+.copy:hover{background:#21262d}
+.hero{border-bottom-color:var(--line)}
+.schedule.break{background:rgba(255,255,255,.02)}
+
+
+html[data-theme=light]{--success:#176b35;--warn-bg:#fff8db;--warn-border:#a77a0b;--warn-text:#795600;--danger-bg:#ffebe9;--danger-border:#cf222e;--danger-text:#9d1620;--blue-bg:#eaf4ff;--blue-border:#3778bb;--blue-text:#1f2328}html[data-theme=light] .note.optional .tag{color:#165a9f}.note .tag{display:block}.resource p:first-child{margin-top:0}.resource p{color:var(--ink)}.resource a{color:var(--success)}.navitem[aria-current=page]{border-left:2px solid var(--accent)} .reference-links a{color:var(--success)}
+.screen h3{font-size:1.08rem;margin:1.65rem 0 .65rem;line-height:1.35}.resource .eyebrow{margin-bottom:.4rem}.resource p{margin:.35rem 0}.screen li{margin:.55rem 0}.screen .note p{margin:.4rem 0 0}.screen h2,.screen h3{scroll-margin-top:90px}.screen .tablewrap td:first-child{width:auto}.screen .tablewrap{overflow-x:auto}.screen a{overflow-wrap:anywhere}.screen .code pre{white-space:pre;overflow:auto}.resource a:visited{color:var(--success)}
+
+.screen { overflow-wrap:anywhere; min-width:0; }
+.screen h1 { overflow-wrap:break-word; }
+.screen .schedulelist { margin:1rem 0; }
+.screen .schedule strong { font-size:.94rem; }
+.screen .schedule .time { white-space:nowrap; }
+.screen .schedule.break { padding-block:10px; }
+.screen .tablewrap table { min-width: min(100%, 28rem); }
+.screen .tablewrap td,.screen .tablewrap th {overflow-wrap:normal;}
+.screen pre,.screen pre code {overflow-wrap:normal;word-break:normal;}
+.screen .codebar { flex-wrap:wrap; gap:8px; }
+@media(max-width:400px){ .screen {padding:13px} .schedule{grid-template-columns:5.7rem minmax(0,1fr) .75rem; padding:9px 7px} .schedule .time{font-size:.75rem} .schedule strong{font-size:.8rem} .pager a{padding:7px} }
+</style></head><body><header><a class="brand" href="#program"><span class="mark">&lt;/&gt;</span><span>Backend Academy<small>GÜN 24 / 5. HAFTA · 4. GÜN</small></span></a><div class="controls"><button aria-controls="sidebar" aria-expanded="false" class="mobile-nav" id="menubtn">Menü</button><button aria-label="Temayı değiştir" id="theme">☀ Açık tema</button><button aria-label="Yazıyı küçült" id="smaller">A−</button><span aria-live="polite" class="size-status" id="size-status">100%</span><button aria-label="Yazıyı büyüt" id="larger">A+</button><button aria-label="Yazı boyutunu sıfırla" id="reset-size">↺</button></div></header><div class="layout"><nav aria-label="Konu menüsü" class="sidebar" id="sidebar"><div class="navlabel">GÜNÜN ROTASI</div><a class="navitem" href="#program"><span class="navindex">⌂</span><span>Günlük program</span></a><a class="navitem" href="#topic-1"><span class="navindex">01</span><span>Roller, policy ve kaynak sahipliği<small>09.00–10.00</small></span></a><a class="navitem" href="#topic-2"><span class="navindex">02</span><span>G01 — Endpoint yetkilendirmesi<small>10.20–11.10</small></span></a><a class="navitem" href="#topic-3"><span class="navindex">03</span><span>G02 — Sipariş oluşturma sahipliği<small>11.10–12.00</small></span></a><a class="navitem" href="#topic-4"><span class="navindex">04</span><span>G03 — Güvenli sipariş listeleme ve detay<small>13.00–14.00</small></span></a><a class="navitem" href="#topic-5"><span class="navindex">05</span><span>G04 — Güvenlik, test ve hata düzeltme<small>14.00–15.00</small></span></a><a class="navitem" href="#git"><span class="navindex">06</span><span>Git ve teslim<small>15.20–15.30</small></span></a><a class="navitem" href="#exam"><span class="navindex">07</span><span>Gün sonu sınavı<small>15.30–16.00</small></span></a><div class="navlabel">BAŞVURU</div><a class="navitem" href="#glossary"><span class="navindex">08</span><span>Kavram sözlüğü</span></a><a class="navitem" href="#pitfalls"><span class="navindex">09</span><span>Sık yapılan hatalar</span></a><a class="navitem" href="#algorithm"><span class="navindex">10</span><span>LeetCode 49 — Group Anagrams</span></a></nav><main><section class="screen" id="program"><div class="hero"><h1 id="24-gün-5-hafta-4-gün--rolepolicy-based-authorization-sipariş-sahipliği-ve-api-security">24.
+Gün (5. Hafta, 4. Gün) — Role/Policy-Based Authorization, sipariş
+sahipliği ve API Security</h1>
+<p><strong>Planlı tarih:</strong> 31 Aralık 2026, Perşembe · C# / .NET
+10 · 5 sa 20 dk net çalışma · Video: 13 dk 13 sn.</p>
+<p><strong>Günün hedefi:</strong> Geçerli token'ı sadece kullanıcının
+yetkisine ve ait olduğu kaynağa erişimi sağlayacak biçimde kullanmak;
+mevcut sipariş servisinde istemci tarafından belirlenen CustomerId
+açığını kaldırmak, rol ve kaynak sahipliği testleriyle bunu
+kanıtlamak.</p>
+</div><h2 id="günlük-program">Günlük program</h2>
+<div class="schedulelist"><div class="schedule break"><span class="time">Saat</span><span class="">Çalışma</span><span></span></div><div class="schedule break"><span class="time">08.00–09.00</span><span>Uyanış, kahvaltı ve kişisel hazırlık</span><span class="arrow" aria-hidden="true" data-ui="true"></span></div><a class="schedule" href="#topic-1"><span class="time">09.00–10.00</span><strong>Roller, policy ve kaynak sahipliği</strong><span class="arrow" aria-hidden="true" data-ui="true">→</span></a><div class="schedule break"><span class="time">10.00–10.20</span><span>Mola</span><span class="arrow" aria-hidden="true" data-ui="true"></span></div><a class="schedule" href="#topic-2"><span class="time">10.20–11.10</span><strong>G01 — Endpoint yetkilendirmesi</strong><span class="arrow" aria-hidden="true" data-ui="true">→</span></a><a class="schedule" href="#topic-3"><span class="time">11.10–12.00</span><strong>G02 — Sipariş oluşturma sahipliği</strong><span class="arrow" aria-hidden="true" data-ui="true">→</span></a><div class="schedule break"><span class="time">12.00–13.00</span><span>Öğle molası</span><span class="arrow" aria-hidden="true" data-ui="true"></span></div><a class="schedule" href="#topic-4"><span class="time">13.00–14.00</span><strong>G03 — Güvenli sipariş listeleme ve detay</strong><span class="arrow" aria-hidden="true" data-ui="true">→</span></a><a class="schedule" href="#topic-5"><span class="time">14.00–15.00</span><strong>G04 — Güvenlik, test ve hata düzeltme</strong><span class="arrow" aria-hidden="true" data-ui="true">→</span></a><div class="schedule break"><span class="time">15.00–15.20</span><span>Mola</span><span class="arrow" aria-hidden="true" data-ui="true"></span></div><a class="schedule" href="#git"><span class="time">15.20–15.30</span><strong>Git ve teslim</strong><span class="arrow" aria-hidden="true" data-ui="true">→</span></a><a class="schedule" href="#exam"><span class="time">15.30–16.00</span><strong>Gün sonu sınavı</strong><span class="arrow" aria-hidden="true" data-ui="true">→</span></a><div class="schedule break"><span class="time">16.00 sonrası</span><span>Paydos</span><span class="arrow" aria-hidden="true" data-ui="true"></span></div></div><p>Net: 60 + 50 + 50 + 60 + 60 + 10 + 30 = <strong>320 dk</strong>.
+Video süresi yayımlanan bölüm sınırlarından hesaplandı; oynatım
+doğrulanmadı. Bro Code ve resmi .NET video kaynaklarında aynı bölüm
+ayrıntısıyla uygun aralık seçilemedi; kısa sınırlı video ve güncel resmi
+yazılı belgeler birlikte kullanılacak.</p>
+<div class="reference-links" data-ui="true"><a href="#glossary">Kavram sözlüğü →</a><a href="#pitfalls">Sık yapılan hatalar →</a><a href="#algorithm">İsteğe bağlı algoritma →</a></div></section><section class="screen" id="topic-1" hidden=""><h1 id="roller-policy-ve-kaynak-sahipliği">Roller, policy ve kaynak
+sahipliği</h1>
+<p><strong>09.00–10.00 · Öğrenme</strong></p>
+<p><strong>Çalışma sırası:</strong> 14 dk video/duraklatma (gerçek
+izleme 13:13), 16 dk resmi okuma, 25 dk kavram ve öğretici örnek, 5 dk
+endpoint kararlarını tekrar et.</p>
+<aside class="resource">
+<p class="eyebrow"><strong>Video · CodAffection · EN</strong></p>
+<p><a href="https://www.youtube.com/watch?v=1OymLsIC3ms&amp;t=6827s" target="_blank" rel="noopener noreferrer">ASP.NET
+Core API with JWT - Authentication &amp; Authorization</a> —
+01:53:47–02:07:00 · <strong>13:13</strong>. Basics of Authorization ve
+Authorize Attribute bölümleri (01:53:47–02:03:14 = 9:27,
+02:03:14–02:07:00 = 3:46). 2025 örneği SQL Server ve önceki .NET
+kullanımı içerebilir; mevcut .NET 10 claim mapping ve PostgreSQL
+kuralları esas. Videodan sonra DB veya token altyapısını yeniden
+kurma.</p>
+</aside>
+<aside class="resource">
+<p class="eyebrow"><strong>Yazılı kaynak · EN · 16 dk</strong></p>
+<p><a href="https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-10.0" target="_blank" rel="noopener noreferrer">Microsoft
+— Role-based authorization</a> (role checks); <a href="https://learn.microsoft.com/aspnet/core/security/authorization/policies?view=aspnetcore-10.0" target="_blank" rel="noopener noreferrer">Microsoft
+— Policy-based authorization</a> (policy registration, fallback); <a href="https://learn.microsoft.com/en-us/aspnet/core/security/authorization/resource-based?view=aspnetcore-10.0" target="_blank" rel="noopener noreferrer">Microsoft
+— Resource-based authorization</a> (resource authorization).</p>
+</aside>
+<h3 id="konu-anlatımı">Konu anlatımı</h3>
+<p>Role-based authorization, kimliğin hangi rol üyeliklerine sahip
+olduğunu kontrol eder. Policy-based authorization ise bir veya birden
+fazla yetki koşulunu isimlendirerek endpoint'in niyetini açıkça ifade
+eder. Örneğin bir politika authentication ve belirli bir claim şartını
+birlikte içerebilir. Aynı policy içindeki gereksinimler birlikte
+karşılanmalıdır; bir RequireRole çağrısında birden çok rol seçenek
+olabilir.</p>
+<p>Endpoint seviyesindeki policy "kimler sipariş okuyabilir?" sorusunu
+çözer. Kaynak seviyesinde "bu kullanıcı bu siparişi okuyabilir mi?"
+ayrıca cevaplanmalıdır. Yalnız [Authorize(Roles = "Customer")] koymak
+bütün müşteri siparişlerinin gizliliğini sağlamaz.</p>
+<h3 id="öğretici-örnek--farklı-iş-alanı">Öğretici örnek — farklı iş
+alanı</h3>
+<div class="code"><div class="codebar" data-ui="true"><span>C#</span><button class="copy" type="button">Kopyala</button></div><pre class="csharp"><code>// Kurs API'si için örnek; Shop görevlerinin çözümü değil.
+builder.Services.AddAuthorization(options =&gt;
+{
+    options.AddPolicy("PublishCourse", policy =&gt;
+        policy.RequireAuthenticatedUser().RequireRole("Instructor"));
+});</code></pre>
+</div><p>Bir kursu yayınlama policy'sini action attribute ile seçebilirsin.
+Fakat eğitmen yalnız kendi kursunu düzenleyebiliyorsa kaynak kaydını
+güvenilir eğitmen kimliğine bağlayacak ek kontrol gerekir. ASP.NET Core
+IAuthorizationService ile requirement/handler yazmak, karmaşık kurallar
+için alternatif olabilir. Bu haftada gerçek sorgunun müşteri ID'si ile
+kısıtlanması yeterli ve daha öğreticidir; özel handler şart değil.</p>
+<div class="tablewrap" role="region" aria-label="Tablo" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Yaklaşım</th>
+<th>Kullanım yeri</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>[Authorize]</td>
+<td>Geçerli kimlik gerektiren uç</td>
+</tr>
+<tr class="even">
+<td>[AllowAnonymous]</td>
+<td>Bilinçli olarak public yapılan action</td>
+</tr>
+<tr class="odd">
+<td>[Authorize(Roles = "Admin")]</td>
+<td>Yalnız yönetici işlemi</td>
+</tr>
+<tr class="even">
+<td>[Authorize(Policy = "...")]</td>
+<td>Merkezi, isimlendirilmiş iş yetkisi</td>
+</tr>
+<tr class="odd">
+<td>Scoped service ile sahiplik</td>
+<td>Liste/detay/sipariş oluşturma; gerçek DB verisiyle sınır</td>
+</tr>
+<tr class="even">
+<td>Fallback policy</td>
+<td>Yeni endpoint'te metadata unutulsa da kimlik gereksinimi</td>
+</tr>
+</tbody>
+</table>
+</div><p>Broken Object Level Authorization (BOLA), istemcinin bir ID'yi
+değiştirerek sahip olmadığı kaynağa erişebilmesidir. Broken Function
+Level Authorization, müşterinin admin endpoint'ini çağırabilmesidir.
+Bunlar sırf UI'da buton gizleyerek çözülemez; API her istekte
+denetlemelidir.</p>
+</section><section class="screen" id="topic-2" hidden=""><h1 id="g01--endpoint-yetkilendirmesi">G01 — Endpoint
+yetkilendirmesi</h1>
+<p><strong>10.20–11.10 · Kodlama ve ilk test · 50 dk</strong></p>
+<p><strong>Çalışma sırası:</strong> 10 dk matrisi kodla eşleştir, 30 dk
+policy/attribute, 10 dk ürün yönetimi HTTP kontrolü.</p>
+<aside class="note danger">
+<p class="tag"><strong>Kritik — 23. gün gereklidir</strong></p>
+<p>Bearer validation, sub/role claim mapping ve login hazır olmalı.
+Product ve Order yazma uçlarını korumasız bırakma. Dünkü deny-all geçiş
+kuralını sadece ilgili nihai koruma tamamlandıkça kaldır.</p>
+</aside>
+<h3 id="görev-tanımı">Görev tanımı</h3>
+<p>Program.cs'deki authorization ayarlarını düzenle. AuthController
+register/login ve ProductsController GET action'ları [AllowAnonymous];
+admin ürün yazmaları role-based. POST orders için Customer rolü
+gerektiren named policy (öneri: CreateOwnOrder), GET orders için
+Customer veya Admin rolü gerektiren named policy (öneri: ReadOrders).
+Fallback authenticated user korunur. Her action'da gereksinimi kontrol
+et; [AllowAnonymous] yanlışlıkla bütün controller üzerinde admin
+korumasını ezmemeli.</p>
+<div class="tablewrap" role="region" aria-label="Tablo" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Uç</th>
+<th>Anonim</th>
+<th>Customer</th>
+<th>Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>POST /api/auth/register</td>
+<td>İzinli</td>
+<td>İzinli</td>
+<td>İzinli</td>
+</tr>
+<tr class="even">
+<td>POST /api/auth/login</td>
+<td>İzinli</td>
+<td>İzinli</td>
+<td>İzinli</td>
+</tr>
+<tr class="odd">
+<td>GET /api/products</td>
+<td>İzinli</td>
+<td>İzinli</td>
+<td>İzinli</td>
+</tr>
+<tr class="even">
+<td>GET /api/products/{id}</td>
+<td>İzinli</td>
+<td>İzinli</td>
+<td>İzinli</td>
+</tr>
+<tr class="odd">
+<td>POST /api/products/AddProduct</td>
+<td>401</td>
+<td>403</td>
+<td>İzinli</td>
+</tr>
+<tr class="even">
+<td>PUT /api/products/{id}</td>
+<td>401</td>
+<td>403</td>
+<td>İzinli</td>
+</tr>
+<tr class="odd">
+<td>DELETE /api/products/{id}</td>
+<td>401</td>
+<td>403</td>
+<td>İzinli</td>
+</tr>
+<tr class="even">
+<td>POST /api/orders</td>
+<td>401</td>
+<td>Kendi adına</td>
+<td>403</td>
+</tr>
+<tr class="odd">
+<td>GET /api/orders</td>
+<td>401</td>
+<td>Kendi kayıtları</td>
+<td>Tümü</td>
+</tr>
+<tr class="even">
+<td>GET /api/orders/{id}</td>
+<td>401</td>
+<td>Kendi kaydı, yabancı 404</td>
+<td>Tümü</td>
+</tr>
+</tbody>
+</table>
+</div><p>Public register çağıran Admin token'ı bile yeni hesabın Admin
+olmasını sağlamaz. Admin hesabı Customer rolüne sahip değil; sipariş
+açamaz. CreateOwnOrder policy rolü kontrol eder; Customer eşlemesi
+service tarafından ayrıca doğrulanır. ReadOrders için rol OR; aynı
+action'a iki ayrı tek-rol gereksinimi ekleyip istemeden AND şartı
+oluşturma. Mevcut route'ları değiştirme; AddProduct ayrı rotadır.</p>
+<h3 id="kabul-kriterleri">Kabul kriterleri</h3>
+<ul>
+<li>Tokensız ürün listeleme ve ürün detayında önceki sözleşme
+korunur.</li>
+<li>Tokensız ürün POST, PUT ve DELETE 401; Customer token ile 403; DB
+değişmemeli.</li>
+<li>Admin token ile valid ürün POST 201 + Location, PUT/DELETE mevcut
+204/404/409 iş akışını korur. Ürün silme FK ve concurrency 409 halen
+çalışır.</li>
+<li>Sipariş action'larında policy yerleştirilmiş olmalı; sahiplik
+kontrolleri bitene dek geçici deny-all ek korumasını kaldırma.</li>
+</ul>
+</section><section class="screen" id="topic-3" hidden=""><h1 id="g02--sipariş-oluşturma-sahipliği">G02 — Sipariş oluşturma
+sahipliği</h1>
+<p><strong>11.10–12.00 · Kodlama · 50 dk</strong></p>
+<p><strong>Çalışma sırası:</strong> 10 dk güvenli sözleşme/actor, 30 dk
+application/service değişikliği, 10 dk kritik olumsuz test.</p>
+<h3 id="görev-tanımı-1">Görev tanımı</h3>
+<p>CreateOrderRequestDto'dan CustomerId kaldır.
+OrderService.CreateOrderAsync artık CustomerId'yi request'ten değil
+doğrulanmış principal'dan elde edilen, güvenli bir uygulama içi kimlik
+bilgisiyle çözmeli. Controller, doğrulanmış sub ve rol bilgisini
+ClaimsPrincipal'dan alır; gerekirse scoped CurrentUserContext benzeri
+küçük bileşen seç. Sipariş business logic service'de kalır. Servise
+güvenilir actor bilgisi geçir; client DTO'sundan actor parametresi bind
+etme, query/header üzerinden kullanıcı seçtirme. IsAdmin gibi çözülmüş
+rol bilgisi de yalnız principal'dan gelir.</p>
+<p>Service, ApplicationUserId == doğrulanmış sub koşuluyla Customer
+kaydını DB'de bulur. Eksik/bozuk sub authentication aşamasında 401
+olmalı; geçerli Customer token ancak artık ilişki yoksa 403, kayıt yok
+diye istemcinin sağladığı müşteri ID'sine fallback yapma. Admin POST
+zaten 403. İlişkinin unique DB kısıtı korunur.</p>
+<h3 id="yeni-sözleşme">Yeni sözleşme</h3>
+<div class="code"><div class="codebar" data-ui="true"><span>HTTP</span><button class="copy" type="button">Kopyala</button></div><pre class="http"><code>POST https://localhost:&lt;HTTPS_PORT&gt;/api/orders
+Authorization: Bearer &lt;ayse-tokeni&gt;
+Content-Type: application/json
+
+{
+  "orderItems": [
+    { "productId": 5, "quantity": 2 }
+  ]
+}</code></pre>
+</div><p>Ürün ID'si örnektir; gerçek ID'yi ürün GET sonucundan al. Fiyatı
+örnekteki istemci belirlemez; ürünün DB fiyatı 250 ve miktar 2 ise
+beklenen örnek response:</p>
+<div class="code"><div class="codebar" data-ui="true"><span>JSON</span><button class="copy" type="button">Kopyala</button></div><pre class="json"><code>{
+  "id": 42,
+  "total": 500,
+  "createdAt": "2026-12-31T10:00:00Z",
+  "customerId": 7,
+  "customerName": "Ayşe Deneme",
+  "orderItems": [
+    { "productName": "Mouse", "quantity": 2, "unitPrice": 250 }
+  ]
+}</code></pre>
+</div><p>201 Created ve Location mevcut GET /api/orders/{id} adresine.
+Response alanlarını mevcut sözleşmeyle uyumlu tut, istemcinin ihtiyacı
+olmayan yeni alan ekleme, IdentityId/email/hash/token içerme. CustomerId
+response'ta sadece yetkili kayıt için mevcut sözleşme olarak kalabilir;
+oluşturma gövdesinde kabul edilmez. Eski request sözleşmesinin bu alanı
+kaldırması bilinçli güvenlik değişikliğidir.</p>
+<h3 id="i̇ş-kuralları">İş kuralları</h3>
+<ul>
+<li>Sipariş request DTO'su ve satır DTO'sunda
+JsonUnmappedMemberHandling.Disallow ile CustomerId, UnitPrice, Total,
+Role gibi sözleşme dışı alanlar 400 olsun; uygulama genelindeki diğer
+DTO davranışlarını rastgele değiştirme.</li>
+<li>Boş liste, tekrarlı/eksik/pozitif olmayan productId veya quantity,
+bilinmeyen ürün 400. Yetersiz stok ve concurrency 409.</li>
+<li>UnitPrice DB'den snapshot, stock yalnız DB verisiyle değiştirilir.
+Tek SaveChangesAsync(ct); xmin elle yenilenmez. İlişki çözümü ve sipariş
+stok işlemleri scoped context'te.</li>
+<li>Servis sonucunu null/uygun domain veya application result ile ayır;
+expected authorization failure'ı 500 olarak döndürme. Hata ayrıntısı
+diğer müşterinin verisini içermesin.</li>
+</ul>
+<div class="tablewrap" role="region" aria-label="Tablo" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Kabul</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A geçerli kendi tokenı ile POST</td>
+<td>201; Order.CustomerId == A'nın DB Customer.Id</td>
+</tr>
+<tr class="even">
+<td>A request'e B.CustomerId koyar</td>
+<td>400; sipariş ve stok değişmez</td>
+</tr>
+<tr class="odd">
+<td>A satıra unitPrice veya total ekler</td>
+<td>400; veri değişmez</td>
+</tr>
+<tr class="even">
+<td>Admin POST</td>
+<td>403; sipariş yok</td>
+</tr>
+<tr class="odd">
+<td>Eşlemesi artık olmayan Customer</td>
+<td>403; sipariş yok</td>
+</tr>
+<tr class="even">
+<td>Stok yetersiz</td>
+<td>409, hiçbir kısmi yazma yok</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" id="topic-4" hidden=""><h1 id="g03--güvenli-sipariş-listeleme-ve-detay">G03 — Güvenli sipariş
+listeleme ve detay</h1>
+<p><strong>13.00–14.00 · Kodlama ve iki hesap kontrolü · 60
+dk</strong></p>
+<p><strong>Çalışma sırası:</strong> 10 dk data scope tasarımı, 30 dk
+service/controller, 20 dk iki müşteri ve Admin HTTP testi.</p>
+<h3 id="görev-tanımı-2">Görev tanımı</h3>
+<p>Mevcut IOrderService, OrderService.GetOrdersAsync ve
+GetOrderByIdAsync imzalarını, güvenilir kullanıcı bağlamını taşıyacak
+biçimde güncelle. ReadOrders policy'den geçen Admin tüm siparişleri
+görebilir. Customer yalnız kendi siparişlerini görebilir. Sahiplik
+kontrolünü mümkünse SQL sorgusunun parçası olarak uygula: Customer
+kimliğine göre scope, id'ye göre detail filtrelemesi, daha sonra
+projection. A'nın siparişini almak için B'ye ait kaydı getirip
+response'ta gizleme; zaten sorguya sokma.</p>
+<div class="code"><div class="codebar" data-ui="true"><span>Text</span><button class="copy" type="button">Kopyala</button></div><pre class="text"><code>Principal (sub, role) → müşteri eşlemesi (DB) veya admin scope
+                     → izinli IQueryable → id/diğer filtreler → DTO → response</code></pre>
+</div><p>Bu taslak akıştır, sorgu kodunu bağımsız yaz. Scoped service'de
+tekrar eden aktör çözümünü küçük bir private yardımcı yöntem veya ayrı
+sınıfla paylaşabilirsin. Role claim haritalamasını doğru test et.
+AsNoTracking, projection ve CancellationToken'ları koru. Response mevcut
+CreatedAt, Total, CustomerName ve OrderItemResponseDto
+ProductName/Quantity/UnitPrice sözleşmesini koruyacak; stok ve fiyat
+bağımsızlığını bozmamalı.</p>
+<h3 id="test-verileri-ve-örnekler">Test verileri ve örnekler</h3>
+<ul>
+<li>A ve B'yi register ile oluştur, gerçek müşteri ve kullanıcı
+ID'lerini test fixture'dan doğrula. Farklı siparişler oluştur, sipariş
+ID'lerini 201 response ve Location'dan al. Örnek ID 42 ve 43, gerçek ID
+olmayabilir.</li>
+<li>Admin hesabı kontrollü seed ile hazır; Admin B'nin siparişi dahil
+tüm kayıtları okuyabilir.</li>
+<li>Eski linklenmemiş seed müşteri siparişleri Admin tarafından
+görülebilir; yeni public register e-posta benzerliğinden onları
+devralamaz.</li>
+</ul>
+<div class="tablewrap" role="region" aria-label="Tablo" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>HTTP senaryo</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A GET /api/orders</td>
+<td>200; yalnız A'nın siparişleri</td>
+</tr>
+<tr class="even">
+<td>A GET /api/orders/42 (A'nın)</td>
+<td>200; doğru detay</td>
+</tr>
+<tr class="odd">
+<td>A GET /api/orders/43 (B'nin)</td>
+<td>404; B'nin adı/ID/tutarı görünmez</td>
+</tr>
+<tr class="even">
+<td>A GET /api/orders/{olmayanId}</td>
+<td>404; yabancı kayıttan ayırt edici hata yok</td>
+</tr>
+<tr class="odd">
+<td>B GET A'nın siparişi</td>
+<td>404</td>
+</tr>
+<tr class="even">
+<td>Yeni Customer hiç sipariş yok</td>
+<td>200 + []</td>
+</tr>
+<tr class="odd">
+<td>Admin GET liste ve B detayı</td>
+<td>200; tüm siparişler / yetkili detay</td>
+</tr>
+<tr class="even">
+<td>Tokensız veya geçersiz token</td>
+<td>401; sorgu/response ile veri sızıntısı yok</td>
+</tr>
+</tbody>
+</table>
+</div><p>Kritik: GetOrderByIdAsync'de yalnız id ile sorguyu bırakırsan liste
+filtrelense bile BOLA devam eder. İki uç aynı yetki sınırını kullanmalı.
+G02 ve G03 tamamlandığında sipariş uçlarındaki geçici deny-all policy'yi
+kaldırıp onaylı policy ve sahiplik ile değiştir; testsiz "güvenli"
+olarak işaretleme.</p>
+</section><section class="screen" id="topic-5" hidden=""><h1 id="g04--güvenlik-test-ve-hata-düzeltme">G04 — Güvenlik, test ve
+hata düzeltme</h1>
+<p><strong>14.00–15.00 · Uygulama ve regresyon · 60 dk</strong></p>
+<p><strong>Çalışma sırası:</strong> 15 dk güvenlik incelemesi, 30 dk
+HTTP/xUnit kritik testleri, 15 dk bug fix ve karşılaştırma.</p>
+<h3 id="güvenlik-kontrolü">Güvenlik kontrolü</h3>
+<ul>
+<li>Authentication ve authorization middleware doğru sırada. Dev lab
+endpoint/seed production'da kapalı; HTTPS ilk çağrıda kullanılır.
+Swagger/Scalar sadece development; gerçek credential örneği dokümana
+konmaz.</li>
+<li>Request/response loglarının password, Authorization header, JWT,
+hash, connection string ve stack trace taşımadığına bak. Yalnız teknik
+olay türü ve correlation ID gibi hassas olmayan veriler. Exception
+handler güvenli ProblemDetails üretsin.</li>
+<li>Bir kullanıcı ya da admin hesabı silindiğinde/değiştiğinde önceden
+verilmiş token süre sonuna dek geçerli olabilir. Customer sahiplik
+çözümü DB mapping'i kontrol eder; Admin rolü token'da eski
+kalabileceğinden gerçek production'da revocation/role değişimi yaklaşımı
+gerekir. Lab'da gerçek hesap ve veri kullanma.</li>
+<li>İstemciden gelen rol/body/query/Cookie başlığına güvenme. CORS,
+erişim kontrolünün yerine geçmez. CSRF ve browser token saklama, istemci
+mimarisine bağlı; bu hafta tarayıcı uygulaması ekleme.</li>
+</ul>
+<h3 id="otomatik-testleri-büyüt">Otomatik testleri büyüt</h3>
+<p>D23 WebApplicationFactory gerçek Bearer validation ve shop_test
+bağlantısını kullan. Test fixture: A ve B Customer, bir kontrollü Admin;
+benzersiz ürünler, belirli stok/fiyat; test DB üretiminin yerine geçmez.
+Her test kendi sipariş/ürün verisine sahip veya sıralı fixture
+kullansın; önceki Mouse concurrency testini bağımsız tut. Secret'ları
+in-memory config, test credential yalnız fixture scope. Gerçek tokenları
+loglama. Factory HTTPS BaseAddress kullanır, fiziksel TLS testi ayrıca
+yapılır.</p>
+<div class="tablewrap" role="region" aria-label="Tablo" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Öncelikli test</th>
+<th>Beklenen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tokensız Orders GET</td>
+<td>401</td>
+</tr>
+<tr class="even">
+<td>Customer ürün yazma</td>
+<td>403; ürün değişmedi</td>
+</tr>
+<tr class="odd">
+<td>A'nın POST'u + B.CustomerId alanı</td>
+<td>400; stok/sipariş değişmedi</td>
+</tr>
+<tr class="even">
+<td>A GET B order</td>
+<td>404; response'ta veri yok</td>
+</tr>
+<tr class="odd">
+<td>A GET own order ve liste</td>
+<td>200, sadece A</td>
+</tr>
+<tr class="even">
+<td>Admin GET B order</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>Admin order POST</td>
+<td>403</td>
+</tr>
+<tr class="even">
+<td>Yetersiz stok</td>
+<td>409, önceki stok ve sipariş sayısı aynı</td>
+</tr>
+</tbody>
+</table>
+</div><p>Günlük minimum: en az iki HTTP integration testini otomatikleştir
+(A/B sahiplik ve müşteri/admin rol farkı) ve kalanlarını manuel kabul
+tablosunda belge; ertesi gün gerekli otomatik testleri tamamla.
+Testlerde status code yanında veri/müşteri ayrımını ve ret işleminde
+değişiklik olmadığını assert et.</p>
+<h3 id="bug-fix--yalnız-listeyi-filtrelemek">Bug Fix — Yalnız listeyi
+filtrelemek</h3>
+<p>Bir ekip GET /api/orders listesini müşteri bazında daraltmış, fakat
+GET /api/orders/{id} için aynı service'in eski kodunu kullanmış. Kendi
+shop_test verilerinde iki kullanıcıyla hatanın tekrar üretilebileceği
+senaryoyu yaz. Eğer bug kodunda yoksa olumsuz regresyon testiyle
+kanıtla; bilerek gerçek uygulamayı güvensiz hale getirme. Yabancı kaydın
+404 ve gövdenin güvenli olduğunu göster. Hata varsa düzelt ve sonucu
+kaydet.</p>
+</section><section class="screen" id="git" hidden=""><h1 id="git-ve-teslim">Git ve teslim</h1>
+<p><strong>15.20–15.30 · 10 dk</strong></p>
+<p>day24-results.md: gerçek tarih, güvenlik matrisi gerçek HTTP
+sonuçları, A/B/Admin sahiplik kanıtı, yapılan DTO sözleşme değişikliği,
+kalan integration testleri. Yabancı müşteri verisi ya da bearer token
+paylaşma; anonimleştirilmiş durum kodu ve ID eşitlik kontrolleri
+yeterli. git status/diff ile yalnız Api/Tests ve notları stage et. Örnek
+commit: Enforce role policies and order ownership.</p>
+</section><section class="screen" id="exam" hidden=""><h1 id="gün-sonu-sınavı">Gün sonu sınavı</h1>
+<p><strong>15.30–16.00 · 30 dk</strong> — 10 dk teori, 15 dk bağımsız
+tasarım/kodlama, 5 dk kayıt. Kaynak/AI/not yok.</p>
+<h3 id="teori--50-puan">Teori — 50 puan</h3>
+<ol type="1">
+<li>Role-based ve policy-based authorization ne zaman tercih
+edilir?</li>
+<li>Neden bir Customer rolü sipariş detayı için yeterli değildir?</li>
+<li>Bir kullanıcı başka müşterinin id'sini denediğinde neden 404
+verebilirsin?</li>
+<li>Neden sorguya sahiplik filtresi projection ve materialization
+öncesinde eklenmeli?</li>
+<li>DTO bilinmeyen alanları reddetmek ile güvenilir actor bilgisini
+sunucudan almak hangi farklı sorunları çözer?</li>
+</ol>
+<h3 id="uygulama--50-puan">Uygulama — 50 puan</h3>
+<p>Bir otel API'sinde Member ve Staff rolleri var. Member yalnız kendi
+rezervasyonlarını okuyabilir/oluşturabilir; Staff tüm rezervasyonları
+okuyabilir fakat yeni rezervasyon açamaz. Route policy tasarımı (15),
+güvenilir kimlikten sahiplik ve scoped sorgu taslağı (20), 401/403/404
+ve ret işleminde değişmeme testleri (15). Shop kodunu kopyalamadan
+çöz.</p>
+</section><section class="screen" id="glossary" hidden=""><h1 id="kavram-sözlüğü">Kavram sözlüğü</h1>
+<div class="tablewrap" role="region" aria-label="Tablo" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Terim</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RBAC</td>
+<td>Rol tabanlı erişim kontrolü</td>
+</tr>
+<tr class="even">
+<td>Policy</td>
+<td>İsimli authorization gereksinimi/kümesi</td>
+</tr>
+<tr class="odd">
+<td>Resource authorization</td>
+<td>Belirli nesne için yetkinin doğrulanması</td>
+</tr>
+<tr class="even">
+<td>BOLA</td>
+<td>Kaynak ID'siyle yetki dışı veri erişimi</td>
+</tr>
+<tr class="odd">
+<td>Over-posting</td>
+<td>İstemci DTO'su dışında değiştirilmemesi gereken alan göndermek</td>
+</tr>
+<tr class="even">
+<td>Fallback policy</td>
+<td>Explicit metadata olmayan endpoint için varsayılan güvenlik
+kuralı</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" id="pitfalls" hidden=""><h1 id="sık-yapılan-hatalar">Sık yapılan hatalar</h1>
+<div class="tablewrap" role="region" aria-label="Tablo" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Hata</th>
+<th>Doğru yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UI'da admin butonunu gizlemek</td>
+<td>Sunucu endpoint'inde rol kontrolü</td>
+</tr>
+<tr class="even">
+<td>Body CustomerId'ye güvenmek</td>
+<td>Doğrulanmış sub ile DB eşlemesi</td>
+</tr>
+<tr class="odd">
+<td>Sadece listeyi scope etmek</td>
+<td>Detay ve POST da aynı sahiplik sınırına tabi</td>
+</tr>
+<tr class="even">
+<td>AllowAnonymous tüm controller'da</td>
+<td>Yalnız onaylı public action'larda</td>
+</tr>
+<tr class="odd">
+<td>Foreign request 403 ile kayıt varlığını açıklamak</td>
+<td>Bu sözleşmede yabancı ve olmayan order 404</td>
+</tr>
+<tr class="even">
+<td>Testi fake kimlikle geçmek</td>
+<td>Gerçek Bearer ve PostgreSQL pipeline testi</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="screen" id="algorithm" hidden=""><h1 id="leetcode-49--group-anagrams">LeetCode 49 — Group Anagrams</h1>
+<aside class="note optional">
+<p class="tag"><strong>İsteğe bağlı · Medium · C#</strong></p>
+<p><a href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener noreferrer">LeetCode —
+Group Anagrams</a> — Verilen metinleri eşdeğer karakter bileşimine göre
+grupla. Gruplama ve doğru scope oluşturma becerisi için uygun bir
+alıştırma; güvenlik kontrolü algoritması değildir. Günlük süre dışında,
+çözüm yok.</p>
+</aside>
+</section><nav aria-label="Sayfalar arasında gezin" class="pager"><a href="#program" id="prev">← Önceki konu</a><span class="pagecount" id="pagecount"></span><a href="#setup" id="next">Sonraki konu →</a></nav></main></div><script>
+const screens=[...document.querySelectorAll('.screen')];
+const ids=screens.map(s=>s.id);
+const navs=[...document.querySelectorAll('.navitem')];
+const titles=screens.map(s=>s.querySelector('h1').textContent);
+function show(){const raw=location.hash.slice(1);let id=ids.includes(raw)?raw:'program';let i=ids.indexOf(id);screens.forEach(s=>s.hidden=s.id!==id);navs.forEach(n=>{if(n.getAttribute('href')==='#'+id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});const prev=document.querySelector('#prev'),next=document.querySelector('#next');prev.href='#'+ids[Math.max(0,i-1)];next.href='#'+ids[Math.min(ids.length-1,i+1)];prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===ids.length-1));document.querySelector('#pagecount').textContent=(i+1)+' / '+ids.length;document.title='Gün 24 · '+titles[i];document.querySelector('#sidebar').classList.remove('open');document.querySelector('#menubtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>{show();requestAnimationFrame(()=>window.scrollTo(0,0))});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1))||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash){try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}}show();requestAnimationFrame(()=>window.scrollTo(0,0))});window.addEventListener('popstate',show);show();
+const root=document.documentElement;function get(k){try{return localStorage.getItem('backend-day24-'+k)}catch{return null}}function save(k,v){try{localStorage.setItem('backend-day24-'+k,v)}catch{}}
+let theme=get('theme')||'dark';const themeBtn=document.querySelector('#theme');function applyTheme(){root.dataset.theme=theme;themeBtn.textContent=theme==='dark'?'☀ Açık tema':'☾ Koyu tema';themeBtn.setAttribute('aria-pressed',String(theme==='dark'));save('theme',theme)}applyTheme();themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
+let size=Number(get('size'))||16;size=Math.min(22,Math.max(14,size));function applySize(){root.style.setProperty('--size',size+'px');document.querySelector('#size-status').textContent=Math.round(size/16*100)+'%';document.querySelector('#smaller').disabled=size<=14;document.querySelector('#larger').disabled=size>=22;save('size',size)}applySize();document.querySelector('#smaller').onclick=()=>{size=Math.max(14,size-1);applySize()};document.querySelector('#larger').onclick=()=>{size=Math.min(22,size+1);applySize()};document.querySelector('#reset-size').onclick=()=>{size=16;applySize()};
+const menu=document.querySelector('#menubtn');menu.onclick=()=>{let b=document.querySelector('#sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(b))};
+// Lightweight highlighting; preserves exact source text for copying.
+const re=/(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:async|await|Task|decimal|int|string|bool|var|return|using|new|try|catch|public|static|class|void|if|else|true|false|null)\b|\b\d+(?:\.\d+)?m?\b)/g;
+for(const block of document.querySelectorAll('.code')){const c=block.querySelector('code'),original=c.textContent;if(block.querySelector('.codebar span').textContent==='C#'){let f=document.createDocumentFragment(),last=0;for(const m of original.matchAll(re)){f.append(document.createTextNode(original.slice(last,m.index)));let span=document.createElement('span');span.className=m[0].startsWith('//')?'tok-comment':m[0].startsWith('"')?'tok-str':/^\d/.test(m[0])?'tok-num':'tok-key';span.textContent=m[0];f.append(span);last=m.index+m[0].length}f.append(document.createTextNode(original.slice(last)));c.replaceChildren(f)}const btn=block.querySelector('.copy');btn.onclick=async()=>{let success=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(original);success=true}}catch{}if(!success){const field=document.createElement('textarea');field.value=original;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();try{success=document.execCommand('copy')}catch{}field.remove()}if(!success){const range=document.createRange();range.selectNodeContents(c);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}btn.textContent=success?'Kopyalandı':'Seçildi · Ctrl+C';setTimeout(()=>btn.textContent='Kopyala',2200)}}
+</script></body></html>
